@@ -6,7 +6,7 @@
 |---|---|
 | Project | FishIQ |
 | Document | Master Project Blueprint |
-| Version | 1.5 |
+| Version | 1.6 |
 | Created | 1 December 2026 |
 | Status | Foundation / Research – M1.1 in progress |
 | Initial region | Eastern Cape, South Africa |
@@ -398,7 +398,6 @@ Investigate:
 - Water productivity.
 - Suspended material.
 - Water clarity indicators where suitable.
-
 Account for cloud cover, satellite gaps and limitations in interpreting chlorophyll as an indicator of fish presence.
 
 ## 6.4 Weather conditions
@@ -797,8 +796,7 @@ Every source must eventually have a documented assessment.
 | MIMS / SADCO | Historical marine observations | Repository identified |
 | Copernicus Marine | Temperature, currents and ocean models | Products identified |
 | NASA | Satellite observations | Investigate suitable products |
-| SAWS | South African weather | Investigate API and licensing |
-| DWS | Inland water information | Investigate datasets |
+| SAWS | South African weather | Investigate API and licensing || DWS | Inland water information | Investigate datasets |
 | Universities | Research surveys and biological data | Investigate availability |
 | Commercial providers | Supplementary marine and mapping data | Investigate if necessary |
 
@@ -1046,7 +1044,6 @@ Research has identified a promising SAIAB / ACEP GeMaP lead:
 - An ACEP annual report records more than 45 km² of new multibeam data collected in Algoa Bay in 2022.
 - Other research records indicate multibeam mapping in the wider East London–Kei Mouth area and additional unpublished survey datasets along parts of the Eastern Cape coast.
 - These references establish promising survey leads, not confirmed access to complete, licensed, downloadable datasets.
-
 The next investigation must establish exact survey footprints, data custodians, available processed bathymetry and backscatter, spatial resolution, vertical datum, access conditions, commercial-use permissions and any fees. SAIAB / ACEP GeMaP is a priority contact. No institutional dataset has yet been received or inspected.
 
 ### Other bathymetry discovery sources
@@ -1111,6 +1108,7 @@ A coarse or interpolated grid must not be presented as detailed surveyed seabed.
 | 2 Dec 2026 | 1.3 | Verified GEBCO 2026 CEDA archive structure, separate elevation/TID NetCDF subset forms, public-domain/free-use statement, TID variable definitions and safety disclaimer; regional data extraction remains outstanding |
 | 2 Dec 2026 | 1.4 | Added SAEOSS DOI/catalogue record and named SAIAB contact for Seascapes bathymetry; clarified catalogue licence field versus underlying metadata restriction; added peer-reviewed East London multibeam data provenance and resolution evidence |
 | 2 Dec 2026 | 1.5 | Added UKZN thesis supervisors as the documented academic route for East London data enquiries and a separate >500 km² Eastern Cape multibeam coverage lead; explicitly prevented double-counting potentially overlapping survey coverage |
+| 2 Dec 2026 | 1.6 | Clarified the distinction between SAEOSS's explicit “No License Provided” catalogue status and the separate GeMaP metadata's restricted/noncommercial statement; documented FishIQ's non-ownership and commercial-use assessment approach |
 
 **Milestone discipline:** M1 and M1.1 remain open. No raster download, depth/TID analysis, institutional data receipt, commercial licence approval, or bathymetry validation is claimed by this update.
 
@@ -1391,3 +1389,51 @@ Requested information:
 8. Permission and pricing for commercial use in a subscription fishing-intelligence platform, including derived maps and hosted services.
 
 **Evidence status:** The dissertation repository identifies the supervisors and funding context. The 2017 conference abstract reports more than 500 km² of coverage. These records establish an enquiry route and a further coverage lead only; no survey files, complete footprints, current custodian confirmation or commercial licence have been obtained.
+
+---
+
+# 26. SAEOSS LICENCE STATUS AND FISHIQ DATA-USE APPROACH – 2 DECEMBER 2026
+
+This section clarifies FishIQ's interpretation of the Seascapes 2022 catalogue record and supersedes any earlier wording in this blueprint that treated the absence of a licence in SAEOSS as, by itself, a commercial-use prohibition or as proof that commercial use is authorised.
+
+## 26.1 What the two records actually say
+
+The SAEOSS catalogue record for **Bathymetry data for Seascapes, December 2022** explicitly displays **“No License Provided.”** This is not a blank or uncompleted licence field: it is an affirmative catalogue statement that SAEOSS has no licence supplied for the record. The SAEOSS entry does not itself state that commercial use is prohibited, nor does it set out a commercial-use restriction.
+
+The separately inspected GeMaP metadata file for MB11_12_2022 states **“Restricted”** access and **“Noncommercial purposes only.”** That wording is present in the source metadata and must be accurately disclosed. Its legal scope, applicability to the particular data file and any conditions attached to access or supply have not yet been established.
+
+The two records therefore contain different information. Neither should be silently substituted for the other.
+
+## 26.2 FishIQ's intended use and non-ownership position
+
+FishIQ is assessing whether it may use the underlying bathymetric measurements and/or suitable data products as inputs to its own commercial fishing-intelligence service. FishIQ is not claiming to own the source survey, to have collected the measurements, or to acquire exclusive rights in the source data.
+
+Any use would preserve source attribution where appropriate and would not represent the original dataset as FishIQ's own survey. FishIQ's own software, analysis, predictions and independently created presentation may be separate outputs; their treatment must not imply ownership of the underlying source measurements.
+
+## 26.3 Working assessment
+
+For project planning, the SAEOSS entry is classified as:
+
+**No licence provided by SAEOSS; no commercial-use prohibition stated in that catalogue record; commercial use remains under assessment.**
+
+The absence of a supplied licence should not be rewritten as a prohibition that SAEOSS does not state. Equally, the catalogue wording alone is not treated as a positive licence, a waiver of rights, or a conclusive legal clearance. The legal position depends on the nature of the material used, the rights (if any) that subsist in it, the identity and authority of the relevant rights-holder, and any applicable terms governing access to or supply of the actual files.
+
+The separate GeMaP noncommercial statement is a relevant issue to investigate, but its presence in metadata does not, without further analysis, settle every question about copyright in factual measurements, the scope of any rights in a compilation or processed product, or whether a contractual/access condition binds FishIQ.
+
+## 26.4 Questions to resolve before production use
+
+1. Is the proposed input the raw factual depth measurements, a processed XYZ file, a gridded/compiled product, a map image, or another derivative? Assess each separately.
+2. Which legal rights, if any, subsist in the particular material and which acts would FishIQ perform (for example, copying, transforming, hosting, displaying or redistributing)?
+3. Who supplied the “No License Provided” catalogue value, and does SAEOSS merely describe the record or have authority to grant terms on behalf of the data owner?
+4. What is the source and legal effect of the GeMaP “Restricted / Noncommercial purposes only” metadata fields? Were those terms communicated or accepted as conditions of access or supply, and do they apply to the particular files FishIQ might obtain?
+5. Are there other statutory, contractual, confidentiality, third-party or access restrictions applicable to the measurements or files?
+6. Can the data be obtained from a source with clearly stated terms, or can the custodian confirm the permitted uses in writing?
+
+## 26.5 Project decision and next action
+
+FishIQ will **not classify the Seascapes dataset as commercially prohibited solely because SAEOSS says “No License Provided.”** It remains a viable candidate for investigation and potential use. FishIQ will also not record it as commercially cleared solely on the basis of that catalogue field.
+
+The next step is to establish the provenance and access conditions of the actual data file and assess the relevant South African legal position. If production use depends on resolving the effect of the GeMaP noncommercial statement, obtain a focused opinion from a South African intellectual-property lawyer or written clarification from the competent rights-holder. This is a targeted verification step, not a presumption that the data are unavailable.
+
+**Evidence status:** The SAEOSS catalogue field and the separate GeMaP metadata wording have both been inspected. The underlying XYZ file has not been obtained. No determination has been made that the raw measurements are protected or unprotected, that the GeMaP condition is enforceable or unenforceable, or that commercial use has been authorised or prohibited by a competent rights-holder or court.
+
