@@ -6,7 +6,7 @@
 |---|---|
 | Project | FishIQ |
 | Document | Master Project Blueprint |
-| Version | 1.8 |
+| Version | 1.9 |
 | Created | 1 December 2026 |
 | Status | Foundation / Research – M1.1 in progress |
 | Initial region | Eastern Cape, South Africa |
@@ -447,8 +447,7 @@ Investigate:
 - Lunar illumination.
 - Seasonal astronomical patterns.
 
-## 6.8 Freshwater conditions
-Investigate available information relating to:
+## 6.8 Freshwater conditionsInvestigate available information relating to:
 
 - Dam levels.
 - Water temperature.
@@ -897,7 +896,6 @@ Every significant change must include:
 - Impact on other components.
 - Approval status.
 ## 15.2 Feature status definitions
-
 **Planned:** Identified but not yet investigated or approved.
 
 **Researching:** Under investigation.
@@ -1106,6 +1104,7 @@ A coarse or interpolated grid must not be presented as detailed surveyed seabed.
 | 2 Dec 2026 | 1.6 | Clarified the distinction between SAEOSS's explicit “No License Provided” catalogue status and the separate GeMaP metadata's restricted/noncommercial statement; documented FishIQ's non-ownership and commercial-use assessment approach |
 | 2 Dec 2026 | 1.7 | Added South African Copyright Act and case-law review of factual measurements versus data compilations; clarified SAEOSS catalogue metadata, resource availability and the unresolved legal effect of GeMaP access wording |
 | 2 Dec 2026 | 1.8 | Reviewed the full public GeMaP survey inventory and the August 2026 ACEP 2027–2029 framework; identified new RV Observer survey opportunities in Algoa Bay and East London and a current platform contact |
+| 2 Dec 2026 | 1.9 | Rechecked MIMS/SADCO access, identified a South Coast/Port St Johns bathymetry-cruise record and current Algoa Bay model products using SANHO chart bathymetry; added MIMS default CC BY-SA policy and Hydrographic Act copyright scope |
 
 **Milestone discipline:** M1 and M1.1 remain open. No raster download, depth/TID analysis, institutional data receipt, commercial licence approval, or bathymetry validation is claimed by this update.
 
@@ -1322,9 +1321,7 @@ Sources:
 
 ## 24.3 OCIMS / MIMS discovery route – operational note
 
-The current OCIMS website describes MIMS as an archival repository for marine and coastal data and links to the MIMS website. OCIMS also explains that its data portal is a discovery route to metadata and custodians; not every dataset is directly downloadable because access may be subject to licences or embargoes.
-
-The current OCIMS homepage also carries a notice about infrastructure redesign affecting some tools. FishIQ should therefore treat OCIMS/MIMS as a catalogue and custodian-discovery route, not assume that a working viewer or direct data download is currently available.
+The current MIMS catalogue is accessible and exposes dataset records, geographic filters, licence categories and data-download workflows. The separate legacy SADCO user-guide endpoint currently reports that MIMS is offline for maintenance; this appears to concern that legacy endpoint rather than the main MIMS catalogue. OCIMS explains that its Marine Spatial Planning viewer is a discovery view and that the underlying MSP data cannot be downloaded from that viewer; access must be requested from the relevant custodian.
 
 ## 24.4 Updated actions
 
@@ -1347,8 +1344,7 @@ Further research has strengthened the route for investigating the East London–
 
 The University of KwaZulu-Natal ResearchSpace record for Nontuthuzo Dlamini's 2017 MSc dissertation, *Marine geology of the East London continental shelf*, identifies the dissertation supervisors as:
 - Professor Andrew Green.
-- Dr Errol Wiles.
-- Nonkululeko Dladla.
+- Dr Errol Wiles.- Nonkululeko Dladla.
 
 The dissertation preface confirms that the work was undertaken at UKZN under their supervision and that the project was funded by the National Research Foundation and the African Coelacanth Ecosystem Programme (ACEP).
 
@@ -1586,4 +1582,103 @@ The framework's 2027–2029 application call had a stated applicant closing date
 5. For any new survey, request a data-management and reuse arrangement at proposal stage that explicitly addresses commercial downstream use, attribution, derived products, hosting and redistribution. Research access should not be assumed to confer commercial rights automatically.
 
 **Evidence status:** The public GeMaP inventory and the August 2026 NRF ACEP framework have been inspected. The framework verifies a future survey access pathway and official technical capability, not the existence of additional completed survey datasets. No new bathymetry files have been received, and no commercial reuse rights have been granted.
+
+---
+
+# 29. MIMS / SADCO DATA ACCESS, LICENSING POLICY AND EASTERN CAPE SURVEY LEADS – 2 DECEMBER 2026
+
+This update records a fresh review of the live MIMS catalogue, its published data policy, the SADCO access route and the South African Hydrographic Act.
+
+## 29.1 MIMS catalogue is accessible and contains useful regional leads
+
+The main MIMS catalogue is currently publicly accessible and lists 918 dataset records in the catalogue snapshot inspected. It offers filters by project, geographic location, instrument, licence and scientific variable. The legacy SADCO user-guide endpoint separately displays an offline-for-maintenance notice; that should not be confused with the accessible main MIMS catalogue.
+
+MIMS is therefore a live discovery route for FishIQ. It should be searched by geographic extent and by survey/instrument terms, not just by project name.
+
+## 29.2 Port St Johns / South Coast bathymetry-cruise record
+
+MIMS contains a record titled **Port St Johns Conductivity Temperature Depth (CTD) and Bathymetry Survey on Algoa Voyage 198, May 2013**.
+
+- Survey dates: 8–13 May 2013.
+- Vessel/voyage: Algoa Voyage 198.
+- Dataset publisher: Department of Forestry, Fisheries and the Environment (2017).
+- Authors: Oceans and Coastal Research.
+- Named contact in the record: Marcel van den Berg, DFFE.
+- The catalogue's project group is “Port St Johns CTD and Bathymetry Survey”.
+- A related raw CTD record is catalogued under the same survey and shows a CC BY-SA 4.0 licence.
+- The cruise abstract describes investigation of the Port St Johns eddy and Agulhas Current mesoscale eddies.
+
+This is a useful Eastern Cape shelf/slope survey lead, but the record inspected is principally a CTD data record. Its title and cruise name mention bathymetry; they do not prove that a usable multibeam or gridded bathymetry file is included in that particular download. FishIQ must ask DFFE whether the cruise also produced a bathymetric soundings file, trackline, swath data or gridded seabed product.
+
+Catalogue record:
+https://data.ocean.gov.za/mims/catalog/10.15493/dea.mims.26052219
+
+The named DFFE contact should be verified as current before formal correspondence. The record does not yet establish that this is high-resolution fishing-ground bathymetry.
+
+## 29.3 MIMS default licence policy – an important distinction from SAEOSS
+
+The published MIMS Data Policy contains an explicit rule in section 7.2.2: **if data-provider licence information is not supplied, MIMS applies Creative Commons Attribution-ShareAlike (CC BY-SA) by default**, unless a custom or restricted licence is requested by the provider under section 7.2.3.
+
+The policy also says:
+- MIMS aims to maximise public access to nationally funded ocean and coastal data.
+- External datasets may carry restrictions stipulated by their providers.
+- MIMS may classify data as sensitive where copyright, law or environmental considerations require it.
+- Users must accept the citation/acknowledgement statement and honour the conditions of the applied data licence before downloading.
+- Data owners are the route for permission to embargoed data.
+
+This is a concrete example of a South African data repository having an express default-licensing rule for missing provider licence information. It is **not** the SAEOSS policy and must not be transferred to the SAEOSS Seascapes record. The SAEOSS field “No License Provided” must continue to be interpreted according to SAEOSS's own record and the underlying rights/access facts, not by importing MIMS's CC BY-SA default.
+
+The MIMS policy is particularly useful for future FishIQ data discovery: where a MIMS record has no provider-supplied licence, check whether MIMS has applied its stated CC BY-SA default to the actual record and download. A CC BY-SA licence permits commercial use subject to attribution and ShareAlike obligations; it is not equivalent to a noncommercial licence.
+
+Sources:
+- MIMS Data Policy: https://data.ocean.gov.za/documents/data-policy/
+- MIMS request-data instructions: https://data.ocean.gov.za/support/request-data/
+- MIMS catalogue: https://data.ocean.gov.za/mims/catalog/
+
+## 29.4 Current Algoa Bay ocean model products using SANHO chart bathymetry
+
+MIMS also exposes current SOMISANA products relevant to Algoa Bay:
+
+- **SA-Southeast Hindcast V1.0** – a ten-year historical ocean-state product centred around Algoa Bay.
+- **SA-Southeast Forecast V1.0** – a five-day operational forecast updated daily.
+
+The catalogue metadata states that their CROCO model bathymetry is interpolated from digital navigation charts supplied by SANHO. The southeast model grid has variable horizontal resolution of approximately 0.5–3 km, increasing toward the coast.
+
+These products are useful as oceanographic context and may provide a practical source of currents and water-column conditions for FishIQ. Their model bathymetry is not a replacement for raw SANHO survey soundings or high-resolution multibeam data. The model output's own licence, attribution and file-access conditions must be checked before integration.
+
+Forecast record:
+https://data.ocean.gov.za/mims/catalog/10.15493/SOMISANA.11052026
+
+## 29.5 Hydrographic Act 35 of 2019 – scope of the copyright provision
+
+The official South African Hydrographic Act defines hydrographic data broadly to include measurements of water depth and underwater topography. It establishes the Hydrographic Office within the South African Navy.
+
+Section 11(1) states that copyright in nautical publications, nautical charts and other information **produced by the Hydrographic Office** vests in the State. This is an important rule for SANHO-originated products and must be considered when assessing chart-derived or Hydrographic Office-produced material.
+
+The wording is specifically tied to information produced by the Hydrographic Office. It does not, on its face, make the State the copyright owner of every bathymetric survey conducted in South African waters, nor does it automatically transfer ownership of independent SAIAB/ACEP, university or private survey datasets to the State. Each dataset's creator, provenance, contracts and applicable rights still matter.
+
+Section 8 concerns submission of information about navigational dangers by persons identified through Gazette notice; it is not a general rule that every private bathymetric dataset must be surrendered. Section 10 allows standards for management and access to Hydrographic Office information.
+
+Primary source:
+https://www.gov.za/documents/acts/hydrographic-act-35-2019-english-isixhosa-03-jun-2020
+
+## 29.6 OCIMS Marine Spatial Planning viewer – access limitation
+
+OCIMS confirms that the Marine Spatial Planning viewer consolidates data from government and partner custodians, including SANHO, the Council for Geoscience and other bodies. It explicitly states that data in that viewer cannot be downloaded through the viewer because of data agreements; users must contact each custodian individually. DFFE-custodied data may be available through its EGIS website.
+
+This is a custodian-discovery route rather than an unrestricted download source. The viewer's data are not exhaustive.
+
+Source:
+https://ocims.environment.gov.za/MSP_process
+
+## 29.7 Updated source priorities and next actions
+
+1. **GeMaP / SAIAB:** request the actual MB11_12_2022 file, full Eastern Cape survey inventory and the exact legal/access basis for the separate metadata restriction.
+2. **DFFE / MIMS:** ask Marcel van den Berg or the current DFFE data custodian whether Algoa Voyage 198 includes bathymetric soundings or processed bathymetry in addition to CTD data.
+3. **MIMS geographic search:** search the agreed Eastern Cape bounding rectangle for all records whose station positions intersect the region, then inspect records with echo sounder, bathymetry, survey or multibeam content.
+4. **SANHO:** request the relevant Algoa Bay chart/source-survey coverage, available source data, resolution, vertical datum and reuse terms. Distinguish Hydrographic Office-produced information from third-party data it may hold.
+5. **SOMISANA:** inspect the SA-Southeast Hindcast and Forecast file structures, bathymetry grid and licence/attribution terms as an oceanographic context source.
+6. **GEBCO:** continue to obtain the exact regional elevation and TID subsets using the official download app; no raster extraction has yet been completed.
+
+**Evidence status:** The MIMS catalogue, the MIMS Data Policy, the DFFE data-request instructions, the Port St Johns cruise metadata, SOMISANA product metadata, OCIMS MSP information and the official Hydrographic Act have been inspected. No new raw bathymetry file has been downloaded. No survey footprint, depth grid or multibeam resolution is inferred from a cruise title alone. No additional commercial rights are claimed beyond the licence actually attached to a specific dataset record.
 
