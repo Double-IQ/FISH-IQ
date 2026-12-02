@@ -2109,3 +2109,42 @@ The local MV1112 footprint is narrow and likely insufficient by itself for broad
 7. Keep the UKZN and ACEP partner routes active: the NOAA sample is a demonstration foundation, while partner data could provide the much larger, finer-scale coverage FishIQ ultimately needs.
 
 **Evidence status:** The official NCEI MV1112 cruise report has been inspected and confirms the local multibeam instrument, survey statistics, geographic bounds, depths and exact raw file names/sizes. The R2R cruise record and DOI have been inspected. A Data.gov catalogue record displays CC0 for the MV1112 collection. The binary raw files have not yet been downloaded, parsed or independently validated, and no processed FishIQ bathymetry surface has yet been created. The MV1111 cruise is only a secondary candidate; local overlap has not been demonstrated.
+
+
+---
+
+# 35. MV1112 RAW-DATA ACCESS AND PROCESSING CHECK – 2 DECEMBER 2026
+
+## 35.1 Rechecked the official NCEI cruise report
+
+The official NOAA NCEI page was opened directly and its page content inspected. It confirms the MV1112 cruise details and the exact two raw-file download links:
+https://www.ngdc.noaa.gov/ships/melville/MV1112_mb.html
+
+Important reconciliation item: the report's summary says **3 files** in the multibeam collection, but its visible “Full Resolution Bathymetry as collected (raw)” table lists **2 raw .all.mb58.gz files** (4.44 MB and 74.39 MB). Do not assume these counts refer to the same file category. The third item may be represented elsewhere in the archive or may be a reporting/category distinction; this remains unresolved and should be checked against the directory listing / metadata before declaring the raw archive complete.
+
+## 35.2 Raw-file retrieval attempt
+
+A direct retrieval attempt for the first NOAA raw file from the data.ngdc.noaa.gov host failed in the current research runtime. This is an access/retrieval limitation in this session, not evidence that NOAA's file is missing or unavailable to the public. The NCEI cruise page still exposes the two file links and reported sizes.
+
+No raw file has been saved locally, decompressed or parsed. No depth points or XYZ export have been produced. The next attempt should use the official page's download links or an alternate NOAA distribution endpoint, and retain checksums and original metadata.
+
+## 35.3 Format and processing implications
+
+NOAA's current NCEI submission guidance confirms that its multibeam archive primarily stores raw, as-collected files in vendor-specific formats such as `.all`, `.s7k` and `.xse`. It notes that supplemental sound-speed profiles, tides, vessel offsets and cruise reports are useful ancillary material, and that processed products may also be archived. NCEI's processing pipeline relies heavily on MB-System; data in unsupported formats may require contacting the archive manager.
+
+Official guidance:
+https://www.ncei.noaa.gov/iho-data-centre-digital-bathymetry/submitting-marine-geophysical-data
+
+The MV1112 files are described as Kongsberg vendor format, so a successful download is only the first step. We still need a compatible reader and supporting corrections/ancillary data before treating extracted soundings as analysis-ready. The cruise report's good-beam percentage is a collection-level summary, not a substitute for inspecting individual soundings and processing history.
+
+## 35.4 Revised immediate work sequence
+
+1. Resolve the “3 files” summary versus “2 raw files” table discrepancy using the XML metadata and archive directory listing.
+2. Retrieve the raw files and XML metadata through an accessible NOAA route.
+3. Identify any available navigation, sound-speed, tide, vessel-offset and processing documentation.
+4. Parse the raw files with a compatible Kongsberg/MB-System workflow and export a small sounding sample.
+5. Confirm coordinate and vertical references from metadata and file contents; do not infer a vertical datum from the cruise report alone.
+6. Compare only validated soundings against GEBCO 2026 at collocated positions.
+7. Record any missing corrections or processing uncertainty in the FishIQ source-quality legend.
+
+**Evidence status:** NCEI report page and its two raw-file entries were directly inspected. NCEI's current format guidance was inspected. One direct download attempt from the NOAA data host failed in this runtime. There is still no local binary file, parsed sounding, verified vertical datum, XYZ sample or GEBCO comparison. The raw-file count discrepancy is now explicitly tracked rather than silently assumed away.
