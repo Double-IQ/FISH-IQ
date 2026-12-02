@@ -2148,3 +2148,53 @@ The MV1112 files are described as Kongsberg vendor format, so a successful downl
 7. Record any missing corrections or processing uncertainty in the FishIQ source-quality legend.
 
 **Evidence status:** NCEI report page and its two raw-file entries were directly inspected. NCEI's current format guidance was inspected. One direct download attempt from the NOAA data host failed in this runtime. There is still no local binary file, parsed sounding, verified vertical datum, XYZ sample or GEBCO comparison. The raw-file count discrepancy is now explicitly tracked rather than silently assumed away.
+
+
+---
+
+# 36. NOAA MV1112 DOWNLOAD ROUTE RECHECK AND FILE-COUNT RECONCILIATION – 2 DECEMBER 2026
+
+## 36.1 Official NCEI page inspected directly
+
+The live NOAA NCEI cruise report was opened and its page content and link targets inspected:
+https://www.ngdc.noaa.gov/ships/melville/MV1112_mb.html
+
+The page confirms:
+- Three files in the cruise-level multibeam summary.
+- Two files in the visible “Full Resolution Bathymetry as collected (raw)” table.
+- One separate ISO metadata link, `MV1112_Multibeam.xml`.
+- Raw file links point to the NOAA `data.ngdc.noaa.gov` archive host.
+- The page lists the NCEI contact `mb.info@noaa.gov`.
+
+The two raw file links are explicit page links, not filenames inferred from a third-party catalogue. The link targets were followed, but the web retrieval layer reported that the binary host was not accessible. A direct download attempt from the current container also failed. The ISO XML link similarly could not be retrieved through the current web/container route.
+
+## 36.2 File-count discrepancy – current interpretation
+
+The report's “Number of Files: 3” is a cruise-level statistic, while the raw-file table explicitly says “2” and lists two raw bathymetry files. The report separately lists one metadata XML file. It is possible the summary count refers to a different internal count or collection grouping; it is not safe to assume that the two raw files plus XML explain the three. The discrepancy remains open until the archive directory or metadata is obtained.
+
+The project must therefore describe the raw data as **two raw files explicitly listed by NCEI**, with a separate unresolved cruise-summary count of three. Do not say that all three raw files have been located.
+
+## 36.3 Alternative retrieval route
+
+Because both raw links resolve to the NOAA data archive host but are inaccessible from this runtime, the next retrieval route is to use the NCEI data custodian contact shown on the report page and request:
+1. The two listed `.all.mb58.gz` files.
+2. The `MV1112_Multibeam.xml` ISO metadata.
+3. A directory inventory or explanation of the cruise-level three-file count.
+4. Any associated sound-speed profiles, navigation, tide, vessel-offset, patch-test and processing documentation.
+5. Confirmation of the dataset's applicable reuse terms and the CC0 catalogue designation.
+
+This is a targeted request for already-identified public archive objects, not a request for restricted third-party data. No email has been sent by this project workflow.
+
+## 36.4 Processing constraints retained
+
+NCEI's submission guidance confirms the archive primarily retains raw multibeam data in vendor-specific formats and accepts supplemental sound-speed, tide and vessel-offset information:
+https://www.ncei.noaa.gov/iho-data-centre-digital-bathymetry/submitting-marine-geophysical-data
+
+Accordingly, no soundings should be treated as analysis-ready until:
+- Raw data integrity and completeness are checked.
+- A compatible reader parses the Kongsberg format.
+- Navigation, sound velocity, motion, offsets and other applied corrections are understood.
+- Horizontal and vertical reference information is established from the metadata and data, not guessed.
+- Any filtering and gridding steps are documented and reproducible.
+
+**Evidence status:** The live NCEI page and its file links were inspected. Both raw file links and the XML metadata link were inaccessible through the current retrieval tools; a direct container download also failed. The NCEI format guidance was inspected. No binary files, XML metadata, checksums, extracted soundings, verified vertical datum or GEBCO comparison have been obtained. The data custodian request is the next reliable path; it has not yet been sent.
