@@ -2011,3 +2011,101 @@ The pitch is not “give us your data and we will build an app.” It is: **“H
 7. Ask any potential data partner for a written, limited evaluation/demo permission before using its sample in a presentation or public prototype.
 
 **Evidence status:** The partner-demonstration strategy is a project decision. Official GEBCO terms confirm public-domain use with attribution. IHO and NOAA/NCEI confirm that their DCDB archives provide public access to contributed soundings and describe the applicable open-access position. The existence, quantity and quality of DCDB holdings within the Eastern Cape test rectangle have not yet been verified; no second local dataset is claimed as secured. The actual demonstration application and bathymetry processing pipeline still need to be built and tested.
+
+
+---
+
+# 34. CONFIRMED NOAA MULTIBEAM DATASET IN ALGOA BAY – MV1112 (2011) – 2 DECEMBER 2026
+
+The IHO DCDB / NOAA investigation has now identified an actual multibeam survey file collection whose recorded footprint intersects the Eastern Cape pilot region. This is a stronger result than simply finding that the global archive exists.
+
+## 34.1 MV1112 – Agulhas Current Time-series, Leg 2
+
+NOAA NCEI's official multibeam cruise report for **MV1112** identifies:
+- Vessel: R/V Melville.
+- Project: Agulhas Current Time-series (ACT), Leg 2.
+- Chief scientist: Lisa Beal, University of Georgia.
+- Cruise dates: 3–26 November 2011.
+- Multibeam instrument: Kongsberg EM122.
+- Number of multibeam files: 3.
+- Number of records: 5,459.
+- Total beams: 2,358,288.
+- Good beams: 2,257,297 (95.72%).
+- Flagged beams: 100,991 (4.28%).
+- Total multibeam navigation time: 0.5255 hours.
+- Recorded multibeam track length: 11.1619 km.
+- Recorded footprint bounds: 25.844810°E to 26.237830°E; 33.941708°S to 33.919197°S.
+- Recorded minimum and maximum water depth: 41.5608 m and 128.7923 m.
+
+This is a real local survey footprint within the broader Algoa Bay / Eastern Cape pilot rectangle. The recorded MBES footprint is a relatively short 11.16 km track, not a bay-wide coverage area. It should be treated as a valuable local sample and technical proof-of-concept, not as complete fishing-ground coverage.
+
+Official NOAA NCEI report:
+https://www.ngdc.noaa.gov/ships/melville/MV1112_mb.html
+
+## 34.2 Actual raw files and formats are listed
+
+NOAA's report lists two full-resolution raw multibeam files:
+- `0000_20111103_144138_melville.all.mb58.gz` – 4.44 MB.
+- `0001_20111103_155105_melville.all.mb58.gz` – 74.39 MB.
+
+Both are described as Kongsberg multibeam vendor format. The report also lists the ISO metadata file `MV1112_Multibeam.xml`.
+
+Direct NOAA file locations:
+- https://data.ngdc.noaa.gov/platforms/ocean/ships/melville/MV1112/multibeam/data/version1/MB/0000_20111103_144138_melville.all.mb58.gz
+- https://data.ngdc.noaa.gov/platforms/ocean/ships/melville/MV1112/multibeam/data/version1/MB/0001_20111103_155105_melville.all.mb58.gz
+- https://www.ngdc.noaa.gov/metadata/published/NOAA/NESDIS/NGDC/MGG/Multibeam/iso/xml/MV1112_Multibeam.xml
+
+The NCEI cruise report is sufficient to verify the files' existence, reported size and format. The binary downloads have not yet been retrieved or inspected in this research environment.
+
+## 34.3 Cruise-level context and DOI
+
+The Rolling Deck to Repository (R2R) cruise record confirms that MV1112 sailed from Port Elizabeth, South Africa, on 3 November 2011 and ended in Durban on 26 November 2011. It identifies the project as Agulhas Current Time-series (ACT), Leg 2, and provides cruise DOI **10.7284/903822**.
+
+R2R lists underway and processed data products including ADCP, CTD, GNSS navigation, gravimeter, gyrocompass, inertial navigation and meteorological station data. Its notice says R2R-generated processed products should be used for evaluation only; this warning relates to the R2R products and does not negate the separate existence of the NCEI raw multibeam files.
+
+R2R cruise page:
+https://www.rvdata.us/search/cruise/MV1112
+Cruise DOI:
+https://doi.org/10.7284/903822
+
+## 34.4 Public-use indication and licence verification
+
+A Data.gov catalogue record for the MV1112 multibeam collection identifies NOAA as the providing agency and displays **CC0** as the licence. The catalogue describes the cruise as multibeam data collected aboard Melville from Port Elizabeth to Durban.
+
+This is a strong open-data indicator for the NOAA collection. Before production integration, preserve the official NCEI metadata and confirm any dataset-specific notices or contributor terms attached to the actual download. Do not assume that this NOAA cruise licence applies to other surveys or third-party datasets.
+
+Catalogue discovery record:
+https://catalog.data.gov/dataset/multibeam-collection-for-mv1112-multibeam-data-collected-aboard-melville-from-03-nov-11-to-26-n2
+
+## 34.5 A second related NOAA survey: MV1111
+
+NOAA NCEI also lists **MV1111**, a Kongsberg EM122 multibeam transit aboard R/V Melville from 10–31 October 2011. Its full cruise report covers a much longer route, with 843 files, 218,337 records and 9,002.834 km of total track. The cruise bounds extend to 18.795277°E at the eastern limit, so the broad cruise bounds do not themselves establish that any portion lies inside the Eastern Cape pilot area. It is a secondary lead requiring spatial inspection of the actual track or files.
+
+Official report:
+https://www.ngdc.noaa.gov/ships/melville/MV1111_mb.html
+
+A Data.gov record for MV1111 also displays CC0 and describes the cruise as Bridgetown to Port Elizabeth:
+https://catalog.data.gov/dataset/multibeam-collection-for-mv1111-multibeam-data-collected-aboard-melville-from-10-oct-11-to-31-o2
+
+## 34.6 Significance for the FishIQ partner demonstration
+
+The preferred independent demonstration stack can now be defined more concretely:
+- **Regional layer:** GEBCO 2026 elevation and TID, openly reusable with attribution.
+- **Local measured sample:** NOAA NCEI MV1112 raw Kongsberg EM122 multibeam files, subject to confirming the downloaded metadata and processing the raw files.
+- **FishIQ layer:** derived terrain and relief analysis, source/quality display and environmental/species-habitat interpretation.
+
+This creates a credible demonstration of the difference between a regional gridded baseline and a local, directly measured multibeam track. It is particularly useful for a partner presentation: FishIQ can show the real value of high-resolution survey data without first using restricted GeMaP or unpublished UKZN data.
+
+The local MV1112 footprint is narrow and likely insufficient by itself for broad fishing-ground prediction. It can demonstrate the processing pipeline, not the full product's coverage or predictive accuracy.
+
+## 34.7 Next technical steps
+
+1. Obtain the two NOAA MV1112 raw files and ISO metadata.
+2. Confirm the exact sounding positions, depth values, coordinate reference, vertical reference, corrections and file coverage from the metadata and raw records.
+3. Determine whether the two raw files cover the full 11.16 km reported track or only portions of it.
+4. Process a small sample with a compatible Kongsberg .all reader (e.g. QPS/Qimera, CARIS, MB-System or an appropriate open-source reader) and export XYZ or a gridded surface.
+5. Compare the actual measured soundings with GEBCO 2026 at matching locations; do not assume agreement or infer accuracy until values are checked.
+6. Search the NOAA multibeam and hydrographic sounding catalogues using the exact Eastern Cape rectangle, then inspect every matching survey footprint rather than relying on whole-cruise bounds.
+7. Keep the UKZN and ACEP partner routes active: the NOAA sample is a demonstration foundation, while partner data could provide the much larger, finer-scale coverage FishIQ ultimately needs.
+
+**Evidence status:** The official NCEI MV1112 cruise report has been inspected and confirms the local multibeam instrument, survey statistics, geographic bounds, depths and exact raw file names/sizes. The R2R cruise record and DOI have been inspected. A Data.gov catalogue record displays CC0 for the MV1112 collection. The binary raw files have not yet been downloaded, parsed or independently validated, and no processed FishIQ bathymetry surface has yet been created. The MV1111 cruise is only a secondary candidate; local overlap has not been demonstrated.
