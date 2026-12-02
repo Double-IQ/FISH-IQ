@@ -1,0 +1,1112 @@
+# FishIQ – Master Project Blueprint
+
+**South African Fishing Intelligence Platform**
+
+| Document control | Details |
+|---|---|
+| Project | FishIQ |
+| Document | Master Project Blueprint |
+| Version | 1.1 |
+| Created | 1 December 2026 |
+| Status | Foundation / Research – M1.1 in progress |
+| Initial region | Eastern Cape, South Africa |
+| Initial reference location | Gqeberha |
+| Long-term coverage | Nationwide South Africa |
+| Platform | Mobile-first Progressive Web Application |
+
+---
+
+# 1. PROJECT VISION
+
+## 1.1 Purpose
+
+FishIQ will be a comprehensive South African fishing intelligence platform designed to help anglers determine:
+
+- Where to fish.
+- Which fish species to target.
+- When the best fishing opportunities are likely to occur.
+- What environmental conditions influence fish activity.
+- Which locations offer the most promising fishing conditions.
+
+The platform will combine marine and freshwater environmental information, satellite observations, underwater terrain, biological information, historical fishing records and community catch reports.
+
+The objective is to develop an independent, data-driven fishing prediction system specifically suited to South African conditions.
+
+## 1.2 Product philosophy
+
+FishIQ must:
+
+1. Prioritise reliable, verifiable information.
+2. Use South African data wherever possible.
+3. Combine multiple independent data sources.
+4. Develop species-specific predictions.
+5. Clearly communicate uncertainty and data limitations.
+6. Improve continuously using actual fishing results.
+7. Remain useful even when community catch reports are limited.
+
+## 1.3 Reference applications
+
+The following applications will be used for functionality research:
+
+**Fishing Points**
+- Marine conditions.
+- Tide information.
+- Weather and forecasts.
+- Fishing locations.
+- Mapping and fishing activity indicators.
+
+**Fishbrain**
+- Catch reporting.
+- Species identification and information.
+- Fishing locations.
+- Community features.
+- Historical catch information.
+
+FishIQ will independently implement suitable functionality using its own architecture, data and prediction algorithms.
+
+---
+
+# 2. PRODUCT SCOPE
+
+## 2.1 Fishing environments
+
+The long-term application will support:
+
+- Coastal and offshore fishing.
+- Shore and rock fishing.
+- Boat fishing.
+- Estuary and lagoon fishing.
+- River fishing.
+- Dam and freshwater fishing.
+
+## 2.2 Initial geographic rollout
+
+The first development and validation region will be the Eastern Cape.
+
+Initial locations:
+
+1. Gqeberha.
+2. Jeffreys Bay.
+3. St Francis Bay.
+4. Port Alfred.
+5. East London.
+
+The technical architecture must support nationwide coverage from the beginning, even though initial data collection and validation will concentrate on the Eastern Cape.
+
+## 2.3 Initial species database
+
+Initial marine species research:
+
+- Kob / Kabeljou.
+- Yellowtail.
+- Geelbek.
+- Shad / Elf.
+- Snoek.
+- Cape bream.
+- Blacktail.
+- Garrick / Leervis.
+- Hottentot.
+- Various tuna species.
+
+Initial freshwater species research:
+
+- Bass.
+- Carp.
+- Tilapia.
+- Barbel.
+- Trout.
+
+Species inclusion, distribution and legal fishing restrictions must be researched and verified.
+
+---
+
+# 3. MASTER DEVELOPMENT ROADMAP
+
+Development will be divided into eight major phases.
+
+Every phase must contain:
+
+- Objectives.
+- Detailed tasks.
+- Research requirements.
+- Dependencies.
+- Expected deliverables.
+- Testing requirements.
+- Acceptance criteria.
+- Outstanding questions.
+- Completion status.
+
+No phase will be considered complete merely because development work has started or code has been written.
+
+---
+
+# 4. PHASE 1 – RESEARCH AND DATA FEASIBILITY
+
+**Priority: Highest**
+
+## Objective
+
+Determine which South African and international datasets can realistically support FishIQ.
+
+We must establish what information exists, where it comes from, how it can be accessed and whether it is suitable for commercial use.
+
+## 4.1 Reference application research
+
+Investigate Fishing Points and Fishbrain.
+
+Tasks:
+
+1. Document all publicly visible features.
+2. Analyse map functionality.
+3. Analyse fishing forecast functionality.
+4. Investigate species information.
+5. Investigate tide and marine condition displays.
+6. Analyse catch reporting.
+7. Identify features requiring external hardware.
+8. Distinguish publicly available information from proprietary functionality.
+9. Identify features particularly relevant to South African anglers.
+10. Produce a comparison and feature requirements assessment.
+
+Deliverable: Reference application functionality report.
+
+## 4.2 South African data provider investigation
+
+Investigate:
+
+- South African Navy Hydrographic Office (SANHO).
+- Department of Forestry, Fisheries and the Environment (DFFE).
+- Ocean and Coastal Information Management System (OCIMS).
+- Marine Information Management System (MIMS).
+- Southern African Data Centre for Oceanography (SADCO).
+- South African universities and marine research institutions.
+- Department of Water and Sanitation (DWS).
+- South African Weather Service (SAWS).
+- Relevant research organisations and commercial providers.
+
+For every provider, establish:
+
+1. Available datasets.
+2. Geographical coverage.
+3. Spatial resolution.
+4. Temporal resolution.
+5. Historical data availability.
+6. Download options.
+7. API availability.
+8. Access restrictions.
+9. Licensing conditions.
+10. Commercial usage rights.
+11. Costs.
+12. Reliability and known limitations.
+
+Deliverable: Initial South African data-source register.
+
+## 4.3 International data providers
+
+Investigate:
+
+- Copernicus Marine Service.
+- GEBCO.
+- NOAA.
+- NASA Earth observation datasets.
+- Global oceanographic databases.
+- Suitable satellite ocean-colour services.
+- Suitable global and regional weather models.
+
+Determine which international datasets can supplement missing South African information.
+
+Deliverable: International data-source assessment.
+
+## 4.4 Data feasibility assessment
+
+Classify every investigated dataset:
+
+- Available and verified.
+- Available but requires permission.
+- Available with commercial restrictions.
+- Available but insufficiently detailed.
+- Available but outdated.
+- Paid access.
+- Unavailable.
+- Requires further investigation.
+
+Deliverable: Data feasibility report and list of outstanding research questions.
+
+**Phase 1 acceptance criteria:**
+
+- All major data categories investigated.
+- Initial providers identified.
+- Important access and licensing restrictions documented.
+- Data gaps identified.
+- Preliminary technical feasibility established.
+
+---
+
+# 5. PHASE 2 – BATHYMETRY AND UNDERWATER MAPPING
+
+**Priority: Critical research dependency**
+
+## Objective
+
+Determine how detailed and accurate underwater maps can realistically become across South Africa.
+
+Bathymetric information may be one of our most difficult data requirements. We must investigate this thoroughly before designing fishing hotspot functionality around detailed seabed information.
+
+## 5.1 GEBCO investigation
+
+Tasks:
+
+1. Obtain the latest available GEBCO bathymetry grid.
+2. Obtain the corresponding source Type Identifier (TID) grid.
+3. Extract Eastern Cape coverage.
+4. Inspect Gqeberha and surrounding fishing areas.
+5. Compare apparent grid resolution with actual source information.
+6. Identify areas of interpolation.
+7. Identify areas supported by measured bathymetric information.
+8. Assess seabed detail and suitability for fishing maps.
+9. Investigate update frequency.
+10. Document licensing and attribution requirements.
+
+Important distinction: A 15 arc-second grid does not mean the seabed has been directly surveyed at that resolution.
+
+## 5.2 SANHO investigation
+
+Tasks:
+
+1. Identify relevant hydrographic survey products.
+2. Investigate bathymetric survey archives.
+3. Establish whether historical survey information is available.
+4. Determine the geographical coverage of surveys.
+5. Investigate survey resolution and measurement accuracy.
+6. Establish the process for requesting access.
+7. Investigate commercial licensing and costs.
+8. Determine whether selected datasets can be licensed for FishIQ.
+9. Record unavailable or restricted information.
+
+## 5.3 OCIMS and MIMS investigation
+
+Tasks:
+
+1. Search available marine spatial datasets.
+2. Investigate bathymetric records.
+3. Investigate research vessel survey records.
+4. Identify datasets contributed by universities.
+5. Identify data custodians.
+6. Investigate downloadable datasets.
+7. Investigate available map services.
+8. Record access restrictions.
+9. Compare information against GEBCO.
+10. Identify possible higher-resolution alternatives.
+
+## 5.4 Additional survey investigation
+
+Investigate:
+
+- University research surveys.
+- Historical hydrographic surveys.
+- Scientific vessel measurements.
+- Harbour and port survey records.
+- Commercial hydrographic survey providers.
+- Fishing vessel depth measurements.
+- Crowdsourced sonar information.
+
+## 5.5 Bathymetry fallback strategy
+
+FishIQ will support a tiered mapping approach.
+
+**Level 1 – Official high-resolution surveys**
+
+Use verified and appropriately licensed hydrographic surveys.
+
+**Level 2 – Research surveys**
+
+Use suitable university and research-vessel datasets.
+
+**Level 3 – Global bathymetry**
+
+Use GEBCO and other suitable global datasets.
+
+**Level 4 – Crowdsourced measurements**
+
+Investigate contributions from fishing vessels and compatible sonar devices.
+
+Data must be quality-controlled before incorporation.
+
+## 5.6 Mapping quality classification
+
+Every mapped area should have an associated data-quality classification.
+
+Possible classifications:
+
+- Directly surveyed.
+- Research-derived.
+- Modelled or interpolated.
+- Coarse global estimate.
+- Unknown source quality.
+
+The application must never present interpolated or coarse depth information as detailed surveyed seabed information.
+
+**Phase 2 deliverables:**
+
+- Eastern Cape bathymetry coverage assessment.
+- Bathymetry source register.
+- Data-quality assessment.
+- Mapping resolution recommendations.
+- Access and licensing report.
+- Fallback strategy.
+- National bathymetry feasibility assessment.
+
+---
+
+# 6. PHASE 3 – ENVIRONMENTAL DATA INFRASTRUCTURE
+
+## Objective
+
+Establish the automated collection, storage, processing and monitoring infrastructure.
+
+## 6.1 Ocean temperature
+
+Investigate:
+
+- Satellite sea surface temperature.
+- Modelled ocean temperature.
+- Historical temperature observations.
+- Temperature at different depths.
+- Temperature fronts.
+- Seasonal variations.
+
+Determine the most suitable combination of satellite observations and model data.
+
+## 6.2 Ocean currents
+
+Investigate:
+
+- Surface current direction.
+- Surface current speed.
+- Current changes.
+- Ocean eddies.
+- Upwelling.
+- Agulhas Current behaviour.
+- Regional circulation patterns.
+
+## 6.3 Ocean colour and biological productivity
+
+Investigate:
+
+- Chlorophyll-a concentration.
+- Satellite ocean colour.
+- Phytoplankton indicators.
+- Water productivity.
+- Suspended material.
+- Water clarity indicators where suitable.
+
+Account for cloud cover, satellite gaps and limitations in interpreting chlorophyll as an indicator of fish presence.
+
+## 6.4 Weather conditions
+
+Investigate:
+
+- Wind speed.
+- Wind direction.
+- Gusts.
+- Atmospheric pressure.
+- Pressure changes.
+- Rainfall.
+- Air temperature.
+- Humidity.
+
+## 6.5 Waves and swell
+
+Investigate:
+
+- Significant wave height.
+- Swell direction.
+- Swell period.
+- Wind waves.
+- Wave forecasts.
+- Coastal exposure.
+
+## 6.6 Tidal information
+
+Investigate:
+
+- Official tide predictions.
+- Tide height.
+- High and low water.
+- Incoming and outgoing tide.
+- Tidal range.
+- Local variations.
+- Appropriate tidal datum.
+
+Official tide information must be assessed for licensing before commercial use.
+
+## 6.7 Moon and astronomical information
+
+Investigate:
+
+- Moon phase.
+- Moonrise and moonset.
+- Sunrise and sunset.
+- Lunar illumination.
+- Seasonal astronomical patterns.
+
+## 6.8 Freshwater conditions
+
+Investigate available information relating to:
+
+- Dam levels.
+- Water temperature.
+- River flow.
+- Water quality.
+- Rainfall.
+- Water releases.
+- Seasonal conditions.
+
+## 6.9 Data infrastructure implementation
+
+Tasks:
+
+1. Establish data provider connections.
+2. Implement automated retrieval.
+3. Standardise units.
+4. Standardise coordinates.
+5. Standardise timestamps to UTC internally.
+6. Convert to South African local time for display.
+7. Store original source timestamps.
+8. Record retrieval and processing times.
+9. Implement historical data storage.
+10. Implement caching.
+11. Implement data-quality checks.
+12. Implement missing-data handling.
+13. Implement monitoring and failure alerts.
+14. Document every data transformation.
+
+**Phase 3 deliverable:** Operational environmental data infrastructure.
+
+---
+
+# 7. PHASE 4 – SOUTH AFRICAN SPECIES INTELLIGENCE
+
+## Objective
+
+Develop a reliable biological knowledge base for individual South African fish species.
+
+## 7.1 Species research
+
+For each species, investigate:
+
+- Scientific name.
+- Common South African names.
+- Geographic distribution.
+- Preferred habitat.
+- Preferred depth range.
+- Temperature preferences.
+- Seasonal distribution.
+- Feeding behaviour.
+- Spawning periods.
+- Migration patterns.
+- Tidal influences.
+- Relevant environmental factors.
+- Conservation status.
+- Legal size limits.
+- Bag limits.
+- Seasonal restrictions.
+
+## 7.2 Research sources
+
+Investigate:
+
+- South African fisheries research.
+- DFFE scientific publications.
+- South African university research.
+- Peer-reviewed scientific papers.
+- Species distribution databases.
+- Regional fisheries information.
+- Verified local fishing records.
+
+## 7.3 Species knowledge database
+
+Each species record should include:
+
+- Unique species identifier.
+- Scientific name.
+- Common names.
+- Habitat information.
+- Geographic distribution.
+- Environmental preferences.
+- Seasonal information.
+- Supporting references.
+- Confidence in available information.
+- Last reviewed date.
+
+**Phase 4 deliverable:** Verified South African species knowledge base.
+
+---
+
+# 8. PHASE 5 – FISHING INTELLIGENCE AND PREDICTION ENGINE
+
+## Objective
+
+Develop our own species-specific fishing prediction algorithms.
+
+## 8.1 Prediction variables
+
+Investigate the influence of:
+
+- Water temperature.
+- Temperature fronts.
+- Ocean currents.
+- Chlorophyll indicators.
+- Bathymetry.
+- Habitat suitability.
+- Tide movement.
+- Wind.
+- Swell.
+- Atmospheric pressure.
+- Moon phase.
+- Time of day.
+- Season.
+- Historical catches.
+
+Different variables will carry different importance depending on the species and fishing environment.
+
+## 8.2 Prediction development
+
+Tasks:
+
+1. Establish baseline species models.
+2. Define environmental suitability variables.
+3. Investigate species-specific weighting.
+4. Develop location suitability calculations.
+5. Develop feeding opportunity indicators.
+6. Identify potential habitat hotspots.
+7. Develop recommended fishing windows.
+8. Develop prediction confidence calculations.
+9. Store historical predictions.
+10. Compare predictions with actual catches.
+11. Identify model weaknesses.
+12. Improve algorithms using validated observations.
+
+## 8.3 Prediction output
+
+FishIQ should eventually answer:
+
+- Which species are worth targeting?
+- Where are conditions most promising?
+- What time should I fish?
+- What environmental factors are favourable?
+- Which conditions are unfavourable?
+- How reliable is this prediction?
+
+Scores must represent estimated fishing suitability, not a guaranteed probability of catching a fish.
+
+**Phase 5 deliverable:** Independently developed and testable prediction engine.
+
+---
+
+# 9. PHASE 6 – APPLICATION DEVELOPMENT
+
+## Objective
+
+Build the FishIQ mobile-first PWA.
+
+## 9.1 Application structure
+
+Initial proposed sections:
+
+1. Home dashboard.
+2. Interactive fishing map.
+3. Fishing forecast.
+4. Species intelligence.
+5. Fishing conditions.
+6. Catch reports.
+7. Fishing history.
+8. User profile.
+9. Application settings.
+
+## 9.2 Interactive fishing map
+
+Investigate and implement:
+
+- South African coastline.
+- Inland water bodies.
+- Bathymetric depth contours.
+- Reefs and underwater structures where supported by reliable data.
+- Environmental overlays.
+- Potential fishing hotspots.
+- GPS positioning.
+- Distance measurement.
+- Map layer controls.
+- Data-quality indicators.
+
+## 9.3 Fishing forecast
+
+Display:
+
+- Overall fishing suitability.
+- Species-specific recommendations.
+- Recommended locations.
+- Best fishing windows.
+- Tide information.
+- Marine conditions.
+- Weather.
+- Prediction confidence.
+
+## 9.4 Species profiles
+
+Display:
+
+- Species photographs.
+- Identification information.
+- Distribution.
+- Habitat.
+- Seasonal patterns.
+- Preferred environmental conditions.
+- Legal fishing information.
+
+## 9.5 Catch reporting
+
+Allow users to submit:
+
+- Species.
+- Location.
+- Date and time.
+- Catch size and weight.
+- Bait or lure.
+- Fishing method.
+- Environmental conditions.
+- Optional photograph.
+
+Implement privacy controls for precise fishing locations.
+
+## 9.6 Technical implementation
+
+Establish:
+
+- PWA architecture.
+- Backend services.
+- Database structure.
+- Mapping framework.
+- API architecture.
+- Authentication.
+- User permissions.
+- Scheduled data collection.
+- Caching.
+- Offline support.
+- Security.
+- Backup and recovery.
+- Monitoring.
+
+**Phase 6 deliverable:** Functional FishIQ application.
+
+---
+
+# 10. PHASE 7 – EASTERN CAPE PILOT AND VALIDATION
+
+## Objective
+
+Test FishIQ against actual fishing conditions and results.
+
+## 10.1 Initial pilot locations
+
+- Gqeberha.
+- Jeffreys Bay.
+- St Francis Bay.
+- Port Alfred.
+- East London.
+
+## 10.2 Validation tasks
+
+1. Verify incoming environmental data.
+2. Check timestamp consistency.
+3. Check geographical accuracy.
+4. Validate bathymetry quality.
+5. Generate daily species predictions.
+6. Record prediction history.
+7. Collect actual catch reports.
+8. Compare predicted and observed conditions.
+9. Measure prediction performance.
+10. Identify seasonal differences.
+11. Identify location-specific differences.
+12. Refine prediction algorithms.
+
+## 10.3 Performance measurement
+
+Track:
+
+- Prediction accuracy.
+- Species recommendation performance.
+- Fishing window performance.
+- Location recommendation performance.
+- Data availability.
+- Data freshness.
+- Prediction confidence calibration.
+
+Do not confuse a favourable fishing suitability score with a verified catch probability.
+
+**Phase 7 deliverable:** Validated Eastern Cape pilot.
+
+---
+
+# 11. PHASE 8 – NATIONAL EXPANSION
+
+## Objective
+
+Expand FishIQ to all major South African fishing regions.
+
+Investigate and progressively add:
+
+- Western Cape.
+- Northern Cape.
+- Eastern Cape.
+- KwaZulu-Natal.
+- Free State.
+- Gauteng.
+- Mpumalanga.
+- Limpopo.
+- North West.
+
+Extend coverage to coastal areas, dams, rivers and estuaries.
+
+Additional tasks:
+
+1. Expand environmental data coverage.
+2. Expand species information.
+3. Expand fishing location databases.
+4. Improve regional prediction models.
+5. Increase community participation.
+6. Validate predictions in new regions.
+7. Monitor national data availability.
+8. Improve application performance.
+9. Establish ongoing research and maintenance.
+
+**Phase 8 deliverable:** Nationwide South African fishing intelligence platform.
+
+---
+
+# 12. DATA SOURCE REGISTER
+
+This register is the starting point for investigating all potential data providers.
+
+Every source must eventually have a documented assessment.
+
+| Provider | Intended use | Initial status |
+|---|---|---|
+| SANHO | Hydrographic surveys and tides | Investigate access and licensing |
+| GEBCO | Global bathymetry | Initial source identified |
+| OCIMS | South African marine data discovery | Portal identified |
+| MIMS / SADCO | Historical marine observations | Repository identified |
+| Copernicus Marine | Temperature, currents and ocean models | Products identified |
+| NASA | Satellite observations | Investigate suitable products |
+| SAWS | South African weather | Investigate API and licensing |
+| DWS | Inland water information | Investigate datasets |
+| Universities | Research surveys and biological data | Investigate availability |
+| Commercial providers | Supplementary marine and mapping data | Investigate if necessary |
+
+No provider will be marked fully verified until its actual data products, access, usage rights and suitability have been tested.
+
+## Required source record
+
+For each dataset, record:
+
+1. Provider.
+2. Dataset name.
+3. Dataset description.
+4. Geographical coverage.
+5. Spatial resolution.
+6. Temporal resolution.
+7. Historical availability.
+8. Update frequency.
+9. Access method.
+10. Licensing.
+11. Commercial rights.
+12. Cost.
+13. Known limitations.
+14. Quality assessment.
+15. Alternative source.
+16. Verification date.
+17. Current implementation status.
+
+---
+
+# 13. TECHNICAL ARCHITECTURE REQUIREMENTS
+
+The final architecture will be selected following research and feasibility testing.
+
+The system must support:
+
+- Multiple independent data providers.
+- Automated data collection.
+- Historical environmental storage.
+- Species-specific prediction models.
+- Geographical queries.
+- Map overlays.
+- User-generated catch records.
+- Data-quality monitoring.
+- Nationwide expansion.
+- Secure authentication.
+- Backups and disaster recovery.
+
+## Data integrity rules
+
+1. Retain source timestamps.
+2. Store UTC internally.
+3. Display South African local time where appropriate.
+4. Never combine observations from different times without clearly identifying the difference.
+5. Record source and retrieval time.
+6. Distinguish observed data from modelled data.
+7. Handle missing information explicitly.
+8. Never invent missing values.
+9. Track dataset versions.
+10. Preserve historical predictions for validation.
+
+---
+
+# 14. TESTING AND QUALITY ASSURANCE
+
+Each feature must have defined acceptance criteria.
+
+Testing categories:
+
+- Data accuracy.
+- Data freshness.
+- API reliability.
+- Geographic accuracy.
+- Timestamp consistency.
+- Prediction validation.
+- Mobile usability.
+- PWA functionality.
+- Offline behaviour.
+- Security.
+- Performance.
+- Backup and recovery.
+
+A feature is not complete until the required tests have passed.
+
+Known limitations must be documented rather than hidden.
+
+---
+
+# 15. PROJECT MANAGEMENT AND CHANGE CONTROL
+
+This document is the single authoritative source of truth for FishIQ.
+
+## 15.1 Change management
+
+Every significant change must include:
+
+- Date.
+- Affected section.
+- Previous requirement.
+- New requirement.
+- Reason for change.
+- Impact on other components.
+- Approval status.
+
+## 15.2 Feature status definitions
+
+**Planned:** Identified but not yet investigated or approved.
+
+**Researching:** Under investigation.
+
+**Blocked:** Dependent on unresolved information or access.
+
+**Approved:** Requirements and approach accepted.
+
+**In development:** Implementation underway.
+
+**Testing:** Implementation complete but not yet verified.
+
+**Complete:** Acceptance criteria passed.
+
+**Deferred:** Intentionally postponed.
+
+**Rejected:** Investigated and not proceeding.
+
+## 15.3 Milestone closure
+
+Every phase must have:
+
+1. Completed tasks.
+2. Outstanding tasks.
+3. Research findings.
+4. Known limitations.
+5. Testing results.
+6. Approved decisions.
+7. Updated roadmap.
+8. Next phase dependencies.
+
+No phase may be silently skipped.
+
+---
+
+# 16. INITIAL PROJECT RISKS
+
+| Risk | Mitigation |
+|---|---|
+| Limited high-resolution bathymetry | Multiple data sources and fallback levels |
+| Restricted hydrographic data | Investigate access and licensing early |
+| Insufficient local catch records | Develop community reporting |
+| Inconsistent environmental data | Quality checks and source comparison |
+| Cloud-obstructed satellite imagery | Alternative observations and model data |
+| Poor regional model resolution | Investigate higher-resolution alternatives |
+| Inaccurate species assumptions | Use scientific references and validation |
+| Prediction uncertainty | Confidence indicators and historical testing |
+| Data provider changes | Modular provider integrations |
+| Commercial data costs | Assess costs before architectural commitments |
+
+---
+
+# 17. OUTSTANDING RESEARCH QUESTIONS
+
+These questions must be resolved as the project progresses.
+
+### Bathymetry
+
+- What high-resolution South African seabed surveys can we access?
+- Can SANHO provide or license suitable information?
+- Which Eastern Cape locations have the best surveyed coverage?
+- Can university and research-vessel datasets fill gaps?
+- Can commercial fishing sonar data be used?
+- What resolution is realistically achievable?
+
+### Marine data
+
+- Which temperature dataset is best for the Eastern Cape?
+- Which current model represents the Agulhas Current adequately?
+- Which satellite ocean-colour products are suitable?
+- What are the best wave and swell forecast sources?
+- Can we access useful historical datasets?
+
+### Tides
+
+- What official tidal prediction data can we legally use?
+- Are suitable API or automated retrieval options available?
+- What are the restrictions on commercial redistribution?
+
+### Species intelligence
+
+- Which species have sufficient scientific information for initial models?
+- Which species are most important to Eastern Cape anglers?
+- Which environmental factors have demonstrated predictive value?
+
+### Commercial and operational
+
+- What will the data infrastructure cost?
+- Which datasets require paid licences?
+- What are the hosting requirements?
+- What are the expected data storage requirements?
+- Which third-party services introduce operational dependencies?
+
+---
+
+---
+
+# 21. PROJECT PROGRESS UPDATE – 2 DECEMBER 2026
+
+**Document version:** 1.1  
+**Purpose:** Record verified project progress since the initial blueprint was prepared.  
+**This update does not mark Phase 1 or Phase 2 complete.**
+
+## 21.1 Project repository
+
+The official project repository is:
+
+- GitHub: https://github.com/Double-IQ/FISH-IQ
+
+The repository was confirmed empty when checked on 2 December 2026. This master blueprint is being established as the repository's `README.md` and authoritative project reference. Future approved progress and decisions must be reflected here.
+
+## 21.2 Current milestone position
+
+**M1 – South African Data Feasibility Assessment: In progress.**
+
+The immediate technical workstream is **M1.1 – Eastern Cape bathymetry data feasibility**, with Gqeberha / Algoa Bay as the initial detailed test area.
+
+### GEBCO regional test
+
+The following have been established:
+
+- GEBCO 2026 is the selected global baseline candidate for the initial test.
+- Its grid interval is 15 arc-seconds. This is grid spacing, not proof that the seabed was directly surveyed at that resolution.
+- The matching Type Identifier (TID) grid is required so that measured and derived areas can be distinguished.
+- The agreed regional extraction bounds are:
+  - West: 24.0° E
+  - East: 29.0° E
+  - South: 34.9° S
+  - North: 31.0° S
+- Both the elevation grid and matching TID grid must be obtained and inspected together.
+- The official GEBCO subset application and CEDA-hosted NetCDF/OPeNDAP archive routes have been identified.
+
+**Important outstanding limitation:** Neither regional raster has yet been successfully downloaded into the project workspace. A direct CEDA data request failed at the network/DNS access stage in the working environment, and the browser-based GEBCO subset interface could not be operated from the available browser access. Therefore no actual regional depth values, TID distribution, or raster comparison has yet been analysed. The download and inspection tasks remain open.
+
+### Eastern Cape higher-resolution survey leads
+
+Research has identified a promising SAIAB / ACEP GeMaP lead:
+
+- GeMaP is associated with multibeam sonar, backscatter and seabed mapping capability.
+- An ACEP annual report records more than 45 km² of new multibeam data collected in Algoa Bay in 2022.
+- Other research records indicate multibeam mapping in the wider East London–Kei Mouth area and additional unpublished survey datasets along parts of the Eastern Cape coast.
+- These references establish promising survey leads, not confirmed access to complete, licensed, downloadable datasets.
+
+The next investigation must establish exact survey footprints, data custodians, available processed bathymetry and backscatter, spatial resolution, vertical datum, access conditions, commercial-use permissions and any fees. SAIAB / ACEP GeMaP is a priority contact. No institutional dataset has yet been received or inspected.
+
+### Other bathymetry discovery sources
+
+The following sources have been identified for continued investigation:
+
+- SANHO – official hydrographic survey records, charting information and access/licensing requirements.
+- OCIMS – marine spatial data discovery and dataset-custodian identification.
+- MIMS / SADCO – marine research and survey catalogue records.
+- Council for Geoscience – geoscientific data catalogue and identified sonar-related records.
+- SAEOSS – discovery of research datasets and associated metadata.
+
+Identification of a portal or catalogue is not evidence that a particular dataset is downloadable or licensed for commercial redistribution. Those points remain to be verified for each dataset.
+
+## 21.3 M1.1 task tracker
+
+| Task | Status | Evidence / next action |
+|---|---|---|
+| Identify GEBCO regional bathymetry source | Complete | GEBCO 2026 identified |
+| Identify matching TID source | Complete | GEBCO 2026 TID identified |
+| Define Eastern Cape test bounds | Complete | 24.0°–29.0° E, 31.0°–34.9° S |
+| Identify official regional download routes | Complete | GEBCO subset application and CEDA archive identified |
+| Download and clip bathymetry grid | Outstanding | Obtain regional raster |
+| Download and clip matching TID grid | Outstanding | Obtain matching regional raster |
+| Inspect actual depth and TID values | Outstanding | Requires both rasters |
+| Identify Algoa Bay multibeam survey lead | Complete – lead identified | ACEP report records >45 km² collected in 2022 |
+| Obtain exact Algoa Bay survey footprint | Outstanding | Request/locate GeMaP survey metadata |
+| Obtain processed multibeam bathymetry/backscatter | Outstanding | Confirm custodian, format and availability |
+| Verify resolution and vertical datum | Outstanding | Inspect survey metadata |
+| Confirm commercial-use permissions and costs | Outstanding | Obtain written licence terms |
+| Investigate SANHO survey access | In progress | Identify relevant Eastern Cape products and request process |
+| Investigate OCIMS records and custodians | In progress | Identify underlying datasets and access routes |
+| Investigate MIMS / SADCO survey records | In progress | Match catalogue records to usable files |
+| Investigate CGS and SAEOSS records | In progress | Confirm relevant records and data access |
+
+## 21.4 Data-quality rules confirmed for bathymetry
+
+The project will distinguish at least three practical levels:
+
+1. **Regional baseline:** GEBCO or another suitable broad-coverage grid, with source quality interpreted using its TID or equivalent provenance metadata.
+2. **Survey enhanced:** appropriately licensed and validated multibeam or singlebeam survey data, including metadata and backscatter where available.
+3. **Fishing-ground detail:** verified seabed features such as reefs, ledges, gullies and pinnacles, supported by sufficiently detailed survey evidence and/or validated observations.
+
+A coarse or interpolated grid must not be presented as detailed surveyed seabed. Bathymetry intended for fishing intelligence must not be represented as safe navigation data.
+
+## 21.5 Immediate next actions
+
+1. Obtain the agreed GEBCO 2026 regional elevation and TID subsets.
+2. Inspect their actual values and provenance distribution.
+3. Obtain the GeMaP / ACEP Algoa Bay survey footprint and metadata.
+4. Establish whether processed multibeam bathymetry and backscatter can be licensed for FishIQ.
+5. Continue SANHO, OCIMS, SADCO/MIMS and CGS discovery in parallel; institutional replies must not block work on public datasets.
+6. Update this document with measured findings only after source files or authoritative metadata have been inspected.
+
+## 21.6 Change log
+
+| Date | Version | Change |
+|---|---|---|
+| 1 Dec 2026 | 1.0 | Initial master project blueprint created |
+| 2 Dec 2026 | 1.1 | Recorded repository baseline, M1/M1.1 progress, GEBCO test bounds, bathymetry source leads, verified limitations and outstanding tasks |
+
+**Milestone discipline:** M1 and M1.1 remain open. No raster download, depth/TID analysis, institutional data receipt, commercial licence approval, or bathymetry validation is claimed by this update.
+
