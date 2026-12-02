@@ -1682,3 +1682,104 @@ https://ocims.environment.gov.za/MSP_process
 
 **Evidence status:** The MIMS catalogue, the MIMS Data Policy, the DFFE data-request instructions, the Port St Johns cruise metadata, SOMISANA product metadata, OCIMS MSP information and the official Hydrographic Act have been inspected. No new raw bathymetry file has been downloaded. No survey footprint, depth grid or multibeam resolution is inferred from a cruise title alone. No additional commercial rights are claimed beyond the licence actually attached to a specific dataset record.
 
+
+
+---
+
+# 30. NATIONAL BIODIVERSITY ASSESSMENT: EASTERN CAPE MULTIBEAM INVENTORY AND DATA CUSTODIAN LEAD – 2 DECEMBER 2026
+
+A closer examination of the National Biodiversity Assessment 2018 (NBA 2018), Technical Report Volume 4, has revealed a substantially stronger Eastern Cape bathymetry lead than the single GeMaP Seascapes record previously identified. The report's Table 6 lists multiple unpublished geoscience datasets and names the people or organisations that supplied them.
+
+## 30.1 Thirteen multibeam datasets spanning Mazeppa Bay to Port Alfred
+
+NBA 2018 Table 6 identifies an **East London multibeam collection consisting of 13 datasets spanning the mid-shelf between Mazeppa Bay and Port Alfred**. The report says these were used as baseline data to delineate reef and reef-mosaic ecosystems.
+
+The report lists:
+- Survey method: multibeam.
+- Geographic description: East London; mid-shelf between Mazeppa Bay and Port Alfred.
+- Number of datasets: 13.
+- Listed raster filenames: `1.Overlay1.tiff` through `14.Overlay1.tiff`, with file 13 absent from the sequence.
+- Source/custodian attribution in the table: unpublished data, Andrew Green.
+
+This is a concrete named collection and a direct route to a person associated with the data, rather than a general request to an institution. The 13 datasets are not currently available as a public download through the report; the report identifies them as unpublished data.
+
+Primary source: NBA 2018 Technical Report Volume 4, Table 6, page 60:
+https://opus.sanbi.org/sanbiserver/api/core/bitstreams/d46ae1a0-6625-4381-a70e-079099bb2c20/content#page=103
+
+## 30.2 Related ACEP Imida multibeam and seabed mapping
+
+The same table identifies a second Eastern Cape lead:
+- Area: Gxulu area, south of East London.
+- Method: multibeam.
+- Description: multibeam data and video surveys used to classify and delineate Gxulu Canyon and reefs into flat reef with veneer, reef mosaic and rugged-relief reef mosaic.
+- Source: unpublished ACEP Imida project data, digitised by Tamsyn Livingstone.
+- Listed GIS filenames: `Bathy1.shp` through `Bathy14.shp`.
+
+The table also identifies further Eastern Cape side-scan sonar and geological interpretation layers around Southwest of Kei Mouth, Kei Mouth, Morgan's Bay and Mazeppa Bay. Some are attributed to Andrew Green and some to the ACEP Imida project. These are potentially useful habitat/substrate layers even where they are not raw bathymetry.
+
+The ACEP Imida project overview confirms that the project undertook shelf, shelf-edge, slope and canyon surveys, including the Kei River fluvial fan and nearshore reef habitat, and used ROV dives to support mapping. This provides a project-level route to trace the survey products and their current custodians.
+
+Sources:
+- NBA 2018 Table 6, page 60: https://opus.sanbi.org/sanbiserver/api/core/bitstreams/d46ae1a0-6625-4381-a70e-079099bb2c20/content#page=103
+- ACEP Imida project overview: https://www.marineprotectedareas.org.za/about
+
+## 30.3 Relationship to the East London 450 km² multibeam study
+
+The 2017 UKZN MSc dissertation *Marine geology of the East London continental shelf* reports that approximately **450 km²** of the wider 6,615 km² study area was continuously mapped using multibeam bathymetry. Its study region extends from Port Alfred to Mazeppa Bay, matching the broad geographic span described for the 13-dataset collection in NBA 2018.
+
+This geographic and subject overlap makes the dissertation and the NBA table an especially strong combined lead. However, FishIQ must not assume they are independent datasets or add their area figures together. The 13 raster overlays may represent some or all of the same survey coverage, processed derivatives, or a related subset. The exact relationship requires confirmation from the data custodian.
+
+The dissertation also reports:
+- 5 × 5 m final bathymetry grid.
+- Approximately 50 cm depth resolution.
+- Co-registered pseudo-side-scan/backscatter products.
+- Multibeam acquisition corrected for vessel motion, including heave, pitch and yaw.
+
+These are reported study specifications, not independently inspected file properties. The source files, vertical datum, full survey footprint, processing lineage and current rights holder remain to be confirmed.
+
+Dissertation repository record:
+https://researchspace.ukzn.ac.za/items/5ee1b8b2-898f-46d0-8d26-859601f5ba31
+
+## 30.4 Named data lead: Professor Andrew Green, UKZN
+
+The NBA table attributes the 13 East London multibeam datasets to unpublished data supplied by Andrew Green. UKZN's current Geology discipline page lists Professor Andrew Green as Head of Discipline, and UKZN's 2021 institutional profile identifies him as Head of the Marine Geology Research Unit.
+
+A publicly published academic correspondence address for Professor Green is **greena1@ukzn.ac.za**. This address appears in a peer-reviewed South African Journal of Science article and in an earlier ACEP programme framework. It should be checked against his current institutional profile before relying on it for formal correspondence.
+
+This makes Professor Green the highest-priority direct contact for the East London / Mazeppa / Port Alfred collection. The request should be specific: identify the 13 TIFF overlays, confirm whether they relate to the 2017 dissertation's ~450 km² multibeam survey, request the survey footprints and source/processed files, and establish the current custodian and applicable access/reuse terms.
+
+Sources:
+- UKZN current Geology discipline listing: https://agriculture-science.ukzn.ac.za/discipline/geology/
+- UKZN institutional profile: https://ndabaonline.ukzn.ac.za/StoryPrinter.aspx?id=11608
+- Published academic correspondence record: https://journals.sajs.aosis.co.za/index.php/sajs/article/view/969/1372
+
+## 30.5 Separate >500 km² Eastern Cape coverage report
+
+A 2017 SAMSS conference abstract by Andrew Green and co-authors reports more than **500 km²** of multibeam coverage spanning East London to the Kei River shelf. This is another confirmation that substantial high-resolution survey work exists in the region.
+
+The >500 km² abstract, the ~450 km² dissertation figure and the 13-dataset NBA inventory may describe overlapping or differently defined survey coverage. They must remain separate reported figures until their footprints and survey identifiers are reconciled. Do not sum them.
+
+Source: SAMSS 2017 Congress Book, abstract “The Eastern Cape shelf: exciting new insights from multibeam bathymetry”:
+https://sancor.nrf.ac.za/Documents/SAMSS%202017%20Congress%20Book.pdf#page=254
+
+## 30.6 MIMS/SADCO finding: a discovery archive, but not yet a raw bathymetry source
+
+The live MIMS catalogue was inspected. Its main catalogue is accessible and exposes filters and records for research-vessel cruises and ocean datasets. The catalogue includes a Port St Johns CTD and Bathymetry Survey record for Algoa Voyage 198 (8–13 May 2013), but the record examined is a CTD dataset; its title alone does not establish that raw bathymetric soundings or multibeam files are included.
+
+MIMS also lists the SA-Southeast Hindcast V1.0 and Forecast V1.0 products centred on Algoa Bay. Their model bathymetry is interpolated from SANHO digital navigation charts and the southeast model grid has variable horizontal resolution of approximately 0.5–3 km. These are potentially useful for oceanographic context and model-derived depth, not substitutes for high-resolution source survey data.
+
+Sources:
+- MIMS catalogue: https://data.ocean.gov.za/mims/catalog/
+- Port St Johns cruise record: https://data.ocean.gov.za/mims/catalog/10.15493/dea.mims.26052219
+- SA-Southeast Forecast record: https://data.ocean.gov.za/mims/catalog/10.15493/SOMISANA.11052026
+
+## 30.7 Priority actions arising from this discovery
+
+1. **Professor Andrew Green / UKZN:** request the 13 TIFF overlays and the underlying survey data or a representative sample; ask for the full footprints, acquisition dates, vessel/instrument, grid resolution, vertical datum, processing history, and current data custodian.
+2. Ask whether the 13 overlays correspond to the ~450 km² East London multibeam coverage in the 2017 Dlamini dissertation and/or the >500 km² SAMSS 2017 abstract.
+3. Ask for the Gxulu / ACEP Imida multibeam and video products, including the `Bathy1.shp`–`Bathy14.shp` layers and any underlying bathymetric grids.
+4. Ask whether the side-scan and geological interpretation layers around Kei Mouth, Morgan's Bay and Mazeppa Bay can be supplied as GIS files with metadata.
+5. Establish who owns or controls each source file, whether the data are available for commercial downstream analysis, and what attribution, redistribution or derivative-product conditions apply. Do not treat the word “unpublished” as itself proving either permission or prohibition.
+6. Keep the 450 km², >500 km² and 13-file coverage descriptions separate until the footprints have been reconciled.
+
+**Evidence status:** The NBA 2018 table, UKZN dissertation repository record, SAMSS abstract, ACEP Imida project overview, and current UKZN Geology listing have been inspected. This establishes the existence of a specific unpublished Eastern Cape multibeam collection, a named academic data lead and related ACEP Imida mapping products. The actual TIFF, shapefile, XYZ, bathymetry grid and raw survey files have not yet been obtained or inspected. No resolution, vertical datum or commercial-use permission is asserted for the 13 TIFF files themselves.
