@@ -6,7 +6,7 @@
 |---|---|
 | Project | FishIQ |
 | Document | Master Project Blueprint |
-| Version | 1.7 |
+| Version | 1.8 |
 | Created | 1 December 2026 |
 | Status | Foundation / Research – M1.1 in progress |
 | Initial region | Eastern Cape, South Africa |
@@ -448,7 +448,6 @@ Investigate:
 - Seasonal astronomical patterns.
 
 ## 6.8 Freshwater conditions
-
 Investigate available information relating to:
 
 - Dam levels.
@@ -897,7 +896,6 @@ Every significant change must include:
 - Reason for change.
 - Impact on other components.
 - Approval status.
-
 ## 15.2 Feature status definitions
 
 **Planned:** Identified but not yet investigated or approved.
@@ -1107,6 +1105,7 @@ A coarse or interpolated grid must not be presented as detailed surveyed seabed.
 | 2 Dec 2026 | 1.5 | Added UKZN thesis supervisors as the documented academic route for East London data enquiries and a separate >500 km² Eastern Cape multibeam coverage lead; explicitly prevented double-counting potentially overlapping survey coverage |
 | 2 Dec 2026 | 1.6 | Clarified the distinction between SAEOSS's explicit “No License Provided” catalogue status and the separate GeMaP metadata's restricted/noncommercial statement; documented FishIQ's non-ownership and commercial-use assessment approach |
 | 2 Dec 2026 | 1.7 | Added South African Copyright Act and case-law review of factual measurements versus data compilations; clarified SAEOSS catalogue metadata, resource availability and the unresolved legal effect of GeMaP access wording |
+| 2 Dec 2026 | 1.8 | Reviewed the full public GeMaP survey inventory and the August 2026 ACEP 2027–2029 framework; identified new RV Observer survey opportunities in Algoa Bay and East London and a current platform contact |
 
 **Milestone discipline:** M1 and M1.1 remain open. No raster download, depth/TID analysis, institutional data receipt, commercial licence approval, or bathymetry validation is claimed by this update.
 
@@ -1347,7 +1346,6 @@ Further research has strengthened the route for investigating the East London–
 ## 25.1 UKZN academic custodians and research supervisors
 
 The University of KwaZulu-Natal ResearchSpace record for Nontuthuzo Dlamini's 2017 MSc dissertation, *Marine geology of the East London continental shelf*, identifies the dissertation supervisors as:
-
 - Professor Andrew Green.
 - Dr Errol Wiles.
 - Nonkululeko Dladla.
@@ -1520,4 +1518,72 @@ This is not a finding that commercial use is definitely authorised, nor a findin
 6. Continue the GEBCO 2026 elevation/TID extraction and the independent East London multibeam custodian investigation; neither workstream should wait for this one dataset.
 
 **Evidence status:** SAEOSS catalogue metadata and the current consolidated Act have been inspected. Relevant SCA judgments have been located and reviewed at the level of their published summaries/text. The actual Seascapes XYZ file and any access agreement have not been inspected. No legal clearance is claimed.
+
+---
+
+# 28. GeMaP INVENTORY AND 2027–2029 EASTERN CAPE SURVEY OPPORTUNITY – 2 DECEMBER 2026
+
+This update records a review of the public NRF-SAIAB GeMaP bathymetry portal and the August 2026 NRF/ACEP 2027–2029 framework document.
+
+## 28.1 Public GeMaP portal inventory
+
+The GeMaP public bathymetry portal lists survey records with multibeam bathymetry and, for many surveys, backscatter, inertial navigation and sound-velocity-profile products.
+
+The visible inventory includes:
+- Blood Reef 2020 – 50 km².
+- uMdloti Main Reef 2020 – 17 km².
+- Rosie Snowball 2021 – 27 km².
+- uMdloti Steep 2021 – 20 km².
+- Ballito Birthday 2021 – 20 km².
+- Zinkwazi Partial 2021 – 10 km².
+- Several additional 2022 KZN survey blocks.
+- MB11_12/2022 Seascapes – 18 km².
+- ACEP Northern KZN Canyons – 200 km².
+
+The visible portal inventory is predominantly KwaZulu-Natal. The Seascapes MB11_12/2022 record is the only clearly identified Eastern Cape / Algoa Bay survey entry in the visible list reviewed for this update. This does not prove that no other Eastern Cape GeMaP surveys exist; it means no further Eastern Cape survey block was identified in the portal inventory inspected.
+
+Portal: https://nrfsaiab.wixsite.com/gemapocean/bathymetry
+
+## 28.2 Updated official ACEP GeMaP capability and operating area
+
+The NRF's **African Coelacanth Ecosystem Programme – Marine Infrastructure-Linked Funding Instrument, Framework Document (August 2026)** provides a current official description of GeMaP access for the 2027–2029 cycle.
+
+It states that:
+- GeMaP multibeam sonar is available on RV Phakisa or RV Observer.
+- RV Observer survey opportunities are planned for the East London, Mossel Bay or Algoa Bay areas.
+- The stated allocation is one 21-day survey period per year, subject to weather and operational availability.
+- The operating limit is normally 30 nautical miles from port, with case-by-case discussion possible.
+- The stated multibeam capability for RV Observer in the Eastern Cape is 15–750 m water depth.
+- The framework identifies the system as Teledyne SeaBat 7101 with SBG Apogee Navsight inertial navigation, Valeport sound-velocity profiling and QPS acquisition/processing software.
+- Survey design and data collection support are available through the programme; geoscience projects are expected to include a geoscientist to process data and produce final products.
+
+The document also lists **Thami Wanda** as the GeMaP platform contact at **t.wanda@saiab.nrf.ac.za** and gives **Dr Anthony Bernard** as the infrastructure-related contact.
+
+Source: NRF ACEP Framework Document, August 2026:
+https://www.nrf.ac.za/wp-content/uploads/2026/08/African-Coelacanth-Ecosystem-Programme-Framework-2027.pdf
+
+The 15–750 m figure is a platform capability statement, not evidence that all Eastern Cape waters in that depth range have already been surveyed. It supersedes neither the need to obtain individual survey footprints nor the need to verify each dataset's actual resolution, vertical datum and quality.
+
+## 28.3 Practical opportunity for FishIQ
+
+The 2027–2029 framework creates a potential route to improve Eastern Cape bathymetry coverage through collaboration with an approved research team using RV Observer and GeMaP.
+
+Potential target areas named in the framework include:
+- Algoa Bay.
+- East London.
+- Mossel Bay.
+
+FishIQ could explore a research collaboration in which a suitable academic or research partner proposes a survey with a clearly defined scientific component, while FishIQ contributes a fishing-habitat or fisheries-intelligence question and helps specify useful outputs. This is a possible collaboration route, not a right to book the platform or a commercial data licence.
+
+The framework's 2027–2029 application call had a stated applicant closing date of 25 September 2026 and a designated-authority submission deadline of 13 October 2026. The framework listed 15 December 2026 for announcements. Those deadlines have passed or are imminent as of this document date, so FishIQ should not assume that it can submit a new application in the current round. The immediate action is to discuss possible collaboration with the platform manager and identify the next suitable funding or access route.
+
+## 28.4 Immediate follow-up
+
+1. Contact the GeMaP platform manager using the current 2026 framework contact and ask whether the 2022 Seascapes survey files can be made available for evaluation, and what the exact access terms are.
+2. Ask for the full Eastern Cape GeMaP survey inventory, including any unpublished or non-portal survey blocks.
+3. Ask whether the 2027–2029 RV Observer programme has already identified survey priorities for Algoa Bay and East London.
+4. Explore whether a university, SAIAB or ACEP research team could collaborate on a future survey with a relevant FishIQ research question.
+5. For any new survey, request a data-management and reuse arrangement at proposal stage that explicitly addresses commercial downstream use, attribution, derived products, hosting and redistribution. Research access should not be assumed to confer commercial rights automatically.
+
+**Evidence status:** The public GeMaP inventory and the August 2026 NRF ACEP framework have been inspected. The framework verifies a future survey access pathway and official technical capability, not the existence of additional completed survey datasets. No new bathymetry files have been received, and no commercial reuse rights have been granted.
 
