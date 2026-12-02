@@ -1783,3 +1783,80 @@ Sources:
 6. Keep the 450 km², >500 km² and 13-file coverage descriptions separate until the footprints have been reconciled.
 
 **Evidence status:** The NBA 2018 table, UKZN dissertation repository record, SAMSS abstract, ACEP Imida project overview, and current UKZN Geology listing have been inspected. This establishes the existence of a specific unpublished Eastern Cape multibeam collection, a named academic data lead and related ACEP Imida mapping products. The actual TIFF, shapefile, XYZ, bathymetry grid and raw survey files have not yet been obtained or inspected. No resolution, vertical datum or commercial-use permission is asserted for the 13 TIFF files themselves.
+
+
+---
+
+# 31. ACEP IMIDA MULTIBEAM SURVEY FOOTPRINT, PLATFORM PROVENANCE AND CURRENT CONTACT DETAILS – 2 DECEMBER 2026
+
+A further source review has strengthened the Eastern Cape multibeam lead and clarified the platform/data relationship.
+
+## 31.1 Published survey footprint and acquisition history
+
+A peer-reviewed 2020 study of rhodolith beds off the Kei River states that the ACEP Imida Frontiers surveys used a **Reson 7101 multibeam echosounder** to collect bathymetry and backscatter in 2016. Subsequent dredge sampling and ROV surveys were conducted in January and May 2017.
+
+The study gives the survey region as between **Kayser's Beach (33.207°S, 27.613°E) and the Kei River mouth (32.635°S, 28.429°E)**. It reports 100 ROV visual surveys and 30 dredge samples across depth ranges of approximately 30–220 m and 25–214 m respectively. These are survey-programme and ground-truthing extents; they must not be interpreted as a continuous multibeam coverage polygon without the actual line plan or footprint.
+
+This provides a geographically defined, fisheries-relevant Eastern Cape survey programme that overlaps the broader East London/Amathole region. It is separate evidence from the 13 East London mid-shelf raster datasets in the NBA inventory; the precise overlap and data lineage still need confirmation.
+
+Source:
+https://www.mdpi.com/1424-2818/12/4/125
+
+## 31.2 ACEP GeMaP platform and data provenance
+
+The SAIAB ACEP 2022 report contains a GeMaP section with the explicit statement: **“These data are the property of ACEP, any use must be acknowledged.”** The report also shows a processed bathymetric map with depth relative to mean sea level and identifies Dr Errol Wiles and Mr T. Eriksen as the people who generated the illustrated product.
+
+The same report describes the GeMaP Reson SeaBat 7101 system and associated sound-velocity and navigation equipment. A separate ACEP 2021 report describes the SeaBat 7101, SBG Apogee inertial navigation, sound-velocity profiling and the data backup arrangements, including local archive and cloud storage.
+
+This is significant provenance evidence: for GeMaP-collected data, ACEP is expressly identified in an official programme report as the property holder, and use is to be acknowledged. The statement is not, by itself, a complete commercial licence or a detailed redistribution policy. FishIQ should request the applicable ACEP data-use terms and determine whether downstream commercial analysis, derived bathymetry products, map display, hosting and redistribution are permitted.
+
+Sources:
+- ACEP Report 2022, GeMaP section: https://saiab.ac.za/wp-content/uploads/2023/02/ACEP-Report-2022_Email.pdf
+- ACEP Report 2021, GeMaP section: https://saiab.ac.za/wp-content/uploads/2023/02/ACEP-Report-2021-email.pdf
+
+## 31.3 Verified current UKZN contact details for Professor Andrew Green
+
+The UKZN College of Agriculture, Engineering and Science **2025 Directory of Experts** lists Professor Andrew Green under coastal and marine geology, sea-level change and coastal impacts. It provides:
+- Email: **greena1@ukzn.ac.za**
+- Office: **031 260 7924**
+- Mobile: **076 819 5632**
+- Discipline: Geological Sciences, School of Agricultural, Earth and Environmental Sciences.
+
+This is a stronger and more recent verification of the contact details than relying solely on older publication correspondence details.
+
+Source:
+https://agriculture-science.ukzn.ac.za/wp-content/uploads/2025/05/CAES-Directory-of-experts-2025.pdf
+
+## 31.4 ACEP Imida project leadership contact
+
+The Marine Protected Areas South Africa project overview identifies the ACEP Imida Frontiers Project as led by fisheries scientist **Sven Kerwath**, supported by **Denham Parker**. It states that the project collected linefish abundance data, conducted benthic biodiversity surveys, and mapped selected areas in the Amathole Offshore MPA, including shelf, shelf-edge, slope, canyon, Kei River fluvial fan and nearshore reef environments.
+
+The University of Cape Town staff profile for Sven Kerwath lists:
+- Email: **SvenK@daff.gov.za**
+- Alternative email: **SvenKerwath@gmail.com**
+- Office phone: **021 402 3017**
+- Mobile: **083 991 4641**
+
+These are published contact details, but should be checked before formal correspondence. Sven is a useful parallel contact for the Imida project history, fisheries component, survey planning and identification of project partners. For actual GeMaP data custody, ACEP/SAIAB and the platform/data managers remain the primary route.
+
+Sources:
+- Project overview: https://www.marineprotectedareas.org.za/about
+- UCT staff profile: https://science.uct.ac.za/department-biological-sciences/staff-academic-staff/honorary-associate-professor-sven-kerwath
+
+## 31.5 Updated data request strategy
+
+FishIQ now has two complementary named routes:
+1. **Professor Andrew Green / UKZN:** the 13 unpublished East London multibeam raster overlays, underlying survey collection, 2017 dissertation data and associated marine geology products.
+2. **ACEP / SAIAB GeMaP and the Imida project leadership:** the 2016 Reson 7101 bathymetry/backscatter survey data between Kayser's Beach and the Kei River, associated ROV/video ground-truthing, dredge stations and processed products.
+
+The request should seek:
+- Actual bathymetry and backscatter files (XYZ, BAG, GeoTIFF, grids or other available formats).
+- Survey line plans and spatial footprints.
+- Acquisition dates, vessel, sonar configuration and processing software.
+- Horizontal and vertical reference systems, tidal corrections and sound-velocity/motion processing.
+- Grid cell size, sounding density and quality-control information.
+- ROV video/station positions and any seabed classification products.
+- The current data custodian and the applicable terms for commercial downstream analysis, derivative products, display, hosting and redistribution.
+- Whether files can be supplied as a small evaluation sample before any wider data-access arrangement.
+
+**Evidence status:** The published Imida study verifies the 2016 Reson 7101 bathymetry/backscatter acquisition and broad survey-programme extent. The ACEP 2022 report explicitly identifies ACEP as property holder for GeMaP data and requires acknowledgement. UKZN's 2025 directory verifies Andrew Green's current listed contact details. No underlying Imida raw bathymetry files have yet been received or inspected, and the ACEP acknowledgement statement must not be mistaken for a complete commercial-use licence.
