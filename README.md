@@ -6,7 +6,7 @@
 |---|---|
 | Project | FishIQ |
 | Document | Master Project Blueprint |
-| Version | 1.4 |
+| Version | 1.5 |
 | Created | 1 December 2026 |
 | Status | Foundation / Research – M1.1 in progress |
 | Initial region | Eastern Cape, South Africa |
@@ -1003,7 +1003,7 @@ These questions must be resolved as the project progresses.
 
 # 21. PROJECT PROGRESS UPDATE – 2 DECEMBER 2026
 
-**Document version:** 1.4  
+**Document version:** 1.5  
 **Purpose:** Record verified project progress since the initial blueprint was prepared.  
 **This update does not mark Phase 1 or Phase 2 complete.**
 
@@ -1110,6 +1110,7 @@ A coarse or interpolated grid must not be presented as detailed surveyed seabed.
 | 2 Dec 2026 | 1.2 | Added a verified GeMaP Seascapes 2022 XYZ survey metadata record, footprint, 1 m bin size, datum/accuracy fields and noncommercial access restriction; added East London multibeam study evidence |
 | 2 Dec 2026 | 1.3 | Verified GEBCO 2026 CEDA archive structure, separate elevation/TID NetCDF subset forms, public-domain/free-use statement, TID variable definitions and safety disclaimer; regional data extraction remains outstanding |
 | 2 Dec 2026 | 1.4 | Added SAEOSS DOI/catalogue record and named SAIAB contact for Seascapes bathymetry; clarified catalogue licence field versus underlying metadata restriction; added peer-reviewed East London multibeam data provenance and resolution evidence |
+| 2 Dec 2026 | 1.5 | Added UKZN thesis supervisors as the documented academic route for East London data enquiries and a separate >500 km² Eastern Cape multibeam coverage lead; explicitly prevented double-counting potentially overlapping survey coverage |
 
 **Milestone discipline:** M1 and M1.1 remain open. No raster download, depth/TID analysis, institutional data receipt, commercial licence approval, or bathymetry validation is claimed by this update.
 
@@ -1339,3 +1340,54 @@ The current OCIMS homepage also carries a notice about infrastructure redesign a
 5. Continue GEBCO 2026 regional elevation and TID extraction independently; no regional raster has yet been downloaded or analysed.
 
 **Evidence status:** The SAEOSS metadata record and DOI have been inspected. The catalogue names a contact but supplies no licence. The GeMaP source metadata's restricted/noncommercial wording remains controlling until the data owner confirms otherwise. The 2023 publication verifies technical details and historical access provenance for East London/Morgan Bay multibeam data, but no underlying files or commercial rights have been obtained. No new depth raster analysis is claimed.
+
+
+---
+
+# 25. EASTERN CAPE MULTIBEAM CUSTODIAN ROUTE – 2 DECEMBER 2026
+
+Further research has strengthened the route for investigating the East London–Kei Mouth multibeam data.
+
+## 25.1 UKZN academic custodians and research supervisors
+
+The University of KwaZulu-Natal ResearchSpace record for Nontuthuzo Dlamini's 2017 MSc dissertation, *Marine geology of the East London continental shelf*, identifies the dissertation supervisors as:
+
+- Professor Andrew Green.
+- Dr Errol Wiles.
+- Nonkululeko Dladla.
+
+The dissertation preface confirms that the work was undertaken at UKZN under their supervision and that the project was funded by the National Research Foundation and the African Coelacanth Ecosystem Programme (ACEP).
+
+This gives FishIQ a documented academic route to ask who currently holds the underlying multibeam, backscatter and seismic files, whether the files remain accessible, and which organisation controls permission for reuse. It does not prove that the supervisors personally own or can license all source data.
+
+The dissertation repository record:
+https://researchspace.ukzn.ac.za/items/5ee1b8b2-898f-46d0-8d26-859601f5ba31
+
+A publicly listed academic contact for Professor Andrew Green appears in scientific author/member records as greena1@ukzn.ac.za. Treat this as a candidate institutional contact and verify it through UKZN before sending formal licensing or data requests.
+
+## 25.2 Separate regional coverage lead – East London to Kei River shelf
+
+A South African marine science conference abstract titled **“The Eastern Cape shelf: exciting new insights from multibeam bathymetry”** reports more than 500 km² of multibeam seafloor coverage spanning East London to the Kei River shelf.
+
+The abstract describes the work as high-resolution multibeam mapping and notes that the resulting data informed scientific advice for the proposed Offshore Amathole Marine Protected Area and improvements to national habitat mapping.
+
+This is an additional published coverage lead. It must not be added arithmetically to the approximately 450 km² figure recorded for the East London dissertation study: the geographical areas and underlying survey blocks may overlap, and the sources do not establish that they are separate, non-overlapping collections.
+
+Conference source:
+https://sancor.nrf.ac.za/Documents/SAMSS%202017%20Congress%20Book.pdf#page=254
+
+## 25.3 Data enquiry route and questions
+
+The first enquiry should be directed to the UKZN Marine Geology research group / Professor Andrew Green, with the specific dissertation and conference abstract referenced. The request should ask the institution to identify the present data custodian if the original files are held elsewhere.
+
+Requested information:
+1. Full survey footprint polygons and individual survey block identifiers.
+2. Whether the >500 km² conference coverage and the dissertation's approximately 450 km² mapping refer to overlapping or distinct data.
+3. Original multibeam soundings and processed 1 m grids, including coordinate reference system.
+4. Backscatter mosaics, side-scan sonar and seismic products, where available.
+5. Vertical datum, tidal corrections, sound-velocity processing and quality-control documentation.
+6. Data collection and processing dates, vessel and sonar configuration.
+7. Current data owner/custodian and any third-party rights.
+8. Permission and pricing for commercial use in a subscription fishing-intelligence platform, including derived maps and hosted services.
+
+**Evidence status:** The dissertation repository identifies the supervisors and funding context. The 2017 conference abstract reports more than 500 km² of coverage. These records establish an enquiry route and a further coverage lead only; no survey files, complete footprints, current custodian confirmation or commercial licence have been obtained.
