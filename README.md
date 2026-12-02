@@ -6,7 +6,7 @@
 |---|---|
 | Project | FishIQ |
 | Document | Master Project Blueprint |
-| Version | 1.1 |
+| Version | 1.2 |
 | Created | 1 December 2026 |
 | Status | Foundation / Research – M1.1 in progress |
 | Initial region | Eastern Cape, South Africa |
@@ -1073,10 +1073,10 @@ Identification of a portal or catalogue is not evidence that a particular datase
 | Download and clip matching TID grid | Outstanding | Obtain matching regional raster |
 | Inspect actual depth and TID values | Outstanding | Requires both rasters |
 | Identify Algoa Bay multibeam survey lead | Complete – lead identified | ACEP report records >45 km² collected in 2022 |
-| Obtain exact Algoa Bay survey footprint | Outstanding | Request/locate GeMaP survey metadata |
+| Obtain GeMaP survey footprint metadata | Partially complete | One 2022 Seascapes survey record located; it is not yet proven to represent the full >45 km² Algoa Bay collection |
 | Obtain processed multibeam bathymetry/backscatter | Outstanding | Confirm custodian, format and availability |
-| Verify resolution and vertical datum | Outstanding | Inspect survey metadata |
-| Confirm commercial-use permissions and costs | Outstanding | Obtain written licence terms |
+| Verify resolution and vertical datum | Partially complete | One 2022 Seascapes record specifies 1 × 1 m bin size and MSL; tidal epoch is unknown |
+| Confirm commercial-use permissions and costs | Restriction identified | The located 2022 Seascapes record is marked restricted and noncommercial; written commercial permission is still outstanding |
 | Investigate SANHO survey access | In progress | Identify relevant Eastern Cape products and request process |
 | Investigate OCIMS records and custodians | In progress | Identify underlying datasets and access routes |
 | Investigate MIMS / SADCO survey records | In progress | Match catalogue records to usable files |
@@ -1107,6 +1107,104 @@ A coarse or interpolated grid must not be presented as detailed surveyed seabed.
 |---|---|---|
 | 1 Dec 2026 | 1.0 | Initial master project blueprint created |
 | 2 Dec 2026 | 1.1 | Recorded repository baseline, M1/M1.1 progress, GEBCO test bounds, bathymetry source leads, verified limitations and outstanding tasks |
+| 2 Dec 2026 | 1.2 | Added a verified GeMaP Seascapes 2022 XYZ survey metadata record, footprint, 1 m bin size, datum/accuracy fields and noncommercial access restriction; added East London multibeam study evidence |
 
 **Milestone discipline:** M1 and M1.1 remain open. No raster download, depth/TID analysis, institutional data receipt, commercial licence approval, or bathymetry validation is claimed by this update.
+
+---
+
+# 22. VERIFIED EASTERN CAPE MULTIBEAM RECORD – 2 DECEMBER 2026
+
+This section records a significant advance in M1.1. A specific GeMaP survey metadata file has now been located and inspected. This is stronger evidence than a general reference to the platform or a published survey image.
+
+## 22.1 GeMaP Seascapes 2022 – MB11_12_2022
+
+The NRF-SAIAB GeMaP bathymetry portal links a metadata file for **MB11_12/2022 Seascapes Project**. The metadata file itself identifies the combined MB11_2022 and MB12_2022 surveys.
+
+| Metadata field | Recorded value |
+|---|---|
+| Project | SeaScapes 2022 |
+| Survey element | MB11_12_2022 |
+| Survey date | 28 November 2022 |
+| Survey type | Hydrographic survey |
+| Associated data filename | MB11_12_2022.xyz |
+| Data format | XYZ, tab-delimited |
+| Recorded area | 18 km² |
+| System | Multibeam echosounder |
+| Vessel | RV Observer |
+| Horizontal datum | WGS-84 |
+| Projected coordinate system | UTM South, Zone 35 (24°E–30°E) |
+| Horizontal accuracy (metadata-implied) | ±0.5 m |
+| Vertical reference | Mean Sea Level (MSL) |
+| Vertical accuracy (metadata-implied) | ±0.5 m |
+| Bin size | 1 × 1 m |
+| Sounding editing | Edited for bad soundings |
+| Tide correction | Tide applied |
+| Heave correction | Delayed heave, post-processed |
+| Tidal epoch | Unknown |
+| Access constraint | Restricted |
+| Use constraint | Noncommercial purposes only |
+
+### Recorded bounding coordinates
+
+- West: 24.843889° E
+- East: 24.913510° E
+- South: 34.191235° S
+- North: 34.144122° S
+
+The metadata abstract describes a broader Seascapes research programme covering two shallow coastal seascapes: Swartkops Estuary to Maitlands Estuary, and Aston Bay to Oyster Bay. The coordinate bounds above are the bounds recorded in this particular metadata record; they must not be treated as the full extent of both programme areas.
+
+### Important access and licensing finding
+
+The metadata explicitly labels access as **Restricted** and use as **Noncommercial purposes only**. It identifies the associated XYZ file but does not provide an unrestricted public download link for the data file.
+
+**Current FishIQ decision:** This record is valuable evidence that 1 m binned multibeam bathymetry exists in the Eastern Cape. It is not currently an approved production data source for a commercial FishIQ service. We must request written permission and commercial licensing terms from the data custodian before using, adapting, hosting, redistributing or deriving commercial products from it.
+
+The metadata identifies the GeMaP Manager as the data contact and SAIAB as the organisation. The current SAIAB public contact channel should be used to confirm the appropriate custodian and current contact details. An old metadata contact address should not be assumed current without confirmation.
+
+## 22.2 Relationship to the reported Algoa Bay 2022 collection
+
+The ACEP 2022/23 report separately records that GeMaP collected more than 45 km² of new multibeam data during third-quarter 2022 surveys from RV Observer, targeting depths of 10–30 m. The report associates this work with Algoa Bay and notes that the platform's multibeam echosounder was used on RV Observer for the first time.
+
+The 18 km² MB11_12_2022 metadata record is a specific Seascapes dataset. It must not be assumed to represent all of the >45 km² reported collection. The exact relationship between the record, the wider collection and any other survey blocks still requires confirmation from GeMaP.
+
+The ACEP report also states that the data are the property of ACEP and that use must be acknowledged. This reinforces the need to obtain explicit permission and licence terms rather than treating a published figure or metadata file as an open commercial licence.
+
+## 22.3 Additional Eastern Cape multibeam research – East London shelf
+
+A 2017 University of KwaZulu-Natal MSc dissertation, *Marine geology of the East London continental shelf* by Nontuthuzo Dlamini, reports that approximately 450 km² of the wider 6,615 km² study area was mapped continuously using multibeam bathymetry.
+
+The dissertation describes the study area as extending from Port Alfred in the south to Mazeppa Bay in the north. It reports geomorphological features including coast-parallel ridges, seafloor depressions and preserved river-valley forms. It also uses multibeam backscatter and seismic information.
+
+This is a separate research lead from the GeMaP Algoa Bay survey. The dissertation is accessible, but no openly downloadable underlying multibeam XYZ/raster dataset or commercial reuse permission has yet been verified. The data custodian, survey source files, spatial footprint, resolution, vertical datum and licence therefore remain outstanding.
+
+## 22.4 GeMaP platform capability – current public description
+
+SAIAB's current public GeMaP information describes two multibeam systems:
+
+- Teledyne Reson SeaBat 7101, associated with the Phakisa vessel in Durban.
+- R2Sonic 2026, associated with the Observer vessel in Gqeberha.
+
+SAIAB describes the platform's marine survey capability as covering depths from approximately 10 m to 700 m below sea level. These are platform capability statements, not proof that every Eastern Cape location has been surveyed to that depth or resolution.
+
+## 22.5 Updated M1.1 conclusions
+
+1. A concrete Eastern Cape multibeam metadata record now exists in the research register: MB11_12_2022.
+2. That record documents a 1 × 1 m bin size and MSL vertical reference, with metadata-implied ±0.5 m horizontal and vertical accuracy.
+3. Its tidal epoch is recorded as unknown, which must be considered in any future vertical-datum harmonisation.
+4. The record is restricted and noncommercial. It cannot currently be treated as a commercially usable FishIQ dataset.
+5. The ACEP report's >45 km² Algoa Bay collection is additional evidence of survey activity, but the full survey footprint and relationship to the 18 km² record remain unconfirmed.
+6. The East London shelf dissertation demonstrates a further large multibeam mapping effort, but access to underlying data has not been established.
+7. GEBCO remains the fallback regional baseline while survey-data permissions and actual file access are investigated.
+
+## 22.6 Immediate follow-up actions
+
+- Ask SAIAB / GeMaP to confirm the exact spatial footprint and file inventory for the >45 km² Algoa Bay 2022 survey.
+- Ask whether MB11_12_2022.xyz can be made available for evaluation and what commercial licensing would cost.
+- Ask whether processed bathymetry grids, backscatter mosaics, sound-velocity profiles and survey QA documentation are available.
+- Confirm the vertical reference, tidal epoch and meaning of the metadata-implied accuracy values.
+- Identify the custodian of the East London shelf multibeam dataset and request its survey footprint and access conditions.
+- Continue the GEBCO regional subset download and paired TID inspection; no GEBCO raster analysis has yet been completed.
+
+**Evidence status:** The MB11_12_2022 metadata has been read. The underlying XYZ survey data has not been obtained or analysed. The East London dissertation has been read for its reported survey extent and findings; its underlying multibeam files have not been obtained. No commercial licence has been granted or confirmed.
 
