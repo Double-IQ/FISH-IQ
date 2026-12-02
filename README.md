@@ -6,7 +6,7 @@
 |---|---|
 | Project | FishIQ |
 | Document | Master Project Blueprint |
-| Version | 1.2 |
+| Version | 1.3 |
 | Created | 1 December 2026 |
 | Status | Foundation / Research – M1.1 in progress |
 | Initial region | Eastern Cape, South Africa |
@@ -1108,6 +1108,7 @@ A coarse or interpolated grid must not be presented as detailed surveyed seabed.
 | 1 Dec 2026 | 1.0 | Initial master project blueprint created |
 | 2 Dec 2026 | 1.1 | Recorded repository baseline, M1/M1.1 progress, GEBCO test bounds, bathymetry source leads, verified limitations and outstanding tasks |
 | 2 Dec 2026 | 1.2 | Added a verified GeMaP Seascapes 2022 XYZ survey metadata record, footprint, 1 m bin size, datum/accuracy fields and noncommercial access restriction; added East London multibeam study evidence |
+| 2 Dec 2026 | 1.3 | Verified GEBCO 2026 CEDA archive structure, separate elevation/TID NetCDF subset forms, public-domain/free-use statement, TID variable definitions and safety disclaimer; regional data extraction remains outstanding |
 
 **Milestone discipline:** M1 and M1.1 remain open. No raster download, depth/TID analysis, institutional data receipt, commercial licence approval, or bathymetry validation is claimed by this update.
 
@@ -1207,4 +1208,65 @@ SAIAB describes the platform's marine survey capability as covering depths from 
 - Continue the GEBCO regional subset download and paired TID inspection; no GEBCO raster analysis has yet been completed.
 
 **Evidence status:** The MB11_12_2022 metadata has been read. The underlying XYZ survey data has not been obtained or analysed. The East London dissertation has been read for its reported survey extent and findings; its underlying multibeam files have not been obtained. No commercial licence has been granted or confirmed.
+
+---
+
+# 23. GEBCO 2026 DATA ACCESS AND USAGE REVIEW – 2 DECEMBER 2026
+
+The official GEBCO and CEDA pages have now been inspected in more detail.
+
+## 23.1 Verified data products and archive structure
+
+The GEBCO 2026 global grid is published at 15 arc-second intervals and is accompanied by a separate Type Identifier (TID) grid.
+
+The CEDA archive contains separate data branches for:
+
+- GEBCO 2026 elevation / ice-surface grid.
+- GEBCO 2026 Type Identifier grid.
+
+Each branch contains NetCDF files and a CEDA OPeNDAP subset form. The elevation OPeNDAP form exposes the `elevation` array with latitude and longitude dimensions. The TID OPeNDAP form exposes the `tid` array with matching latitude and longitude dimensions. This confirms that the two products can be subset independently from their official archived sources.
+
+The official GEBCO download application also supports user-defined geographic subsets and offers NetCDF, GeoTIFF and ESRI ASCII raster formats. The application instructions specify that the user selects the grid version, enters or draws a bounding box, selects the required layer(s) and format, adds them to a basket, submits the request and downloads the processed ZIP when ready.
+
+## 23.2 Usage and safety conditions
+
+GEBCO's current product information states that the grid is placed in the public domain and may be used free of charge, subject to its terms and disclaimer. The CEDA catalogue also lists the dataset as open access and records an Open Government Licence version 3 entry.
+
+The official GEBCO metadata warns that the grid must not be used for navigation or any purpose relating to safety at sea. This restriction must be respected in FishIQ's map labels, user guidance and product claims.
+
+GEBCO assumes a mean-sea-level vertical reference for the global model, but explicitly notes that some shallow-water source data may use a vertical datum other than mean sea level. This limitation is relevant when comparing GEBCO depths with local hydrographic surveys.
+
+The TID grid is essential to FishIQ's quality assessment. Key codes include:
+
+- 10 – singlebeam measurement.
+- 11 – multibeam measurement.
+- 14 – ENC sounding.
+- 17 – combination of direct measurement methods.
+- 40 – satellite-gravity-guided prediction.
+- 41 – computer interpolation.
+- 42 / 43 – chart or ENC contour-derived depth.
+- 44 – mixed measured and derived sources.
+- 70 – pre-generated mixed-source grid.
+- 71 – unknown source.
+
+The TID values must be read from the matching 2026 TID product, not inferred from the visual appearance of the elevation raster.
+
+## 23.3 Download status – unchanged
+
+The official archive paths and subset interfaces are now confirmed, but the regional files have still not been retrieved into the FishIQ working area.
+
+The agreed extraction bounds remain:
+
+- West: 24.0° E
+- East: 29.0° E
+- South: 34.9° S
+- North: 31.0° S
+
+Required outputs remain the matching GEBCO 2026 elevation and TID subsets for this exact region. No actual depth/TID statistics, source percentages, or regional raster visualisation are claimed at this stage.
+
+## 23.4 Current decision
+
+GEBCO 2026 remains the preferred open regional baseline candidate because it has global coverage, a corresponding source-identification grid, official subset mechanisms and public-domain/free-use terms. It is not a substitute for detailed local survey data and must not be presented as navigational information.
+
+**Evidence status:** Official GEBCO 2026 product information, the CEDA catalogue record, the archive directory structure and both OPeNDAP subset forms have been inspected. Regional elevation and TID data have not yet been downloaded or analysed.
 
