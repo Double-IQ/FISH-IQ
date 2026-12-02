@@ -6,7 +6,7 @@
 |---|---|
 | Project | FishIQ |
 | Document | Master Project Blueprint |
-| Version | 1.3 |
+| Version | 1.4 |
 | Created | 1 December 2026 |
 | Status | Foundation / Research – M1.1 in progress |
 | Initial region | Eastern Cape, South Africa |
@@ -1003,7 +1003,7 @@ These questions must be resolved as the project progresses.
 
 # 21. PROJECT PROGRESS UPDATE – 2 DECEMBER 2026
 
-**Document version:** 1.1  
+**Document version:** 1.4  
 **Purpose:** Record verified project progress since the initial blueprint was prepared.  
 **This update does not mark Phase 1 or Phase 2 complete.**
 
@@ -1080,7 +1080,7 @@ Identification of a portal or catalogue is not evidence that a particular datase
 | Investigate SANHO survey access | In progress | Identify relevant Eastern Cape products and request process |
 | Investigate OCIMS records and custodians | In progress | Identify underlying datasets and access routes |
 | Investigate MIMS / SADCO survey records | In progress | Match catalogue records to usable files |
-| Investigate CGS and SAEOSS records | In progress | Confirm relevant records and data access |
+| Investigate CGS and SAEOSS records | In progress | SAEOSS Seascapes record verified; CGS access still to investigate |
 
 ## 21.4 Data-quality rules confirmed for bathymetry
 
@@ -1109,6 +1109,7 @@ A coarse or interpolated grid must not be presented as detailed surveyed seabed.
 | 2 Dec 2026 | 1.1 | Recorded repository baseline, M1/M1.1 progress, GEBCO test bounds, bathymetry source leads, verified limitations and outstanding tasks |
 | 2 Dec 2026 | 1.2 | Added a verified GeMaP Seascapes 2022 XYZ survey metadata record, footprint, 1 m bin size, datum/accuracy fields and noncommercial access restriction; added East London multibeam study evidence |
 | 2 Dec 2026 | 1.3 | Verified GEBCO 2026 CEDA archive structure, separate elevation/TID NetCDF subset forms, public-domain/free-use statement, TID variable definitions and safety disclaimer; regional data extraction remains outstanding |
+| 2 Dec 2026 | 1.4 | Added SAEOSS DOI/catalogue record and named SAIAB contact for Seascapes bathymetry; clarified catalogue licence field versus underlying metadata restriction; added peer-reviewed East London multibeam data provenance and resolution evidence |
 
 **Milestone discipline:** M1 and M1.1 remain open. No raster download, depth/TID analysis, institutional data receipt, commercial licence approval, or bathymetry validation is claimed by this update.
 
@@ -1270,3 +1271,71 @@ GEBCO 2026 remains the preferred open regional baseline candidate because it has
 
 **Evidence status:** Official GEBCO 2026 product information, the CEDA catalogue record, the archive directory structure and both OPeNDAP subset forms have been inspected. Regional elevation and TID data have not yet been downloaded or analysed.
 
+
+
+---
+
+# 24. BATHYMETRY DATA DISCOVERY UPDATE – 2 DECEMBER 2026
+
+This update records two additional source-verification results for M1.1. It does not represent receipt of either underlying survey dataset.
+
+## 24.1 Seascapes 2022 – independent SAEOSS catalogue record
+
+The South African Earth Observation System of Systems (SAEOSS) contains a dedicated record titled **Bathymetry data for Seascapes, December 2022**.
+
+- DOI: [10.15493/NRF.SAIAB.20232501](https://doi.org/10.15493/NRF.SAIAB.20232501)
+- Catalogue record: https://saeoss.sansa.org.za/dataset/bathymetry_data_for_seascapes_december_2022
+- Dataset owner: NRF-SAIAB.
+- Named point of contact: Thamsanqa Wanda, Geologist.
+- Contact email recorded in the catalogue: T.Wanda@saiab.nrf.ac.za.
+- Dataset lineage: combined MB11_2022 and MB12_2022 surveys.
+- Recorded coverage: 18 km².
+- Recorded spatial bounds: 24.843889° E to 24.913510° E; 34.191235° S to 34.144122° S.
+
+The catalogue describes the survey as part of the ACEP Smart Zones MPA / SeaScapes 2022 work and states that it supports seabed mapping, delineation and habitat classification. This is an independent discovery route to the same specific Seascapes survey already documented in Section 22.1; it is not evidence of a second, additional 18 km² survey.
+
+### Licence metadata discrepancy requiring clarification
+
+The SAEOSS catalogue displays **“No License Provided”** and its underlying catalogue fields have no licence identifier. The GeMaP metadata text file inspected for MB11_12_2022 separately states **Restricted** access and **Noncommercial purposes only** use.
+
+These statements must not be treated as equivalent. The absence of a licence in the SAEOSS catalogue does not remove the restriction stated in the source metadata, and it does not grant commercial rights. FishIQ must obtain written confirmation from SAIAB/ACEP of the applicable rights, including whether commercial evaluation, derived products, hosting and redistribution are permitted and on what terms.
+
+The named catalogue contact gives us a more direct, record-specific route for the enquiry. Contact details should still be confirmed as current before relying on them for formal agreements.
+
+## 24.2 East London shelf – further published multibeam provenance
+
+A peer-reviewed 2023 paper, *Anomalously large marine potholes on a submerged relict shore platform: The Eastern Cape shelf of SE Africa*, provides a further technical record of high-resolution multibeam work on the Eastern Cape shelf.
+
+The paper reports that:
+- High-resolution multibeam bathymetry for the East London area to the south and Morgan Bay area to the north was collected using a Reson 7125 multibeam echosounder.
+- The system was coupled to differential GPS and an Applanix POS-MV motion reference unit.
+- Marine GeoSolutions Pty Ltd collected and processed the data.
+- The bathymetry was resolved to a 1 × 1 m grid, with reported depth resolution of approximately 10 cm.
+- The study combined multibeam bathymetry with side-scan sonar, seismic data and ROV observations.
+
+The paper's acknowledgements thank the erstwhile Marine GeoSolutions Pty Ltd for access to the datasets and identify Doug Slogrove for data collection. “Erstwhile” is the wording used in the publication; FishIQ has not verified a current operating business or contact route for that company.
+
+This published paper is a stronger technical source for the stated 1 m grid and approximately 10 cm depth resolution than the earlier manuscript draft, which reported a different approximate depth-resolution figure. The figures should not be blended: the 10 cm figure is attributed specifically to the published 2023 paper and its described dataset.
+
+The paper confirms that high-resolution data were used in the research. It does not provide FishIQ with the underlying survey files or commercial reuse rights. Its acknowledgements indicate that access was arranged through the former company, so the next route is to identify the current custodian or rights holder through the paper's authors, institutional data repositories and any successor/archived project records.
+
+Sources:
+- Published article: https://www.sciencedirect.com/science/article/abs/pii/S0169555X23000934
+- Author/institution record: https://pure.ulster.ac.uk/en/publications/anomalously-large-marine-potholes-on-a-submerged-relict-shore-pla/
+- Related 2017 dissertation record: https://researchspace.ukzn.ac.za/items/5ee1b8b2-898f-46d0-8d26-859601f5ba31
+
+## 24.3 OCIMS / MIMS discovery route – operational note
+
+The current OCIMS website describes MIMS as an archival repository for marine and coastal data and links to the MIMS website. OCIMS also explains that its data portal is a discovery route to metadata and custodians; not every dataset is directly downloadable because access may be subject to licences or embargoes.
+
+The current OCIMS homepage also carries a notice about infrastructure redesign affecting some tools. FishIQ should therefore treat OCIMS/MIMS as a catalogue and custodian-discovery route, not assume that a working viewer or direct data download is currently available.
+
+## 24.4 Updated actions
+
+1. Use the SAEOSS record DOI and the named SAIAB contact to request the MB11_12_2022 XYZ file, full associated survey inventory, footprint polygons, processing products and commercial licence terms.
+2. Ask SAIAB to reconcile the SAEOSS “No License Provided” field with the GeMaP source metadata's restricted/noncommercial terms.
+3. Ask whether the 18 km² record is one block within the wider >45 km² 2022 Algoa Bay collection, and request the complete block-by-block footprint and file list.
+4. Trace the East London/Morgan Bay multibeam data rights and present custodian through the 2023 paper's authors and institutional repositories; request the 1 m bathymetry grid, backscatter, footprint, vertical datum and permission terms.
+5. Continue GEBCO 2026 regional elevation and TID extraction independently; no regional raster has yet been downloaded or analysed.
+
+**Evidence status:** The SAEOSS metadata record and DOI have been inspected. The catalogue names a contact but supplies no licence. The GeMaP source metadata's restricted/noncommercial wording remains controlling until the data owner confirms otherwise. The 2023 publication verifies technical details and historical access provenance for East London/Morgan Bay multibeam data, but no underlying files or commercial rights have been obtained. No new depth raster analysis is claimed.
