@@ -1860,3 +1860,74 @@ The request should seek:
 - Whether files can be supplied as a small evaluation sample before any wider data-access arrangement.
 
 **Evidence status:** The published Imida study verifies the 2016 Reson 7101 bathymetry/backscatter acquisition and broad survey-programme extent. The ACEP 2022 report explicitly identifies ACEP as property holder for GeMaP data and requires acknowledgement. UKZN's 2025 directory verifies Andrew Green's current listed contact details. No underlying Imida raw bathymetry files have yet been received or inspected, and the ACEP acknowledgement statement must not be mistaken for a complete commercial-use licence.
+
+
+---
+
+# 32. GeMaP DATA-MANAGEMENT PLAN: EXPLICIT RIGHTS, EMBARGO AND COMMERCIAL-USE CONDITIONS – 2 DECEMBER 2026
+
+A direct copy of the GeMaP Data Management Plan (DMPonline plan ID 81842), created by Errol Wiles and last modified 6 May 2022, has now been inspected. This is materially more informative than the SAEOSS metadata record alone.
+
+## 32.1 Scope and authority of the plan
+
+The plan is titled **ACEP Geophysics and Mapping Platform**. Its abstract says it defines the Terms of Use and Data Agreements associated with the platform, applies to all research (including Open-Call and ad hoc projects), and that the conditions are to be considered by all platform users and signed off before data acquisition.
+
+The document also contains a project-specific section headed **ACEP SMART ZONES MPA**. It is therefore necessary to distinguish:
+- The general GeMaP platform terms in the plan.
+- The additional project-specific status and sharing statements for ACEP SMART ZONES MPA.
+- Any separate project data agreement and originator-specific arrangements.
+- Older ACEP Imida survey data collected in 2016/2017, which pre-date this 2021–2022 plan and must not automatically be assumed to have been acquired under it.
+
+Source: GeMaP DMPonline plan:
+https://abdn.dmponline.dcc.ac.uk/plans/81842/export.pdf?export%5Bquestion_headings%5D=true&phase_id=All
+
+## 32.2 Ownership and derivatives
+
+Section “How will you manage copyright and Intellectual Property Rights?” states that all data generated entirely or partly by the GeMaP system, or instruments incorporated into it, remain the property of NRF-SAIAB. It expressly includes outputs and derivatives from original raw and processed data. Project IP (concepts, design and related project intellectual property) remains with the originator and associated team.
+
+This is a direct statement of the platform's stated ownership position. It does not establish ownership of unrelated third-party bathymetry merely because GeMaP may store or process it; provenance must be checked for each collection.
+
+## 32.3 Embargo, licence and commercial-use language
+
+The plan states:
+- Data are under a three-year embargo from the last project day.
+- During the embargo, access requests go through the GeMaP manager and are at the discretion of the originator.
+- NRF-SAIAB may release data to third parties in consultation with the originator, where appropriate, under **CC BY-NC-SA**.
+- The ACEP SMART ZONES MPA project section expressly says: **“Data may not be used for commercial gain.”**
+- The data-sharing section says data are to be shared under CC BY-NC-SA terms and that a project data agreement will be drawn up for each project using the platform data, in whole or in part.
+
+CC BY-NC-SA is a noncommercial licence. This is not merely a missing catalogue licence field. For data actually governed by this plan and the stated project agreement, commercial reuse is not permitted under the default sharing terms unless NRF-SAIAB/rightsholders grant a separate appropriate permission or licence.
+
+The three-year embargo does not itself turn data into commercially reusable data when the embargo expires. Expiry affects the time-based access restriction; the noncommercial licence/terms remain a separate issue.
+
+## 32.4 File formats and archive route – actionable technical discovery
+
+The DMP identifies the actual GeMaP file workflow:
+- Raw Reson 7101 multibeam files: HYPACK native `.7K`, `.HSX` and `.RAW` files.
+- Raw inertial navigation data stored on the SBG Navsight unit.
+- Sound-velocity profiles stored as HYPACK `.vel` files and raw SVP files.
+- Processed bathymetry stored as final XYZ datasets in the HYPACK “Sort” folder.
+- Final project products generated in Golden Software Surfer and stored in the “Final Surfer” folder.
+- Raw and final products are to be retained indefinitely on local drives and cloud storage.
+- The plan says processed products, metadata, raw and processed data are to be archived with the SAEON Open Data Platform (ODP); access is via controlled secure links and the GeMaP manager.
+
+This gives FishIQ exact file types and the correct archive route to request. It also indicates that an XYZ point cloud may be the most practical first evaluation file, while native raw files are likely much larger and require specialised processing.
+
+## 32.5 Application to the Eastern Cape leads
+
+**Seascapes / RV Observer 2022:** The 2023 SAIAB/ACEP annual report says GeMaP was mobilised on RV Observer in Q3 2022, targeted depths of 10–30 m and collected more than 45 km² of new data in Algoa Bay. It identifies these data as ACEP property and says use must be acknowledged. The 18 km² MB11_12/2022 SAEOSS metadata record is a specific catalogue entry within this broader survey context, but the relationship between the 18 km² record and the >45 km² project-wide collection needs a full footprint reconciliation. Given the 2022 timing and the DMP's project-specific noncommercial terms, FishIQ should not assume the Seascapes data are commercially reusable.
+
+**ACEP SMART ZONES MPA / KZN datasets:** The DMP expressly identifies the project, its controlled archive and noncommercial use statement. These KZN datasets are useful technical examples of GeMaP output and metadata, but are not a commercial-use shortcut for FishIQ.
+
+**ACEP Imida 2016/2017:** The published Imida study documents a Reson 7101 multibeam survey before the DMP's 2021 start date. The 2021–2022 GeMaP plan cannot automatically be applied retroactively to that older collection. The separate ACEP 2022 report statement about GeMaP data property and acknowledgement also does not, on its own, establish the exact licence for the 2016/2017 Imida survey. The relevant acquisition agreement, funding terms, project data agreement and current rights holder must be identified.
+
+## 32.6 Commercial strategy and next steps
+
+1. Ask NRF-SAIAB/GeMaP whether any Eastern Cape datasets are available under a separate commercial licence, or whether a commercial-use permission can be negotiated notwithstanding the standard CC BY-NC-SA terms.
+2. Ask for the exact project data agreement applying to the 2022 Seascapes survey and confirm the last project day, embargo expiry and current archive record.
+3. Ask for the full >45 km² Seascapes footprint and the relationship between it and the 18 km² MB11_12/2022 catalogue record.
+4. For ACEP Imida 2016/2017, ask the project investigators and SAIAB for the original acquisition agreement and project-specific data-use terms; do not assume the 2021–2022 DMP governs it.
+5. Prioritise independent commercial sources in parallel: GEBCO public-domain baseline, commercial or separately licensed hydrographic surveys, and data collected by FishIQ under its own survey agreement.
+6. Treat published report figures and maps as discovery evidence only; a published bathymetry image or chart is not equivalent to receiving the underlying XYZ/grid data and rights.
+
+**Evidence status:** The complete GeMaP DMP has been inspected, including its general platform terms, ownership/derivatives section, embargo and sharing terms, specific ACEP SMART ZONES MPA statements, file formats and SAEON ODP archive workflow. The SAIAB 2023 report confirms more than 45 km² of GeMaP multibeam collection in Algoa Bay during Q3 2022 at 10–30 m depth. The legal terms for the older ACEP Imida 2016/2017 collection remain unresolved and must be assessed separately. No bathymetry files have yet been downloaded from the GeMaP archive.
