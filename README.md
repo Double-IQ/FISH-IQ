@@ -6,7 +6,7 @@
 |---|---|
 | Project | FishIQ |
 | Document | Master Project Blueprint |
-| Version | 1.6 |
+| Version | 1.7 |
 | Created | 1 December 2026 |
 | Status | Foundation / Research – M1.1 in progress |
 | Initial region | Eastern Cape, South Africa |
@@ -397,8 +397,7 @@ Investigate:
 - Phytoplankton indicators.
 - Water productivity.
 - Suspended material.
-- Water clarity indicators where suitable.
-Account for cloud cover, satellite gaps and limitations in interpreting chlorophyll as an indicator of fish presence.
+- Water clarity indicators where suitable.Account for cloud cover, satellite gaps and limitations in interpreting chlorophyll as an indicator of fish presence.
 
 ## 6.4 Weather conditions
 
@@ -797,8 +796,7 @@ Every source must eventually have a documented assessment.
 | Copernicus Marine | Temperature, currents and ocean models | Products identified |
 | NASA | Satellite observations | Investigate suitable products |
 | SAWS | South African weather | Investigate API and licensing || DWS | Inland water information | Investigate datasets |
-| Universities | Research surveys and biological data | Investigate availability |
-| Commercial providers | Supplementary marine and mapping data | Investigate if necessary |
+| Universities | Research surveys and biological data | Investigate availability || Commercial providers | Supplementary marine and mapping data | Investigate if necessary |
 
 No provider will be marked fully verified until its actual data products, access, usage rights and suitability have been tested.
 
@@ -1097,7 +1095,6 @@ A coarse or interpolated grid must not be presented as detailed surveyed seabed.
 4. Establish whether processed multibeam bathymetry and backscatter can be licensed for FishIQ.
 5. Continue SANHO, OCIMS, SADCO/MIMS and CGS discovery in parallel; institutional replies must not block work on public datasets.
 6. Update this document with measured findings only after source files or authoritative metadata have been inspected.
-
 ## 21.6 Change log
 
 | Date | Version | Change |
@@ -1109,6 +1106,7 @@ A coarse or interpolated grid must not be presented as detailed surveyed seabed.
 | 2 Dec 2026 | 1.4 | Added SAEOSS DOI/catalogue record and named SAIAB contact for Seascapes bathymetry; clarified catalogue licence field versus underlying metadata restriction; added peer-reviewed East London multibeam data provenance and resolution evidence |
 | 2 Dec 2026 | 1.5 | Added UKZN thesis supervisors as the documented academic route for East London data enquiries and a separate >500 km² Eastern Cape multibeam coverage lead; explicitly prevented double-counting potentially overlapping survey coverage |
 | 2 Dec 2026 | 1.6 | Clarified the distinction between SAEOSS's explicit “No License Provided” catalogue status and the separate GeMaP metadata's restricted/noncommercial statement; documented FishIQ's non-ownership and commercial-use assessment approach |
+| 2 Dec 2026 | 1.7 | Added South African Copyright Act and case-law review of factual measurements versus data compilations; clarified SAEOSS catalogue metadata, resource availability and the unresolved legal effect of GeMaP access wording |
 
 **Milestone discipline:** M1 and M1.1 remain open. No raster download, depth/TID analysis, institutional data receipt, commercial licence approval, or bathymetry validation is claimed by this update.
 
@@ -1297,9 +1295,9 @@ The catalogue describes the survey as part of the ACEP Smart Zones MPA / SeaScap
 
 The SAEOSS catalogue displays **“No License Provided”** and its underlying catalogue fields have no licence identifier. The GeMaP metadata text file inspected for MB11_12_2022 separately states **Restricted** access and **Noncommercial purposes only** use.
 
-These statements must not be treated as equivalent. The absence of a licence in the SAEOSS catalogue does not remove the restriction stated in the source metadata, and it does not grant commercial rights. FishIQ must obtain written confirmation from SAIAB/ACEP of the applicable rights, including whether commercial evaluation, derived products, hosting and redistribution are permitted and on what terms.
+These statements must not be treated as equivalent. The SAEOSS catalogue field does not itself state a commercial-use prohibition or grant a commercial licence. The separate GeMaP source metadata contains restricted/noncommercial wording; its legal applicability and effect must be assessed separately rather than automatically treated as a binding condition on every possible use.
 
-The named catalogue contact gives us a more direct, record-specific route for the enquiry. Contact details should still be confirmed as current before relying on them for formal agreements.
+The named catalogue contact gives us a direct, record-specific route to clarify provenance, file access and the meaning of the separate metadata wording. Contact details should still be confirmed as current before relying on them for formal agreements.
 
 ## 24.2 East London shelf – further published multibeam provenance
 
@@ -1337,7 +1335,7 @@ The current OCIMS homepage also carries a notice about infrastructure redesign a
 4. Trace the East London/Morgan Bay multibeam data rights and present custodian through the 2023 paper's authors and institutional repositories; request the 1 m bathymetry grid, backscatter, footprint, vertical datum and permission terms.
 5. Continue GEBCO 2026 regional elevation and TID extraction independently; no regional raster has yet been downloaded or analysed.
 
-**Evidence status:** The SAEOSS metadata record and DOI have been inspected. The catalogue names a contact but supplies no licence. The GeMaP source metadata's restricted/noncommercial wording remains controlling until the data owner confirms otherwise. The 2023 publication verifies technical details and historical access provenance for East London/Morgan Bay multibeam data, but no underlying files or commercial rights have been obtained. No new depth raster analysis is claimed.
+**Evidence status:** The SAEOSS metadata record and DOI have been inspected. The catalogue explicitly displays “No License Provided”; the associated resource is a metadata/catalogue record rather than a direct bathymetry-file download. The separate GeMaP source metadata contains restricted/noncommercial wording, whose legal applicability has not been determined. The 2023 publication verifies technical details and historical access provenance for East London/Morgan Bay multibeam data, but no underlying files or commercial rights have been obtained. No new depth raster analysis is claimed.
 
 
 ---
@@ -1436,4 +1434,90 @@ FishIQ will **not classify the Seascapes dataset as commercially prohibited sole
 The next step is to establish the provenance and access conditions of the actual data file and assess the relevant South African legal position. If production use depends on resolving the effect of the GeMaP noncommercial statement, obtain a focused opinion from a South African intellectual-property lawyer or written clarification from the competent rights-holder. This is a targeted verification step, not a presumption that the data are unavailable.
 
 **Evidence status:** The SAEOSS catalogue field and the separate GeMaP metadata wording have both been inspected. The underlying XYZ file has not been obtained. No determination has been made that the raw measurements are protected or unprotected, that the GeMaP condition is enforceable or unenforceable, or that commercial use has been authorised or prohibited by a competent rights-holder or court.
+
+---
+
+# 27. SOUTH AFRICAN COPYRIGHT REVIEW – FACTUAL MEASUREMENTS, DATA COMPILATIONS AND CATALOGUE STATUS – 2 DECEMBER 2026
+
+This review follows the SAEOSS / GeMaP Seascapes 2022 discovery. It is a preliminary research assessment, not a legal opinion.
+
+## 27.1 SAEOSS catalogue status and what is actually available
+
+The SAEOSS record for **Bathymetry data for Seascapes, December 2022** explicitly displays **“No License Provided.”** The underlying catalogue record has a null licence identifier and is marked not open by the catalogue's open-data indicator. It identifies NRF-SAIAB as the dataset owner and names a Geologist contact.
+
+The record's resource entry points to a catalogue/metadata record at the SAEON catalogue, not to a direct XYZ bathymetry download. Therefore:
+- The metadata is publicly discoverable.
+- The catalogue has not supplied an open licence for the dataset.
+- The catalogue record itself states no commercial-use prohibition.
+- The actual survey file has not been obtained from SAEOSS.
+- The catalogue's “not open” indicator should be read as a catalogue status resulting from the absence of an open licence identifier; it is not, by itself, evidence of a separate statutory prohibition or a direct refusal of access.
+
+Sources:
+- SAEOSS dataset record: https://saeoss.sansa.org.za/dataset/bathymetry_data_for_seascapes_december_2022
+- SAEOSS resource record: https://saeoss.sansa.org.za/dataset/bathymetry_data_for_seascapes_december_2022/resource/32dcb012-58c4-48fe-a685-8be1d85582ce
+
+## 27.2 South African Copyright Act – relevant framework
+
+The current consolidated Copyright Act 98 of 1978 text inspected for this review is updated to 7 May 2025.
+
+Relevant provisions include:
+
+1. **Section 1 – literary work:** the definition includes tables and compilations, including compilations of data stored or embodied in a computer or computer-associated medium. This means a bathymetry table, XYZ file or database compilation cannot simply be assumed to fall outside copyright because it contains measurements.
+2. **Section 2 – originality and material form:** copyright eligibility requires an original work, and the work must be recorded or reduced to material form. The Act does not make every collection of facts automatically protected; the relevant question includes whether the particular table or compilation meets the originality requirement.
+3. **Section 22(4) – non-exclusive licences:** a non-exclusive licence may be written, oral or inferred from conduct. This provision concerns how a licence may arise; it does not state that a missing licence field automatically creates a licence.
+4. **Section 23(1) – infringement:** copyright infringement requires a person other than the owner, without the owner's licence, to perform an act in South Africa that the owner has the exclusive right to perform or authorise. The relevant analysis must identify the protected work, the rights-holder, the restricted act and the conduct FishIQ proposes to undertake.
+
+Primary/legal sources:
+- Current consolidated Act (SAFLII, updated to 7 May 2025): https://www.saflii.org/za/legis/consol_act/ca1978133/
+- Official Government Act page: https://www.gov.za/documents/copyright-act-16-apr-2015-0942
+- Section 22 text: https://api.acts.co.za/copyright-act-1978/22_assignment_and_licences_in_respect_of_copyright.php
+
+## 27.3 Relevant South African case-law principles
+
+The Supreme Court of Appeal decision in **King v South African Weather Service (2008) ZASCA 143** states that merely “using” a copyright work is not itself necessarily copyright infringement. The analysis turns on whether the user performed an act reserved to the copyright owner without consent. The case also stresses that a claimant must identify the work said to be infringed and establish the statutory elements.
+
+In **Biotech Laboratories (Pty) Ltd v Beecham Group Plc (2002) ZASCA 11**, the Supreme Court of Appeal considered originality in a compilation. The focus is on the compilation as a work, rather than assuming each individual item or component must itself be original. This is relevant because the Seascapes file may contain factual soundings while also embodying a particular processed or arranged compilation.
+
+In **Haupt t/a Softcopy v Brewers Marketing Intelligence (Pty) Ltd (2006) ZASCA 40**, the Supreme Court of Appeal treated databases and database structures as literary works within the Act's framework, while separately considering who created and owned the relevant works. This reinforces the need to distinguish individual facts from a protected database structure or compilation.
+
+These authorities do not determine whether the particular Seascapes XYZ file is protected. That would require examination of the actual file, its compilation/processing choices, provenance and the relevant rights-holder evidence.
+
+## 27.4 Practical distinction for FishIQ
+
+FishIQ must distinguish between:
+- Individual depth measurements as factual observations.
+- The collected XYZ table or dataset as a possible compilation.
+- Processed grids, interpolated surfaces, backscatter mosaics and classifications.
+- Survey maps, charts, reports and metadata descriptions.
+- FishIQ's own independently developed algorithms, analysis and predictions.
+
+The fact that a depth is a factual measurement does not automatically settle whether copying a substantial part of a recorded XYZ compilation or processed dataset engages copyright. Conversely, the Act's inclusion of data compilations does not mean every individual measurement is privately owned or that every use of a fact is prohibited.
+
+FishIQ's proposed use must be described accurately: use source measurements as inputs to an independently developed commercial fishing-intelligence service, with attribution where appropriate, without claiming ownership of the source survey or presenting it as FishIQ's own work.
+
+## 27.5 Current working conclusion
+
+The research supports the following carefully limited conclusions:
+
+- SAEOSS expressly says **“No License Provided.”**
+- SAEOSS does not state a commercial-use prohibition in that catalogue record.
+- The catalogue's absence of an open licence is not the same thing as an express commercial restriction.
+- The catalogue field alone does not establish a positive copyright licence or conclusively resolve rights in the actual source file.
+- South African law may protect an original data compilation even though its component measurements are factual.
+- The separate GeMaP “Restricted / Noncommercial purposes only” metadata wording is relevant evidence, but the legal basis, scope, communication and enforceability of that condition have not yet been established.
+- FishIQ does not claim ownership of the survey or its source measurements.
+- The Seascapes dataset remains a viable candidate for investigation and potential commercial use; it is not classified as commercially prohibited solely because SAEOSS supplies no licence.
+
+This is not a finding that commercial use is definitely authorised, nor a finding that it is prohibited. No actual XYZ file has been obtained, and no court or qualified South African legal adviser has determined the status of this particular dataset.
+
+## 27.6 Next research actions
+
+1. Obtain the actual MB11_12_2022 XYZ file or a representative sample through a legitimate access route, recording exactly what conditions, if any, are presented at the point of access.
+2. Inspect the file structure and provenance to distinguish raw observations from processed/compiled products.
+3. Determine whether the GeMaP metadata restriction is simply descriptive metadata, a condition of access/supply, a contract term accepted by a recipient, or a restriction imposed under another legal authority.
+4. Establish whether NRF-SAIAB/ACEP owns the relevant copyright, acts as custodian only, or holds rights under an agreement with another party.
+5. Investigate whether FishIQ can use individual measurements or independently derived facts without copying a protected compilation or breaching an applicable access condition.
+6. Continue the GEBCO 2026 elevation/TID extraction and the independent East London multibeam custodian investigation; neither workstream should wait for this one dataset.
+
+**Evidence status:** SAEOSS catalogue metadata and the current consolidated Act have been inspected. Relevant SCA judgments have been located and reviewed at the level of their published summaries/text. The actual Seascapes XYZ file and any access agreement have not been inspected. No legal clearance is claimed.
 
