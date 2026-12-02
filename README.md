@@ -1931,3 +1931,83 @@ This gives FishIQ exact file types and the correct archive route to request. It 
 6. Treat published report figures and maps as discovery evidence only; a published bathymetry image or chart is not equivalent to receiving the underlying XYZ/grid data and rights.
 
 **Evidence status:** The complete GeMaP DMP has been inspected, including its general platform terms, ownership/derivatives section, embargo and sharing terms, specific ACEP SMART ZONES MPA statements, file formats and SAEON ODP archive workflow. The SAIAB 2023 report confirms more than 45 km² of GeMaP multibeam collection in Algoa Bay during Q3 2022 at 10–30 m depth. The legal terms for the older ACEP Imida 2016/2017 collection remain unresolved and must be assessed separately. No bathymetry files have yet been downloaded from the GeMaP archive.
+
+
+---
+
+# 33. DATA-PARTNER DEMONSTRATION STRATEGY AND INTERNATIONAL OPEN BATHYMETRY ARCHIVE – 2 DECEMBER 2026
+
+The project strategy is to build a credible working FishIQ demonstration using data that FishIQ can independently access and lawfully use, then demonstrate to survey holders how their higher-resolution data could improve the platform. This makes the discussion with data custodians concrete: FishIQ can show an existing product, identify a known coverage gap and explain exactly what additional survey data would unlock.
+
+## 33.1 Demonstration principle: show the product before asking for data
+
+The demonstration should not depend on receiving restricted GeMaP or unpublished university files first. It should use:
+- GEBCO 2026 regional bathymetry and its Type Identifier (TID) grid as the openly reusable baseline, with attribution and clear resolution/source-quality labels.
+- A second independently sourced bathymetry layer or sounding collection, preferably from a public archive with explicit access terms, to demonstrate how additional measured soundings can complement the baseline.
+- FishIQ's own processing, habitat-feature extraction, environmental overlays and prediction interface, clearly distinguishing observed source data from derived FishIQ analysis.
+
+The demonstration should include a simple side-by-side comparison:
+1. Regional GEBCO baseline, with its actual grid spacing and TID source classification.
+2. Higher-detail survey or sounding sample, with its own provenance, measurement density, uncertainty and licence shown.
+3. Derived seabed features and potential fishing-habitat interpretation, labelled as FishIQ analysis rather than a guaranteed fish-location result.
+4. A visible data-quality/coverage indicator so a partner can see where additional multibeam coverage would materially improve confidence.
+
+No restricted source file should be copied into the demo, and no survey image should be presented as raw data. If a partner supplies an evaluation sample, its permitted use must be agreed before integration or public demonstration.
+
+## 33.2 International Hydrographic Organization Data Centre for Digital Bathymetry (IHO DCDB)
+
+A promising independent archive has been identified: the **IHO Data Centre for Digital Bathymetry**, hosted by NOAA's National Centers for Environmental Information on behalf of the International Hydrographic Organization.
+
+The archive contains contributed singlebeam and multibeam depth soundings from government, academic, industry and research vessels, as well as crowdsourced bathymetry. IHO describes contributed mariner depth data as freely shared without restrictions; NOAA/NCEI describes archived seafloor-mapping data as free to the public with no restrictions. NOAA's crowdsourced bathymetry AWS dataset has an explicit open-use statement: data may be used as desired, with attribution requested for unaltered NOAA data and no implication of NOAA endorsement.
+
+Access routes:
+- IHO DCDB: https://iho.int/en/data-centre-for-digital-bathymetry
+- NOAA/NCEI DCDB archive: https://www.ncei.noaa.gov/iho-data-centre-digital-bathymetry
+- NOAA bathymetry viewer: https://www.ncei.noaa.gov/maps/bathymetry/
+- NOAA crowdsourced bathymetry AWS registry: https://registry.opendata.aws/noaa-dcdb-bathymetry-pds/
+
+The DCDB archive is a strong candidate for a second independently sourced demonstration layer because it may contain individual ship soundings or survey tracks not represented at the same detail in the GEBCO grid. However, **Eastern Cape coverage has not yet been verified**. The archive must be searched spatially for the agreed test rectangle before claiming it contains relevant Gqeberha/Algoa Bay soundings. Individual contributors' metadata and any source-specific conditions should be checked before using a particular dataset.
+
+The DCDB is not automatically equivalent to a finished high-resolution bathymetry grid. Much of its content consists of unedited soundings or track data; quality, density, vertical reference, positioning, vessel offsets and suitability for interpolation must be assessed file by file. It is a research and mapping input, not navigation data.
+
+Primary sources:
+- IHO DCDB states that it archives and shares depth data contributed by mariners freely and without restrictions: https://iho.int/en/data-centre-for-digital-bathymetry
+- NOAA/NCEI describes its DCDB holdings as a public resource of primarily unedited single and multibeam soundings: https://www.ncei.noaa.gov/iho-data-centre-digital-bathymetry
+- NOAA/NCEI describes archived seafloor mapping data as free to the public with no restrictions: https://www.ncei.noaa.gov/products/seafloor-mapping
+- NOAA AWS open-data registry gives the crowdsourced bathymetry terms and attribution request: https://registry.opendata.aws/noaa-dcdb-bathymetry-pds/
+
+## 33.3 Two complementary datasets for the first partner demonstration
+
+The preferred initial comparison is:
+- **Layer A – GEBCO 2026:** broad, public-domain baseline, 15 arc-second grid, with TID source information and required attribution.
+- **Layer B – IHO DCDB soundings, if present in the Eastern Cape test area:** independently archived measured depth soundings or survey tracks, subject to file-level metadata and quality review.
+
+If no useful DCDB coverage exists in Algoa Bay, the fallback is to use GEBCO for the regional baseline and a separately negotiated, clearly marked evaluation sample from UKZN or ACEP/SAIAB only after written permission for the proposed demonstration is obtained. We must not present restricted data in a public demo merely because a partner has shown it to us privately.
+
+The two research-partner routes remain valuable:
+1. UKZN / Professor Andrew Green – 13 unpublished East London multibeam raster overlays and associated survey files.
+2. ACEP / SAIAB – 2016/2017 Imida multibeam and ROV products, plus the 2022 Algoa Bay GeMaP collection. The newer GeMaP terms require separate commercial-use consideration.
+
+## 33.4 What the partner demonstration should prove
+
+The first demo should show:
+- A usable map and bathymetry layer over the Eastern Cape test region.
+- A source/quality legend explaining measured, interpolated and model-derived data.
+- Basic seabed terrain analysis (slope, relief, ridges, depressions and reef-like structure candidates) derived from the available grid/soundings, without overstating ecological certainty.
+- Environmental context layers relevant to fishing decisions.
+- A prototype species/habitat interpretation with transparent confidence and evidence labels.
+- A before/after view explaining what denser multibeam coverage would add: finer terrain, more reliable reef edges, better substrate/habitat interpretation and improved spatial confidence.
+
+The pitch is not “give us your data and we will build an app.” It is: **“Here is a working fishing-intelligence platform. This is what we can already derive from openly available information. With a permitted sample of your higher-resolution survey data, we can demonstrate the additional seabed detail and research value it unlocks, and then discuss a mutually beneficial data partnership.”**
+
+## 33.5 Immediate technical and research actions
+
+1. Search the IHO DCDB/NOAA viewer and extract API for soundings and survey footprints intersecting the agreed Eastern Cape test rectangle (24–29°E, 31–34.9°S).
+2. Record each matching archive item, contributor, survey dates, instrument, file format, spatial density, vertical reference and access terms.
+3. Download a small relevant open sample if coverage exists; inspect actual values and metadata before incorporating it.
+4. Continue GEBCO 2026 elevation and TID regional extraction and validate the outputs.
+5. Design the demonstration so that source layers can be switched on/off and their provenance and quality are visible.
+6. Prepare partner-specific demonstration narratives for UKZN and ACEP/SAIAB, showing how each group's data could improve the existing platform.
+7. Ask any potential data partner for a written, limited evaluation/demo permission before using its sample in a presentation or public prototype.
+
+**Evidence status:** The partner-demonstration strategy is a project decision. Official GEBCO terms confirm public-domain use with attribution. IHO and NOAA/NCEI confirm that their DCDB archives provide public access to contributed soundings and describe the applicable open-access position. The existence, quantity and quality of DCDB holdings within the Eastern Cape test rectangle have not yet been verified; no second local dataset is claimed as secured. The actual demonstration application and bathymetry processing pipeline still need to be built and tested.
