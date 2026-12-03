@@ -3004,3 +3004,75 @@ Still outstanding:
 - Complete the DFFE Bathymetry layer's Eastern Cape feature query and source-reference inspection.
 
 **Evidence status:** the 2024 report's equipment, reference system, survey date, line length, 0.50 m cell statistic and listed deliverable types were inspected in the published tender document. The underlying XYZ/grid files have not been obtained. The NBA inventory is verified as a report-level catalogue of unpublished source products; none of those Eastern Cape files has yet been acquired or licensed for FishIQ.
+
+---
+
+# 50. KINGKLIP RIDGE SOURCE TRACE AND TNPA DATA-CUSTODY ROUTE – 3 DECEMBER 2026
+
+## 50.1 Kingklip Ridge is a real, mapped Eastern Cape feature with a defined scale
+
+The NBA 2018 technical report gives a more precise description of the Kingklip Ridge off Cape St Francis, between Port Elizabeth and Cape St Francis. It reports a narrow ridge approximately 40 km long and 500 m wide, rising from depths greater than 700 m to as shallow as 350 m. The feature was mapped using singlebeam echosounder data from research vessel Algoa during the ACEP Deep Secrets cruise in 2016.
+
+The report also says the ridge is associated with a kingklip spawning aggregation area and strong currents occur on its outer side. The singlebeam source is described as unpublished ACEP Deep Secrets data. This is a valuable Eastern Cape fishing-habitat demonstration target, but the published description is not a substitute for the underlying sounding transects or their licence.
+
+Sources:
+- NBA 2018, Volume 4, Chapter 3, bathymetry discussion and Table 5: https://opus.sanbi.org/sanbiserver/api/core/bitstreams/d46ae1a0-6625-4381-a70e-079099bb2c20/content
+- Kingklip Ridge EBSA description: https://cmr.mandela.ac.za/cmr/media/Store/documents/EBSA/Descriptions/Secret%20Reef/Kingklip-Corals_Revised-Description-FINAL.pdf
+
+## 50.2 Deep Secrets cruise catalogue record is not yet proof of the soundings
+
+A MIMS catalogue record exists for “Deep Secrets: The Outer Shelf and Slope Ecosystems of the Eastern Cape on the Algoa Voyage 230”. It lists a cruise/project record and a geographic extent spanning part of the Eastern Cape and South Coast. Its displayed temporal extent is 26 September–25 October 2017, which does not align cleanly with the NBA's description of the Kingklip Ridge soundings as ACEP Deep Secrets cruise 2016.
+
+The MIMS record is therefore a useful archive/custodian lead, but it has not been shown to contain the Kingklip Ridge singlebeam soundings themselves. Request the 2016 Algoa cruise identifier, raw or processed singlebeam depth/navigation records, and the specific data package used to map the ridge. Do not conflate the later MIMS cruise catalogue entry with the 2016 soundings.
+
+MIMS record:
+https://data.ocean.gov.za/mims/catalog/10.15493/dea.mims.26052239
+
+## 50.3 A direct academic data-custodian route is available
+
+The NBA report identifies Andrew Green (University of KwaZulu-Natal) as the source for the unpublished East London multibeam TIFFs and the ACEP Imida Amathole multibeam products. It also lists him as a contributor to the assessment. His published academic correspondence address is:
+
+- Andrew Green, University of KwaZulu-Natal: greena1@ukzn.ac.za
+
+This is a relevant route to request the 13 East London TIFFs, their source survey footprints and specifications, and the ACEP Imida Gxulu/Amathole bathymetry and associated data agreements. The request should distinguish the unpublished TIFF overlays from the original raw soundings and processed grids, and ask whether they are the same or overlapping products described in the 2017 East London shelf thesis.
+
+Evidence for contact and role:
+- NBA report author/source attribution: https://opus.sanbi.org/sanbiserver/api/core/bitstreams/d46ae1a0-6625-4381-a70b-079099bb2c20/content
+- Published correspondence address: https://scielo.org.za/scielo.php?pid=S0038-23532022000800018&script=sci_arttext
+
+## 50.4 TNPA is the primary route for the Port Elizabeth 2024 survey deliverables
+
+The tender document confirms that the 2024 tanker berth bathymetric survey appears as Annexure A. The same procurement document states that TNPA, as Employer, would provide the Bathymetric Survey and Diving Report to the appointed contractor where available. The public survey report itself says supporting XYZ datasets, CAD drawings and KMZ files exist.
+
+The tender was awarded to Stefanutti Stocks on 30 August 2024. This makes TNPA the most direct first contact for the deliverable package and any data-sharing permission; Seashadow Survey Solutions is the survey producer and a useful parallel technical contact. The report's inclusion in a public tender pack does not itself license the XYZ or processed grid for commercial redistribution.
+
+TNPA public contact route:
+- Customer care: customercare.tnpa@transnet.net
+- Telephone: +27 860 109 330
+- Current TNPA contact page: https://www.transnet.net/TNPA
+
+Tender source:
+https://publishedetenders.blob.core.windows.net/publishedetenderscontainer/72102/Section%202%20TNPA_2024_07_0002_72102_Scope%20of%20Works%20Reinstating%20Operations%20Tanker%20Berth.pdf
+
+Award notice:
+https://www.tenders-sa.org/sa-tenders/awarded/tnpa-2024-07-0002-72102-rfp-for-the-design-and-build-services-to-reinstate-operations-at-the-tanker--cmlnt1x0b0jlwla04ke5tdcpt
+
+## 50.5 Refined request package and evidence status
+
+The next data requests should be specific and small enough to be actionable:
+
+**TNPA / Seashadow – Port Elizabeth tanker berth**
+- Ask for a clipped XYZ sample and the 0.5 m processed grid, if releasable.
+- Request survey boundary, coordinate and vertical reference, depth sign, sound-velocity/tide corrections, uncertainty/quality information and processing report.
+- Ask who owns the deliverables and whether FishIQ may use a sample for commercial evaluation, display derived analysis, and redistribute neither raw nor processed source data.
+
+**Andrew Green / UKZN – East London and ACEP Imida**
+- Ask for the 13 TIFF overlays, a footprint index and the underlying source survey identifiers.
+- Ask for the ACEP Imida Gxulu/Amathole bathymetry, backscatter and any soundings or video-linked ground-truth products.
+- Request resolution, CRS, vertical datum, processing lineage, project-specific data agreements and commercial-use options.
+
+**ACEP Deep Secrets / Kingklip Ridge**
+- Ask for the 2016 Algoa cruise's exact survey dates, tracklines, singlebeam observations, navigation and vertical-reference metadata.
+- Request the source package used to produce the 40 km by approximately 500 m ridge interpretation and applicable rights.
+
+**Evidence status:** the ridge dimensions, source-vessel type, project attribution and relevant research contact are verified from published sources. The MIMS record is only a related cruise catalogue lead and is not proven to contain the 2016 ridge soundings. TNPA's tender establishes that the survey report and supporting deliverable types exist, but the actual XYZ/grid package and reuse permission remain outstanding. No new source files have been obtained or integrated.
