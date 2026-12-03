@@ -3417,3 +3417,41 @@ This first commit is a code foundation only. It does not yet include a build sys
 5. Keep provider-specific parsing inside adapters; application and prediction code must consume canonical FishIQ data products.
 
 **Status:** initial application shell, provider registry and descriptor validation committed to the repository; no data ingestion or deployment completed.
+
+
+---
+
+# 58. PROVIDER ADAPTER AND VALIDATION FOUNDATION – 3 DECEMBER 2026
+
+The next implementation increment establishes the first reusable ingestion boundary and automated checks.
+
+## 58.1 Added components
+
+- `src/data/provider-adapter.js`: adapter factory requiring a provider identity, metadata description function and source-specific reader. It validates metadata before reading and returns a standard ingestion result.
+- Canonical sounding record helper: preserves longitude, latitude, original depth value, timestamp, quality information and a source reference. It does not silently flip depth signs or alter vertical datums.
+- Expanded `src/data/provider-contract.js`: validates dataset kind, geographic bounds, depth convention and raster resolution/no-data declaration in addition to required provenance and reference metadata.
+- `package.json`: adds Node.js syntax-check and built-in test commands without adding runtime dependencies.
+- `tests/provider-contract.test.js`: tests valid/invalid descriptors, canonical sounding provenance, adapter validation and provider identity.
+- `.github/workflows/checks.yml`: runs syntax checks and automated tests on pushes and pull requests to main.
+
+## 58.2 Data-model rules
+
+- Raster grids and point soundings are represented as distinct dataset kinds; they must not be conflated.
+- A depth value remains in its source unit and sign convention until a deliberate conversion is applied and recorded.
+- Every canonical sounding retains a source reference so FishIQ can trace it back to its original provider/file/record.
+- A dataset is not publishable merely because it is registered. Metadata validation and actual data-quality checks remain separate steps.
+- Unknown vertical references and licence conditions must be stated as unknown/restricted/pending rather than guessed.
+
+## 58.3 Current state and limitations
+
+The adapter boundary and tests have been committed, but the tests have not yet been executed in a live CI run in this work session. No actual NetCDF, GeoTIFF or NOAA vendor-file parser exists yet. No GEBCO subset has been downloaded, no NOAA sounding has been parsed, and no canonical bathymetry product has been generated. The application remains an early static browser shell; it has not been deployed.
+
+## 58.4 Next steps
+
+1. Verify the CI workflow result and correct any test or syntax failures.
+2. Add a safe raster ingestion adapter for the actual GEBCO subset format selected (prefer GeoTIFF for an initial browser/GIS workflow, or NetCDF if that simplifies faithful metadata retention).
+3. Preserve the matching GEBCO Type Identifier grid as a companion quality/provenance layer, not as elevation.
+4. Define raster tile/chunk handling so regional data can be displayed efficiently without loading an entire global grid.
+5. Only then connect a map renderer and expose validated layers in the application.
+
+**Milestone:** a provider adapter boundary and test suite now exist; real dataset ingestion and display remain outstanding.
