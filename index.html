@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b2b">
+  <meta name="description" content="FishIQ — environmental intelligence for better fishing decisions.">
+  <title>FishIQ</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="FishIQ home"><span class="brand-mark">F</span><span>FISH<span class="brand-accent">IQ</span></span></a>
+    <span class="environment-label"><span class="status-dot"></span> DEMONSTRATION BUILD</span>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">MARINE & FRESHWATER INTELLIGENCE</p>
+      <h1>Read the water.<br><span>Understand the seabed.</span></h1>
+      <p class="intro-copy">A data-driven fishing intelligence platform. This first build establishes the application shell and its provider-independent data foundation.</p>
+    </section>
+    <section class="panel overview" aria-labelledby="overview-title">
+      <div class="section-heading"><div><p class="eyebrow">PLATFORM STATUS</p><h2 id="overview-title">Data foundation</h2></div><span class="pill">FOUNDATION</span></div>
+      <div class="status-grid">
+        <article class="status-card"><span class="metric-label">Provider interface</span><strong class="metric-value">Ready</strong><span class="metric-note">Common data contract defined</span></article>
+        <article class="status-card"><span class="metric-label">Source registry</span><strong class="metric-value">Ready</strong><span class="metric-note">Providers registered independently</span></article>
+        <article class="status-card"><span class="metric-label">Bathymetry data</span><strong class="metric-value" id="data-status">Not connected</strong><span class="metric-note" id="data-note">No regional grid has been ingested</span></article>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="sources-title">
+      <div class="section-heading"><div><p class="eyebrow">INDEPENDENT DATA PROVIDERS</p><h2 id="sources-title">Source registry</h2></div><span class="muted" id="provider-count">0 providers</span></div>
+      <p class="section-copy">Each provider connects through the same ingestion contract. The application does not depend on any single source.</p>
+      <div id="provider-list" class="provider-list" aria-live="polite"></div>
+    </section>
+    <section class="next-step">
+      <div><p class="eyebrow">FIRST MILESTONE</p><h2>Connect the first validated dataset</h2><p>Next: obtain the Eastern Cape GEBCO elevation and matching Type Identifier subsets, then validate their metadata before displaying them.</p></div>
+      <span class="next-icon" aria-hidden="true">⌁</span>
+    </section>
+    <footer>FISHIQ <span>·</span> DATA-DRIVEN FISHING INTELLIGENCE <span>·</span> EARLY FOUNDATION BUILD</footer>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
