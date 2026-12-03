@@ -3270,3 +3270,51 @@ A provider source is considered integrated only when FishIQ can:
 6. preserve the ability to disable, replace or update that source independently.
 
 **This is a governing architectural requirement for all future FishIQ implementation decisions.**
+
+---
+
+# 55. MIMS ALGOA 241 – ADDITIONAL ENVIRONMENTAL DATA SOURCE, NOT BATHYMETRY – 3 DECEMBER 2026
+
+## 55.1 Cruise and geographic relevance
+
+The MIMS catalogue contains a substantial set of instrument datasets from the **Transkei Shelf Oceanography Cruise, RV Algoa Voyage 241**, July–August 2017:
+- Parent cruise record DOI: https://doi.org/10.15493/dea.mims.26052244
+- Cruise period: 12 July–14 August 2017 (some parent abstract wording gives 11 August; catalogue temporal extent gives 14 August).
+- Broad geographic extent: 16.81°E–32.69°E, 28.24°S–39.53°S.
+- Survey area: Transkei shelf and continental slope, approximately 20–1,000m, between Cape St Francis and Port Shepstone.
+- Cruise objectives include oceanographic conditions, benthic habitats and biodiversity, and shelf connectivity.
+
+## 55.2 Specific datasets identified
+
+The parent catalogue links multiple instrument records, including:
+- Raw and processed underway Thermosalinograph (TSG) observations, 6-second sampling, near-surface water intake at approximately 5m; TSG record DOI 10.15493/DEA.MIMS.09872023 (raw) and 10.15493/DEA.MIMS.09862023 (processed).
+- Raw CTD dataset: https://odp.saeon.ac.za/mims/catalog/5b6cad67-117e-41fa-8251-c4d0bdd98ab7
+- Processed CTD continuous dataset: https://data.ocean.gov.za/mims/catalog/e0b7779d-0dd4-494a-ad14-9d3f2dcb31a7
+- Processed CTD discrete dataset: https://data.ocean.gov.za/mims/catalog/8109695a-fe61-4dfb-9d64-49d2356073e8
+- Raw SPAR dataset: https://odp.saeon.ac.za/mims/catalog/b4e7fe33-de74-41e5-b5aa-b549cfbcd742
+
+The processed CTD records describe water-column profiles including temperature, conductivity/salinity, pressure, oxygen and fluorescence. The processed continuous dataset covers 14 July–10 August 2017 and lists vertical observations from approximately 1m to 1,417m. The discrete CTD dataset reports UNESCO (1993) quality-control procedures and a geographic extent 24–31°E, 30.5–35°S, which overlaps the Eastern Cape pilot region. The processed TSG dataset describes inspection of ship trajectory and measurements and removal of unreliable observations.
+
+## 55.3 Important distinction: CTD pressure/depth is not seabed bathymetry
+
+These CTD vertical profiles are measurements of the water column at instrument stations. Their pressure/depth values do **not** represent seabed depth at every position and must not be ingested as bathymetric soundings. TSG depth is the intake depth (about 5m), not seafloor depth. The Algoa 241 records inspected do not identify a multibeam or singlebeam bathymetry product.
+
+Searches of the parent cruise's linked digital objects and MIMS catalogue did not reveal a bathymetry/echo-sounder item for Algoa 241. This is a catalogue finding, not proof that no navigation soundings or unregistered shipboard echo-sounder records exist.
+
+## 55.4 FishIQ relevance and reuse
+
+These records are potentially valuable as independent environmental-data providers within the source-independent FishIQ architecture:
+- CTD profiles may contribute water-column temperature, salinity, oxygen and fluorescence context.
+- TSG may contribute underway near-surface temperature and salinity observations.
+- SPAR may contribute surface photosynthetically active radiation context.
+- Cruise navigation/time metadata can support spatial and temporal matching, subject to availability and licence conditions.
+
+The processed CTD records inspected show CC BY-SA 4.0 and require attribution/citation. One catalogue record warns that older processed data may not align with current standards and may be reprocessed/replaced; use version identifiers and preserve quality notes. Verify the exact licence on every individual dataset before use. ShareAlike obligations need to be assessed for the particular form of integration and distribution.
+
+## 55.5 Contact and outstanding work
+
+The parent cruise contact is Tarron Lamont, DFFE, tlamont@dffe.gov.za. The raw/processed TSG contact is Leon Jacobs, LJacobs@dffe.gov.za. The CTD catalogue entries list Tarron Lamont and Gavin Tutt (GTutt@dffe.gov.za).
+
+Outstanding: inspect actual downloaded record schemas and station/navigation fields; establish whether any additional echo-sounder/bathymetry files exist outside the public MIMS catalogue; verify per-record licences and version status; and assess whether the environmental observations can be integrated through the same provider-neutral ingestion interface.
+
+**Status:** environmental dataset leads identified and geographically relevant; no files downloaded or integrated; no bathymetry product identified for this cruise.
