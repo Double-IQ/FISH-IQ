@@ -3169,3 +3169,51 @@ Do not assume that the occurrence points represent complete historical survey tr
 **Verified:** the historical database's existence, its 1897–1949 period, 3,464-record figure and South African record count as described in NBA 2018; the FBIP/GBIF occurrence publication and DOI; and the stated FBIP attribution/release policy.
 
 **Outstanding:** downloading the archive; inspecting its schema and actual records; filtering Eastern Cape/Algoa Bay stations; confirming whether any soundings/depth values are present; and checking the exact GBIF licence and per-record source lineage. No historical records have yet been imported into FishIQ.
+
+---
+
+# 53. COUNCIL FOR GEOSCIENCE MARINE DATA CATALOGUE AND EASTERN CAPE ACCESS ROUTE – 3 DECEMBER 2026
+
+## 53.1 Official CGS catalogue inspected
+
+The Council for Geoscience (CGS) publishes a 246-page FY2022/23 Data Catalogue and Index:
+https://www.geoscience.org.za/wp-content/uploads/2024/03/CGS-DATA-CATALOGUE-INDEX-FY2022_23.pdf
+
+Its Marine Geoscience section (catalogue pages 233–234) explicitly lists bathymetric and marine-geoscience products, including:
+- Maputaland (2005): vector bathymetry from various sources and a multibeam grid of canyon heads.
+- Durban Bight (2005): singlebeam bathymetry grid, GeoTIFF/ASCII.
+- Robben Island (2006): singlebeam bathymetry grid, GeoTIFF/ASCII.
+- KZN Bathymetry (2009): contour data from CGS, Navy and GEBCO sources.
+- Blood Reef (2010): singlebeam and multibeam grid, GeoTIFF/ASCII.
+- Hout Bay (2012): multibeam grid, magnetic data and sediment thickness, GeoTIFF/ASCII.
+- Mossel Bay (2014): multibeam grid, GeoTIFF/ASCII.
+- Atlantic Seaboard (2018): multibeam grid, magnetic data and sediment thickness, GeoTIFF/ASCII.
+- Table Bay (2019): multibeam grid, magnetic data and sediment thickness, GeoTIFF/ASCII.
+- Lake Sibaya (2001–2002): singlebeam bathymetry grid, GeoTIFF/ASCII.
+
+These catalogue entries establish that CGS has distributed bathymetry products in both vector and gridded formats, including high-resolution survey-derived products. However, the inspected Marine section does not list a named Eastern Cape/Algoa Bay bathymetry grid. This is not proof that CGS holds no such data: the catalogue is an FY2022/23 index and may not fully describe unpublished archives or newer SANMAP survey holdings.
+
+## 53.2 Data request route and commercial implications
+
+CGS identifies itself as the national custodian of geoscientific information and states that its catalogue includes data available at no cost and data available at a cost. The catalogue foreword directs data requests to the Public Information Officer:
+- data@geoscience.org.za
+- Interactive portal: https://maps.geoscience.org.za
+- Gqeberha regional office: 16 2nd Avenue, Walmer, Gqeberha; +27 (0)41 581 1164/1156; info@geoscience.org.za.
+
+CGS's PAIA manual also identifies data@geoscience.org.za as a route for data requests. The correct approach is to ask for an Eastern Cape/Algoa Bay marine survey inventory and obtain the current quote and written reuse conditions for each relevant item. Do not infer that data are free merely because they appear in a catalogue, or that a price quotation itself grants commercial reuse.
+
+## 53.3 Specific request scope
+
+Ask CGS to search its Marine Geoscience Unit archive and SANMAP programme records for:
+1. Multibeam and singlebeam bathymetry around Algoa Bay, Cape Recife, Cape St Francis, East London, Amathole and the adjacent shelf/slope.
+2. Survey footprints, tracklines and metadata, including surveys not published in the FY2022/23 catalogue.
+3. Processed grids, XYZ soundings, raw sonar files, backscatter, side-scan and sub-bottom products.
+4. Survey dates, vessel, sensor, positioning, sound-velocity/tide corrections, horizontal CRS, vertical datum, cell size, uncertainty and QA/QC.
+5. Current availability, price, sample data and written licence options permitting commercial integration, derivative products and display in FishIQ.
+6. Any CGS-held copies of the East London/ACEP Imida, Kingklip Ridge, or petroleum-company data referenced in the NBA 2018 marine report, including whether the CGS is the custodian or only a secondary archive.
+
+## 53.4 Status
+
+**Verified:** the official CGS catalogue and Marine Geoscience inventory; named bathymetry products and formats; distinction between no-cost and at-cost categories; CGS data-request email and Gqeberha office contact.
+
+**Not established:** whether CGS currently holds unpublished Eastern Cape grids, whether any such data overlap the pilot bounds, their price, or FishIQ commercial reuse rights. No CGS bathymetry files have been downloaded or integrated.
