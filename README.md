@@ -2677,3 +2677,48 @@ The request should specify the pilot rectangle (24–29°E, 31–34.9°S), reque
 NOAA's official submission guidance was inspected on 3 December 2026. The discoverability rule, direct-request route and accepted formats are verified. No Eastern Cape singlebeam dataset has yet been identified or downloaded. The contact enquiry has not been sent.
 
 This limitation must be reflected in FishIQ's source register: distinguish **no result in public viewer** from **no data held by archive**.
+
+---
+
+# 45. GEBCO SUBSET WORKFLOW AND NOAA AREA-EXTRACT ROUTES – 3 DECEMBER 2026
+
+## 45.1 GEBCO 2026 user-defined area workflow reconfirmed
+
+The current GEBCO download application supports user-defined area subsets in NetCDF, data GeoTIFF and Esri ASCII raster formats. The workflow is:
+1. Select GEBCO 2026.
+2. Enter the agreed Eastern Cape bounding box: west 24.0°E, east 29.0°E, south 34.9°S, north 31.0°S.
+3. Select both the elevation Grid and the matching TID Grid.
+4. Select a suitable common format, preferably GeoTIFF for the initial GIS inspection.
+5. Add both products to the basket and submit the subset request.
+6. Retrieve the ZIP when processing completes.
+
+Official application and instructions:
+https://download.gebco.net/
+https://www.gebco.net/data-products/gridded-bathymetry-data
+
+The GEBCO 2026 grid is 15 arc-second, pixel-centre registered, with elevation in metres. The matching TID grid identifies the source-data category. The TID is provenance information, not a complete accuracy or uncertainty measure.
+
+## 45.2 NOAA area-specific bathymetry extraction
+
+NOAA's Bathymetric Data Viewer provides a separate Grid Extract function. It allows a user to choose a supported dataset and enter a bounding rectangle in decimal degrees, then download the selected grid as GeoTIFF. The viewer currently describes GeoTIFF as its supported extract format.
+
+This creates a second route to obtain NOAA-archived gridded bathymetry for the pilot area, where an appropriate dataset is available. It does not guarantee that the selected grid contains high-resolution local survey coverage; dataset identity, resolution, source lineage, vertical reference and spatial coverage must be checked before use.
+
+Viewer:
+https://www.ncei.noaa.gov/maps/bathymetry/
+
+## 45.3 Correct NOAA contacts for archive enquiries
+
+NOAA NCEI's official contact guidance distinguishes:
+- Trackline Geophysics / singlebeam bathymetry: trackline.info@noaa.gov
+- Multibeam and crowdsourced bathymetry: mb.info@noaa.gov
+- General archive questions: ncei.info@noaa.gov
+
+The targeted Eastern Cape singlebeam enquiry should go to the Trackline team. A separate MV1112 multibeam raw-file or processing question should go to the Multibeam team if needed.
+
+Official contact guidance:
+https://www.ncei.noaa.gov/products/contribute-marine-geological-geophysical-data
+
+## 45.4 Work status
+
+The GEBCO and NOAA extraction workflows and relevant archive contacts are verified from official documentation. No subset or NOAA grid extract has yet been generated or downloaded. No actual elevation/TID cells or NOAA grid values have been inspected. The next data-processing milestone remains obtaining both GEBCO layers for the agreed test rectangle, then inspecting their dimensions, CRS, cell size, nodata, elevation range and TID distribution together.
