@@ -3076,3 +3076,57 @@ The next data requests should be specific and small enough to be actionable:
 - Request the source package used to produce the 40 km by approximately 500 m ridge interpretation and applicable rights.
 
 **Evidence status:** the ridge dimensions, source-vessel type, project attribution and relevant research contact are verified from published sources. The MIMS record is only a related cruise catalogue lead and is not proven to contain the 2016 ridge soundings. TNPA's tender establishes that the survey report and supporting deliverable types exist, but the actual XYZ/grid package and reuse permission remain outstanding. No new source files have been obtained or integrated.
+
+---
+
+# 51. ACEP DEEP SECRETS ECHO-SOUNDER DATASET – CATALOGUE RECORD IDENTIFIED – 3 DECEMBER 2026
+
+## 51.1 Specific raw echo-sounder record located
+
+MIMS contains a distinct record titled **“Echo sounder data from ACEP Deep Secrets: The Outer Shelf and Slope Ecosystems of the Eastern Cape on the Algoa Voyage 230, September 2016.”**
+
+Catalogue record:
+https://odp.saeon.ac.za/mims/catalog/ff3a6183-1f1e-472d-b8f7-2e4677164e07
+
+The record confirms:
+- Project: African Coelacanth Ecosystem Programme (ACEP).
+- Publisher: Department of Forestry, Fisheries and the Environment (2022).
+- Authors/data contributors include Kerry Sink, Prideel Majiedt, Ryan Palmer, Zoleka Filander, Lara Atkinson and Grant van der Heever.
+- Methods: raw data in original instrument format, unprocessed.
+- Instrument category: ECHO SOUNDERS.
+- Catalogue temporal extent: 26 September 2017 to 25 October 2017.
+- Broad geographic bounding rectangle: 19.334117°E–29.151667°E, 32.200897°S–36.760333°S.
+- Catalogue access status: Embargoed.
+- Contact person: Dr Kerry Sink, SANBI Marine Programme Manager, k.sink@sanbi.org.za.
+- The record page displays no DOI for this specific echo-sounder item.
+
+The record's cruise/project title says “September 2016”, while its temporal extent says 26 September–25 October 2017. This is an internal catalogue metadata discrepancy. The actual cruise date and relationship to the 2016 Kingklip Ridge soundings must be clarified with the data custodian.
+
+## 51.2 Important distinction from the Kingklip Ridge source
+
+The NBA 2018 report separately attributes the Kingklip Ridge singlebeam mapping to unpublished DEFF/ACEP Deep Secrets data collected aboard RV Algoa in 2016. The MIMS echo-sounder item is a plausible related archive record, but its catalogue temporal extent is in 2017 and its broad geographic rectangle does not identify individual soundings or tracklines.
+
+Therefore, do not yet claim that this MIMS item is the exact Kingklip Ridge dataset. The request to SANBI should explicitly ask:
+1. Whether this embargoed echo-sounder record contains the singlebeam observations used to map Kingklip Ridge.
+2. Whether there are separate 2016 Algoa Deep Secrets soundings, tracklines or processed products for the ridge.
+3. Whether the catalogue's 2017 temporal extent is correct, or a metadata error.
+4. The instrument make/model, raw file format, navigation source, survey-line dates, depth units/sign, vertical datum, tide/sound-speed corrections and quality-control history.
+5. Whether the data are still embargoed, who controls release, and whether a commercial evaluation licence can be granted to FishIQ.
+
+## 51.3 Related Deep Secrets archive records
+
+The same cruise/project collection has separate MIMS records for:
+- Raw shipboard ADCP data: https://odp.saeon.ac.za/mims/catalog/ada505e4-c2d5-4627-ad70-ef01df0c2b3c
+- Raw CTD data: https://odp.saeon.ac.za/mims/catalog/9bcf2453-3d6c-4b04-b624-aacc9c53a576
+- Raw thermosalinograph data: https://odp.saeon.ac.za/mims/catalog/e4e37974-2fff-4115-b72d-e42584282c9c
+- Raw SAWS weather data: https://data.ocean.gov.za/mims/catalog/21ec4974-10b1-4087-bf32-b97c3a774b19
+
+These records corroborate that the cruise collection has multiple instrument-specific datasets and a shared custodian group. They are oceanographic context, not substitutes for the echo-sounder bathymetry.
+
+The MIMS usage notice requires acknowledgement and citation of originators and publishers and compliance with the applicable data licence. The echo-sounder record links to a restricted licence/ethics/privacy document in the SAEON repository; its actual terms must be obtained and reviewed before access or reuse. The catalogue's Embargoed status is an access restriction, not a commercial-use licence.
+
+## 51.4 Request priority and evidence status
+
+This is now the highest-priority route for the Kingklip Ridge singlebeam source because it identifies a specific raw echo-sounder archive item and a named custodian. The enquiry should go to Dr Kerry Sink, with a copy/request for routing to the relevant ACEP/MIMS data managers if appropriate.
+
+**Verified:** the distinct echo-sounder catalogue record, raw/unprocessed status, embargo flag, contact details, broad geographic extent and the 2017 temporal extent. The record page itself shows no DOI. The relationship between this record and the 2016 Kingklip Ridge soundings, the actual data files, detailed trackline coverage, instrument specification and commercial access remain unverified. No echo-sounder files have been downloaded or integrated into FishIQ.
