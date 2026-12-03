@@ -2198,3 +2198,99 @@ Accordingly, no soundings should be treated as analysis-ready until:
 - Any filtering and gridding steps are documented and reproducible.
 
 **Evidence status:** The live NCEI page and its file links were inspected. Both raw file links and the XML metadata link were inaccessible through the current retrieval tools; a direct container download also failed. The NCEI format guidance was inspected. No binary files, XML metadata, checksums, extracted soundings, verified vertical datum or GEBCO comparison have been obtained. The data custodian request is the next reliable path; it has not yet been sent.
+
+
+---
+
+# 37. MV1112 ISO METADATA REVIEW – VERTICAL REFERENCE AND DATA QUALITY – 3 DECEMBER 2026
+
+## 37.1 Metadata identity and collection context
+
+The user supplied the full NOAA ISO 19115-2 collection-level metadata XML for MV1112. The supplied document identifies:
+
+- File identifier: `gov.noaa.ngdc.mgg.multibeam:MV1112_Multibeam`.
+- Metadata UUID: `a1c20448-ad33-486c-9e4f-ddcc0c0a2f72`.
+- Metadata timestamp: 17 November 2021.
+- Metadata hierarchy: series / “Multibeam Collection Level Metadata”.
+- Cruise: MV1112, Agulhas Current Time-series (ACT), Leg 2.
+- Vessel: R/V Melville.
+- Chief scientist / principal investigator: Lisa Beal, University of Georgia.
+- Instrument: Kongsberg EM122 multibeam sonar.
+- Cruise dates: 3–26 November 2011; Port Elizabeth to Durban.
+- Horizontal CRS: WGS 84, EPSG:4326.
+- Purpose: make high-resolution bathymetry available for research and Earth-science analysis.
+
+This is collection-level metadata, not a processed bathymetry grid, XYZ sounding export or substitute for inspecting the raw vendor files.
+
+## 37.2 Geographic coverage
+
+The supplied XML reports the following cruise metadata bounds:
+
+- West: 25.8448113°E.
+- East: 26.2378298°E.
+- South: 33.94170735°S.
+- North: 33.91919645°S.
+
+These are the metadata bounding coordinates for the reported track/collection. A bounding rectangle does not establish continuous multibeam swath coverage throughout that rectangle; actual sounding positions and swath geometry must be extracted from the raw files.
+
+## 37.3 Vertical reference discrepancy – unresolved
+
+The XML contains two different vertical-reference indications:
+
+1. The explicit vertical reference declaration states **“Vertical Datum: Unknown.”**
+2. The vertical extent references EPSG:5715 and describes it as **“msl depth in meters,”** with depth bounds -128.7923 to -41.5608.
+
+These statements are not sufficient to establish which vertical reference applies to the raw MV1112 soundings or whether the EPSG:5715 reference applies only to the metadata extent representation. Do not silently resolve this conflict by assuming the soundings are referenced to mean sea level.
+
+Required follow-up with NOAA/NCEI:
+- Confirm the vertical datum/reference actually used for the raw EM122 soundings.
+- Explain the EPSG:5715 vertical-extent reference alongside the explicit “Unknown” datum statement.
+- Identify any tide, sound-speed, motion, heave, draft, waterline or other corrections applied before archival.
+- Confirm whether additional processing or ancillary records are available to establish the final vertical reference.
+
+Contact details in the supplied metadata:
+- NOAA NCEI: `ncei.info@noaa.gov`.
+- Multibeam archive manager: `mb.info@noaa.gov`.
+- Telephone: `303-497-5414`, Boulder, Colorado.
+
+No request has yet been sent.
+
+## 37.4 Raw-data quality and navigation warning
+
+The supplied metadata explicitly describes the archived multibeam data as raw and not having undergone NOAA QA/QC. It warns that the data are preliminary and should be used with caution; NOAA provides no warranty for errors or omissions, and users are responsible for evaluating suitability and consequences of use.
+
+The metadata also explicitly says the collection is **not suitable for navigation** and directs navigation users to NOAA NOS nautical charts.
+
+FishIQ must therefore:
+- Treat the collection-level good-beam statistics in the cruise report as summary context only, not proof that every sounding is reliable.
+- Inspect raw-file integrity, navigation, beam flags, sound velocity, motion, vessel offsets and available correction history.
+- Document all filtering, coordinate conversion and gridding steps.
+- Keep the dataset clearly marked as research/mapping input and never use or present it as navigation or safety-at-sea information.
+
+## 37.5 Raw inventory and format questions
+
+The supplied XML references an archive directory:
+https://data.ngdc.noaa.gov/platforms/ocean/ships/melville/MV1112/multibeam/data/version1/MB/
+
+It identifies the Kongsberg multibeam vendor format as `MBF_EM710RAW`, while the NCEI cruise report lists the two raw files with names ending `.all.mb58.gz` and identifies the installed instrument as EM122. This format-label difference should be clarified against the actual raw file headers and archive documentation; do not assume the metadata format label precisely describes the file extension or sensor configuration.
+
+The cruise report's summary count of three multibeam files and its visible table of two raw files remains unresolved. The XML, directory inventory and custodian confirmation should be used to reconcile the count. No third raw file is currently confirmed.
+
+## 37.6 Access, reuse and citation
+
+The supplied XML says most electronic downloads are free, while fees may apply to custom orders, certification, analog copies or physical media. It does not itself declare a CC0 or other explicit open licence.
+
+A separate Data.gov catalogue record for MV1112 displays CC0 (documented in Section 34). Retain this distinction: the catalogue's CC0 label is a strong open-use indicator, while the supplied NOAA ISO metadata chiefly gives access, citation, liability and data-quality information. Before production release, preserve both records and confirm any dataset-specific reuse notices or contributor terms.
+
+The supplied metadata requests citation to Rolling Deck to Repository (R2R) (2011), the collection title, NOAA NCEI, its URL and access date. The cruise DOI already identified in Section 34 is 10.7284/903822.
+
+## 37.7 Current evidence status and next actions
+
+**Evidence status:** The complete XML text was supplied directly by the user and reviewed in conversation. Its identifiers, instrument, horizontal CRS, spatial bounds, vertical-reference statements, raw-data disclaimer, not-for-navigation warning, contacts and archive link are recorded here as claims from that supplied metadata. The XML binary has not been independently downloaded or validated in the research runtime. The two raw files have not been parsed, and no verified sounding extraction, vertical-datum determination, XYZ surface or GEBCO comparison exists.
+
+Next:
+1. Ask NOAA/NCEI to resolve the vertical-reference inconsistency and file-count/format questions.
+2. Obtain or verify the archive directory inventory and XML file directly.
+3. Validate the raw files and parse soundings using a compatible Kongsberg reader.
+4. Establish the actual horizontal/vertical references and correction history before comparing soundings with GEBCO 2026.
+5. Preserve raw provenance, licence/access evidence and processing logs in the demo's source-quality record.
