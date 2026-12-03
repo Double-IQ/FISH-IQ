@@ -2857,3 +2857,56 @@ If the ZIP's terms permit the intended use and its coverage is adequate, this da
 The comparison would demonstrate the difference between a global baseline and a national compilation built from vessel soundings. It would not demonstrate multibeam-level detail, and the de Wet surface must not be represented as a continuous high-resolution survey.
 
 **Evidence status:** the thesis, peer-reviewed paper, source-vessel history, processing description, download page and download link have been verified. The ZIP has not been retrieved or analysed; local coverage, raster resolution, vertical reference and commercial permission remain unverified. No de Wet data have been integrated into FishIQ.
+
+---
+
+# 48. DFFE NATIONAL ENVIRONMENTAL INFORMATION REPOSITORY – BATHYMETRY SERVICE – 3 DECEMBER 2026
+
+## 48.1 Official South African feature service located
+
+The Department of Forestry, Fisheries and the Environment's National Environmental Information Repository (NDIR) exposes an ArcGIS REST map service named OC/NDIR_Nat_Env. Its layer 1 is named Bathymetry:
+
+https://paca.environment.gov.za/par/rest/services/OC/NDIR_Nat_Env/MapServer/1
+
+The layer is a polyline feature layer in a South Africa-centred Albers Equal Area projection based on WGS 84. Its schema includes:
+- Depth (double).
+- valdco (string; display field).
+- verdat (vertical datum text).
+- recdat and sordat (date-like text fields).
+- inform, ninfom, txtdsc, ntxtds, recind and sorind (information/source-reference fields).
+- Shape_Length.
+
+The published renderer shows depth values -100 and -500. This strongly suggests that the service is intended to depict bathymetric depth lines/contours, rather than raw survey tracks or point soundings. The service schema and renderer were inspected, but no feature records or metadata descriptions were successfully retrieved in this research pass. The exact source lineage, contour-generation method, vertical datum values and licensing therefore remain unverified.
+
+This is a useful official cartographic/reference layer and a possible route to source citations. It is not evidence that the underlying soundings or gridded bathymetry are downloadable from this service.
+
+## 48.2 Relevance to FishIQ
+
+The service may help FishIQ:
+- Compare broad 100 m and 500 m depth structure with GEBCO and other regional sources.
+- Identify the DFFE's source-reference fields and potentially trace the underlying chart or survey source.
+- Add an official South African reference overlay to internal research maps, subject to service terms and appropriate attribution.
+
+Before production use, obtain the service item metadata and query actual features intersecting the pilot bounds. Inspect the returned verdat, sorind, recind, inform and ninfom values, and confirm whether the layer is based on SANHO charts, other surveys, or a compilation.
+
+## 48.3 de Wet dataset – confirmed East Coast limitation
+
+The 2013 OpenUCT thesis and the 2021 peer-reviewed paper both explicitly state that the East Coast is less detailed because fewer DAFF research campaigns covered it. The 2021 paper further says that ship-track coverage is much less dense on the East Coast than on the West and South coasts.
+
+The national dataset remains useful as a broad comparison surface, but this limitation is especially important for FishIQ's Eastern Cape pilot. Do not assume the seven million observations are evenly distributed, and do not infer a local cell size or effective resolution from the national map's contour interval.
+
+The paper documents 127 F.R.S. Africana II surveys (1991–2011) and 102 F.R.S. Algoa surveys (1993–2005), with singlebeam observations recorded at approximately one-minute intervals along individual survey tracks. It describes manual editing and kriging to produce the final DTM. Seven percent of the singlebeam points were removed during position and profile quality checks.
+
+Primary evidence:
+- OpenUCT thesis record and abstract: https://open.uct.ac.za/items/0d1addec-5771-4fb3-8200-3d7409145dbe/full
+- De Wet & Compton (2021): https://doi.org/10.1007/s00367-021-00701-y
+
+## 48.4 Revised source priorities and evidence status
+
+The DFFE service is now an additional official reference lead, not a replacement for obtaining the de Wet ZIP or the underlying DAFF soundings. The priority remains:
+1. Obtain and inspect the de Wet georeferenced ZIP and establish its exact Eastern Cape coverage and technical metadata.
+2. Retrieve the DFFE Bathymetry layer's actual feature records and source metadata for the Eastern Cape.
+3. Trace any source references to SANHO charts, survey identifiers or underlying datasets.
+4. Compare all available layers with GEBCO elevation and TID, preserving each source's provenance and resolution limits.
+
+**Evidence status:** the DFFE Bathymetry service endpoint, geometry type, projection, fields and displayed depth classes have been verified. A spatial query of actual Eastern Cape features did not complete; no DFFE feature geometry or source records have been inspected. The de Wet ZIP remains undownloaded and unanalyzed. No new bathymetry source is yet ready for FishIQ integration.
