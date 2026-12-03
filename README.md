@@ -3378,3 +3378,42 @@ The following distinctions must remain explicit in project reporting:
 The first implementation milestone is complete only when FishIQ can ingest at least one permitted bathymetry dataset through the standard interface, validate and retain its provenance/quality metadata, and display the resulting data in the application without provider-specific assumptions in the application layer. A later provider test should demonstrate that a second adapter can be added without redesigning the core.
 
 **Governing decision:** build the FishIQ platform once; add data providers independently as needed. The demo dataset is a starting input, not the architecture.
+
+
+---
+
+# 57. FIRST APPLICATION FOUNDATION COMMITTED – 3 DECEMBER 2026
+
+The repository now contains the first application code alongside this master blueprint. This is an initial browser-based application foundation, not yet a deployed or data-connected FishIQ product.
+
+## 57.1 Initial files
+
+- `index.html`: application entry point and initial FishIQ dashboard shell.
+- `styles.css`: responsive dark marine visual system.
+- `manifest.webmanifest`: initial PWA manifest.
+- `src/main.js`: browser entry point; renders the provider registry.
+- `src/data/provider-contract.js`: provider-neutral dataset descriptor requirements and basic validation for required metadata, geographic bounds and depth convention.
+- `src/data/provider-registry.js`: independent provider registry with initial GEBCO and NOAA MV1112 entries.
+
+## 57.2 What this foundation establishes
+
+- The application can display multiple independently registered data providers.
+- Provider identity and status are separate from the application UI.
+- Dataset descriptors are expected to carry coverage, horizontal CRS, vertical reference, units, depth convention, provenance and licence information.
+- Basic validation rejects incomplete descriptors and invalid geographic bounds.
+- GEBCO is recorded as the initial demonstration candidate, pending regional data download and validation.
+- NOAA MV1112 is recorded as an optional test provider; its raw files remain unprocessed and are not represented as an available bathymetry grid.
+
+## 57.3 Explicit limitations
+
+This first commit is a code foundation only. It does not yet include a build system, automated tests, map engine, backend, file upload/ingestion pipeline, GeoTIFF/NetCDF reader, raster store, service worker/offline caching, actual GEBCO data, processed NOAA data, seabed analysis or prediction logic. The manifest has no installed icon assets yet. No deployment or runtime test is claimed.
+
+## 57.4 Next implementation steps
+
+1. Add a lightweight build/test setup and verify the initial app locally/through CI.
+2. Expand the dataset contract to represent raster grids and point soundings, including resolution, nodata, units, datum transformations and source-quality metadata.
+3. Implement a controlled ingestion path for the GEBCO elevation and matching TID files.
+4. Add map rendering only after the first validated regional data product and its display requirements are established.
+5. Keep provider-specific parsing inside adapters; application and prediction code must consume canonical FishIQ data products.
+
+**Status:** initial application shell, provider registry and descriptor validation committed to the repository; no data ingestion or deployment completed.
