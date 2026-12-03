@@ -2556,3 +2556,79 @@ Sources:
 5. Keep MV1112 as the confirmed local NOAA multibeam example already documented in Section 34; this screening has not produced a second confirmed local survey.
 
 **Evidence status:** The listed cruise reports and metadata records were inspected on 3 December 2026. The bounds-based exclusions and unresolved EQT190013 candidate are documented. Actual polygon intersections for the remaining candidates, including EQT190013, are still outstanding.
+
+---
+
+# 43. NOAA BATHYMETRY VIEWER AND TRACKLINE SERVICE: PRACTICAL EXTRACTION DETAILS – 3 DECEMBER 2026
+
+## 43.1 The viewer combines several distinct data layers
+
+NOAA's current Bathymetric Data Viewer documentation identifies separate layers for:
+- Multibeam bathymetric survey footprints.
+- Multibeam bathymetry mosaic and tiled shaded-relief visualisation.
+- Single-beam bathymetric survey tracklines.
+- Single-beam trackline bathymetry density.
+- NOAA National Ocean Service (NOS) hydrographic survey outlines and products.
+- Bathymetric Attributed Grid (BAG) shaded relief and image services.
+
+These layers must not be conflated. A singlebeam trackline is a sparse observation route; a multibeam footprint represents swath coverage; a BAG or gridded mosaic is a processed surface/product. FishIQ's source register and map legend should preserve those distinctions.
+
+Viewer documentation:
+https://www.ncei.noaa.gov/maps/bathymetry/?layers=multibeam
+
+## 43.2 Geometry extraction can limit an order to the pilot area
+
+The viewer documentation explains two different selection behaviours:
+- Selecting a geographic area with the geometry-selection tools creates an order for data inside the drawn area.
+- Selecting survey features through the layer-filter controls creates an order for the entire selected survey.
+
+For FishIQ's Eastern Cape pilot, geometry-based extraction is preferable when only a small regional sample is needed. This avoids requesting an entire cruise where the survey extends far beyond the pilot rectangle.
+
+## 43.3 NOAA's singlebeam XYZ depth sign is negative
+
+The Trackline request help confirms that XYZ output uses longitude as X, latitude as Y and the selected data value as Z. Coordinates are decimal degrees and depths are metres, but the XYZ depth values are negative. The MGD77T format carries the underlying time-position and geophysical records.
+
+FishIQ ingestion must explicitly normalise depth sign and retain the original source value. Never infer sign from a file extension or silently mix positive-down and negative-down conventions. Record units, selected depth field (corrected or uncorrected), time, navigation and any quality information.
+
+Request help:
+https://www.ngdc.noaa.gov/trackline/request/
+
+## 43.4 Raw multibeam files are not GIS-ready surfaces
+
+NOAA explains that raw multibeam vendor files generally cannot be opened directly in common GIS software. Its AutoGrid service can generate a NetCDF grid for a selected area; NOAA also lists MB-System, CARIS and Fledermaus as examples of specialist raw-data readers.
+
+This suggests two possible pilot paths:
+1. Request a clipped processed grid from NOAA's available map/extraction workflow, if a suitable local survey/product exists.
+2. Obtain raw vendor files and process them with a compatible bathymetric processing workflow, preserving ancillary sound-speed, motion, tide and vessel information.
+
+A NetCDF export is not automatically equivalent to a fully validated hydrographic surface. FishIQ must still inspect its metadata, cell size, vertical reference, processing lineage and quality limitations.
+
+Official reference:
+https://www.ngdc.noaa.gov/mgg/bathymetry/multibeam/
+
+## 43.5 Archive access statement and limitations
+
+NOAA's Seafloor Mapping page describes NCEI/IHO DCDB archived depth data as free to the public with no restrictions. Individual records can nevertheless contain dataset-specific use/liability notices, citation requirements, raw-data warnings or contributor information. FishIQ should retain the exact record-level metadata and cite the provider rather than treating a general archive statement as a substitute for checking each dataset.
+
+Official reference:
+https://www.ncei.noaa.gov/products/seafloor-mapping
+
+The same page currently warns that the cloud migration is affecting portals, interactive maps and data folders. Access delays must be recorded separately from data absence.
+
+## 43.6 Current status
+
+Verified on 3 December 2026:
+- The viewer's multibeam, singlebeam, NOS and gridded-product layers are documented.
+- Geometry-based extraction and whole-survey selection behave differently.
+- Singlebeam XYZ depth values are negative metres.
+- NOAA documents AutoGrid as a route to GIS-readable NetCDF grids from multibeam data.
+- NOAA's archive-level public-access statement and current migration warning have been recorded.
+
+Still outstanding:
+- Successful spatial query of Eastern Cape multibeam polygons and singlebeam tracks.
+- Identification of a second confirmed local survey beyond MV1112.
+- Actual clipped NOAA grid or sounding download.
+- Validation of any downloaded product's cell size, vertical datum, processing history and quality.
+- GEBCO 2026 elevation and TID regional extraction and comparison.
+
+**Evidence status:** NOAA NCEI's current Bathymetric Data Viewer, Trackline request help, multibeam archive guidance and Seafloor Mapping page were inspected on 3 December 2026. No local survey or processed grid is claimed by this documentation update.
