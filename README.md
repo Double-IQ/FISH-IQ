@@ -2506,3 +2506,53 @@ The singlebeam archive's existence and export formats are verified. An actual sp
 5. Keep singlebeam observations as an independent source layer, not a substitute for detailed multibeam coverage.
 
 **Evidence status:** NOAA's official product description, search dimensions, export formats and clipped-area request workflow were inspected on 3 December 2026. The Eastern Cape spatial search and any local data download remain outstanding.
+
+---
+
+# 42. SCREENING ADDITIONAL NOAA MULTIBEAM CRUISES AGAINST THE EASTERN CAPE TEST AREA – 3 DECEMBER 2026
+
+## 42.1 Why port names and cruise titles are not enough
+
+The NOAA multibeam catalogue contains several cruises whose titles mention Cape Town or South African ports. A port-to-port description does not establish that multibeam soundings were collected inside the Eastern Cape pilot rectangle (24–29°E, 31–34.9°S). The metadata's survey trackline bounds and, ultimately, the actual footprint or navigation track must be checked.
+
+## 42.2 Candidate records screened by published cruise bounds
+
+The following additional records were checked:
+
+| Cruise | Published bounds / route information | Eastern Cape pilot result |
+|---|---|---|
+| MV1111 (2011) | NOAA cruise report easternmost longitude 18.795277°E | Excluded from the 24–29°E pilot rectangle; earlier candidate status is superseded by this bounds check |
+| MV1102 (2011) | Metadata east bound 18.3757712°E | Excluded; east of the published trackline bounds is still west of the pilot rectangle |
+| MV1204 (2012) | Metadata east bound 18.2358656°E | Excluded |
+| RB-20-02 (2020) | Metadata east bound 17.6833738°E | Excluded |
+| MV1202 (2012) | Bounds 19.4385048–25.3349174°E and 35.47510515–40.03592385°S | Excluded by latitude; its published northern limit is south of the pilot rectangle's southern edge (-34.9°) |
+| VANC06MV (2003) | Metadata bounds 124.799878–144.580663°E and 2.03568–13.95989°N, despite a Cape Town-to-Cape Town title | Excluded by the published coordinates; the title/bounds discrepancy should not be silently reconciled |
+| SOJN04MV (1997) | Metadata reports the same Pacific bounds as VANC06MV, despite a Cape Town-to-Fremantle title | Excluded by the published coordinates; the metadata discrepancy remains unresolved |
+| EQT190013 (2019) | Bounds 18.204916–103.82182°E and 34.97322°S–6.133663°N; Singapore-to-Cape Town route | Bounding rectangle intersects the pilot rectangle, but is far too broad to prove actual track or swath overlap; retain as an unresolved footprint-query candidate |
+
+Sources:
+- MV1111 report: https://www.ngdc.noaa.gov/ships/melville/MV1111_mb.html
+- MV1102 metadata: https://data.noaa.gov/metaview/page?header=none&view=getDataView&xml=NOAA%2FNESDIS%2FNGDC%2FMGG%2FMultibeam%2Fiso%2Fxml%2FMV1102_Multibeam.xml
+- MV1204 metadata: https://data.noaa.gov/metaview/page?header=none&view=getDataView&xml=NOAA%2FNESDIS%2FNGDC%2FMGG%2FMultibeam%2Fiso%2Fxml%2FMV1204_Multibeam.xml
+- RB-20-02 metadata: https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.multibeam%3ARB-20-02_Multibeam/html
+- MV1202 metadata and cruise report: https://data.noaa.gov/metaview/page?header=none&view=getDataView&xml=NOAA%2FNESDIS%2FNGDC%2FMGG%2FMultibeam%2Fiso%2Fxml%2FMV1202_Multibeam.xml and https://www.ngdc.noaa.gov/ships/melville/MV1202_mb.html
+- VANC06MV metadata: https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.multibeam%3AVANC06MV_Multibeam/html
+- SOJN04MV metadata: https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.multibeam%3ASOJN04MV_Multibeam/html
+- EQT190013 metadata and cruise report: https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.multibeam%3AEQT190013_Multibeam/html and https://www.ngdc.noaa.gov/ships/fugro_equator/EQT190013_mb.html
+
+## 42.3 What this screening changes
+
+- MV1111 should no longer be described as a plausible Eastern Cape pilot overlap based only on its broad cruise itinerary. Its published eastern bound is 18.795277°E, west of the pilot rectangle.
+- MV1202 is an interesting Agulhas Mixing multibeam cruise, but its published bounds place it south of the current Eastern Cape test rectangle. It may be relevant to a separate southern-ocean or broader Agulhas research area, not the initial Gqeberha pilot.
+- EQT190013 is not a confirmed local dataset. Its large bounding rectangle only justifies checking the actual track/footprint.
+- Cape Town route labels can be misleading: the VANC06MV and SOJN04MV catalogue records publish coordinates in the Pacific. Their published spatial metadata, not their titles, must govern screening until NOAA resolves the discrepancy.
+
+## 42.4 Remaining NOAA footprint work
+
+1. Obtain the actual polygon or navigation geometry for EQT190013 and determine whether it intersects the Eastern Cape rectangle.
+2. Check VANC08MV, MV1203 and other Cape Town-labelled cruises using their numeric spatial bounds and actual footprints; do not infer coverage from port names.
+3. Complete the NOAA multibeam polygon feature-layer spatial query.
+4. Search the separate singlebeam trackline archive for the same rectangle.
+5. Keep MV1112 as the confirmed local NOAA multibeam example already documented in Section 34; this screening has not produced a second confirmed local survey.
+
+**Evidence status:** The listed cruise reports and metadata records were inspected on 3 December 2026. The bounds-based exclusions and unresolved EQT190013 candidate are documented. Actual polygon intersections for the remaining candidates, including EQT190013, are still outstanding.
