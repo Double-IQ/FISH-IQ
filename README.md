@@ -3455,3 +3455,29 @@ The adapter boundary and tests have been committed, but the tests have not yet b
 5. Only then connect a map renderer and expose validated layers in the application.
 
 **Milestone:** a provider adapter boundary and test suite now exist; real dataset ingestion and display remain outstanding.
+
+
+---
+
+# 59. COMPANION ELEVATION / TID GRID VALIDATION – 3 DECEMBER 2026
+
+The first source-specific compatibility rule is now implemented for GEBCO-style elevation and Type Identifier (TID) companions.
+
+## 59.1 Added grid-pairing logic
+
+- `src/data/grid-pairing.js` validates that two companion grids have matching horizontal CRS, exact geographic coverage, cell resolution and raster dimensions.
+- A mismatch is rejected rather than silently overlaying grids that may be spatially misaligned.
+- The module includes the recognised GEBCO TID code descriptions, keeping source classification separate from elevation/depth values.
+- Unknown TID codes are labelled unrecognised rather than guessed.
+
+## 59.2 Important interpretation rule
+
+The TID grid is not a depth grid and is not, by itself, a complete accuracy or uncertainty estimate. It identifies the type of source used for the bathymetric cell. FishIQ must display it as a provenance/source-classification layer and must not convert its integer codes into depths.
+
+The elevation grid's vertical reference remains a separate property. Pairing requires matching horizontal geometry, not an assumption that the TID layer has a vertical datum.
+
+## 59.3 Current state
+
+Metadata-level companion-grid validation and unit tests have been added. The raster files themselves have not yet been downloaded or pixel-inspected, so this does not establish that a real GEBCO subset is ready or aligned. The next CI run must confirm the expanded test suite passes.
+
+**Milestone:** FishIQ can now test whether two declared companion grids are geometrically compatible before treating them as a pair.
