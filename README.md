@@ -2781,3 +2781,79 @@ The public metadata contact is Thamsanqa Wanda, Geologist, NRF-SAIAB. The SAEOSS
 ## 46.5 Evidence status
 
 The >45 km² campaign statement, 18 km² dataset record and its polygon, and the report's figure annotations have been independently located in official SAIAB/ACEP and SAEOSS sources. The complete >45 km² footprint, underlying XYZ/grid files, relationship between the 18 km² record and the wider campaign, and commercial-use permission remain unresolved. No GeMaP data have been downloaded or used in FishIQ.
+
+---
+
+# 47. DE WET SOUTH AFRICAN CONTINENTAL-SHELF BATHYMETRY – 3 DECEMBER 2026
+
+## 47.1 A substantial second-source candidate identified
+
+A public download route has been identified for the georeferenced shelf-bathymetry dataset associated with Willem Myburgh de Wet's 2013 MSc thesis, *Bathymetry of the South African Continental Shelf*.
+
+The work compiled approximately seven million singlebeam echo-sounding observations collected by the Fisheries Division of the then Department of Agriculture, Forestry and Fisheries (DAFF), using the government research vessels F.R.S. Africana II and F.R.S. Algoa. The resulting shelf dataset spans from the Orange River mouth to Kosi Bay. The thesis describes the source data as digital singlebeam soundings, manually screened and corrected, then gridded by kriging into a digital terrain model.
+
+Primary records:
+- OpenUCT thesis record: https://open.uct.ac.za/items/0d1addec-5771-4fb3-8200-3d7409145dbe
+- 2013 thesis handle: http://hdl.handle.net/11427/28970
+- 2021 peer-reviewed paper: https://doi.org/10.1007/s00367-021-00701-y
+- Author/supervisor's bathymetry download page: https://www.johnscompton.com/maps/
+
+The supervisor's page describes a georeferenced shelf-bathymetry ZIP of approximately 28 MB and links it as the downloadable dataset:
+https://johnscompton.com/wp-content/uploads/2023/08/willem-de-wet-bathymetry-of-southern-africa-continental-shelf-copy.zip
+
+This is a concrete acquisition lead, but the ZIP has not yet been downloaded, inspected or validated. Its exact raster dimensions, grid spacing, CRS, vertical datum, nodata handling and internal component files remain unknown.
+
+## 47.2 Eastern Cape suitability and limitations
+
+The dataset covers the southern and eastern continental shelf in general, but the published work explicitly warns that East Coast survey-track density and bathymetric resolution are lower than on the West and South coasts. The thesis likewise says the East Coast margin is less detailed because fewer research campaigns were conducted there.
+
+The 2021 paper divides the southern East Coast from Port Alfred to Scottburgh and identifies the Algoa Bay transition between the South Coast and East Coast margins. The paper's regional maps use 10 m contour intervals for depths shallower than 500 m; this is map contour spacing, not the raster cell size.
+
+The source is therefore a useful independent national-scale comparison layer for GEBCO, but it must not be presented as high-resolution local multibeam coverage. Its actual value around Gqeberha, Algoa Bay and the wider Eastern Cape can only be assessed after inspecting the georeferenced file and its underlying coverage.
+
+## 47.3 Processing lineage and provenance
+
+The 2021 paper describes the underlying singlebeam observations as collected during routine demersal fish-stock assessment cruises. Soundings were recorded at approximately one-minute intervals along survey tracks. The published processing workflow included:
+1. Exporting digital singlebeam observations to CSV.
+2. Removing erroneous values.
+3. Inspecting individual track profiles for spurious depths.
+4. Checking geographic positions and removing irregularities; the paper reports that 7% of singlebeam observations were removed during these checks.
+5. Producing a corrected bathymetric dataset and DTM using kriging.
+6. Generating shaded-relief and map products.
+
+The published paper reports 127 F.R.S. Africana II surveys from 1991–2011 and 102 F.R.S. Algoa surveys from 1993–2005. The paper also states that the deep-water area adjacent to the shelf was supplemented with ETOPO1 satellite-altimetry-derived bathymetry. FishIQ must preserve this mixed-source distinction and must not label the complete published surface as direct measured soundings.
+
+## 47.4 Rights and commercial-use status
+
+The OpenUCT record contains an item-specific **Non-Exclusive Distribution License**. Its text grants OpenUCT rights to reproduce and distribute the submitted thesis and preserve it in different formats. It does not, by itself, grant FishIQ a general commercial reuse licence for the thesis or the underlying bathymetry dataset.
+
+The separate 28 MB ZIP is offered for download from the supervisor's website, but no explicit licence for commercial reuse was located on that download page. The fact that a file can be downloaded is not a substitute for verifying the rights attached to the dataset. The original observations were collected by DAFF vessels, while the published compilation and processing were carried out by the thesis author; the relevant rights and conditions for each layer or product need to be confirmed with the author and/or the responsible data custodian.
+
+OpenUCT licence text:
+https://open.uct.ac.za/server/api/core/bitstreams/e7731e3e-ec4f-495b-85b0-2ce724d689c4/content
+
+The 2021 paper is published by Springer under an exclusive licence, which must not be confused with permission to redistribute its figures, maps or underlying source data.
+
+## 47.5 Recommended acquisition and verification steps
+
+The next request to Willem de Wet and John Compton should seek:
+- Confirmation that the 28 MB ZIP is the georeferenced DTM derived from the 2013 thesis and whether it includes the underlying point soundings or only a gridded surface.
+- The full raster/point-data specification: grid spacing, CRS, vertical datum, depth sign convention, units, source boundaries, nodata and interpolation/blanking masks.
+- A separate coverage footprint or source-track layer, especially around Algoa Bay and the Eastern Cape.
+- Confirmation of whether the original DAFF singlebeam observations can be accessed and whether the 2013 compilation may be reused commercially in FishIQ.
+- Any attribution, redistribution, derivative-product or commercial-use conditions.
+- Whether a newer or more complete version exists.
+
+Potential contact details published with the research:
+- Willem Myburgh de Wet: willemdewet@yahoo.co.uk
+- John S. Compton: contact route via https://www.johnscompton.com/contact/
+
+## 47.6 Demonstration role and current status
+
+If the ZIP's terms permit the intended use and its coverage is adequate, this dataset could provide the second independent demonstration layer alongside GEBCO 2026:
+- GEBCO 2026: global 15-arc-second baseline with TID provenance.
+- de Wet/DAFF shelf DTM: South African national shelf compilation derived primarily from measured singlebeam survey tracks, with ETOPO1 supplementation offshore.
+
+The comparison would demonstrate the difference between a global baseline and a national compilation built from vessel soundings. It would not demonstrate multibeam-level detail, and the de Wet surface must not be represented as a continuous high-resolution survey.
+
+**Evidence status:** the thesis, peer-reviewed paper, source-vessel history, processing description, download page and download link have been verified. The ZIP has not been retrieved or analysed; local coverage, raster resolution, vertical reference and commercial permission remain unverified. No de Wet data have been integrated into FishIQ.
