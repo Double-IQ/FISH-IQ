@@ -2333,3 +2333,65 @@ The download app workflow is to select GEBCO 2026, define the bounding box, choo
 The next technical milestone remains obtaining and inspecting a regional GEBCO 2026 elevation + TID subset for the agreed Eastern Cape bounds (24.0–29.0°E, 31.0–34.9°S). No subset file has yet been downloaded or analysed in this workflow. The official application route is confirmed, but actual extraction remains outstanding.
 
 **Evidence status:** EPSG:5715's published definition and the official GEBCO 2026 download, grid, TID and terms pages were inspected on 3 December 2026. This external reference confirms the code's generic MSL-depth meaning but does not establish MV1112 raw sounding datum. GEBCO regional extraction remains pending.
+
+
+---
+
+# 39. NOAA RAW MULTIBEAM FORMAT AND GEBCO TID INTERPRETATION VERIFIED – 3 DECEMBER 2026
+
+## 39.1 NOAA archive format guidance
+
+NOAA NCEI's current “Submitting Marine Geophysical Data” guidance confirms that its multibeam archive primarily holds raw, as-collected vendor-specific files (including `.all`, `.s7k` and `.xse`) and may also hold supplemental sound-speed profiles, tide records, vessel offsets, cruise reports, processed products and other supporting files. NOAA states that its multibeam data management pipeline relies heavily on MB-System; unsupported formats may be archived but not discoverable through the web viewer, and access may require a request to `mb.info@noaa.gov`.
+
+Official source:
+https://www.ncei.noaa.gov/iho-data-centre-digital-bathymetry/submitting-marine-geophysical-data
+
+A NOAA-linked processing utility repository, `noaa-ocs-hydrography/esd_process`, documents that NCEI's `.mb58.gz` / `.mb59.gz` archive files correspond to current Kongsberg multibeam `.all` format and describes an automated workflow that downloads them, processes them with Kluster and exports BAG or other GDAL-format outputs.
+
+Reference:
+https://github.com/noaa-ocs-hydrography/esd_process
+
+This materially supports the interpretation that the MV1112 `.all.mb58.gz` files are compressed Kongsberg raw multibeam files, despite the XML's separate `MBF_EM710RAW` format label. It does not prove the exact sensor-specific file contents or processing history; inspect headers and metadata after file access.
+
+## 39.2 GEBCO TID meaning confirmed from current official documentation
+
+GEBCO's current TID page confirms the source categories, including:
+- 10 – singlebeam direct measurement.
+- 11 – multibeam direct measurement.
+- 13 – isolated sounding.
+- 14 – ENC sounding.
+- 17 – combination of direct measurement methods.
+- 40 – prediction based on satellite-derived gravity.
+- 41 – computer-algorithm interpolation.
+- 42 / 43 – bathymetric contours from charts / ENCs.
+- 44 – mixed measured and derived sources, with interpolation guided by satellite-derived gravity.
+- 70 – pre-generated mixed-source grid.
+- 71 – unknown source.
+- 72 – steering points used to constrain a grid in areas of poor coverage.
+
+Official reference:
+https://www.gebco.net/gebco-tid-grid
+
+FishIQ should retain original TID codes and provide a plain-language legend. In particular, a cell carrying TID 40, 41, 44 or 70 must not be represented as a directly measured multibeam cell. TID describes the GEBCO cell's source category; it is not by itself a complete accuracy estimate, survey date or uncertainty value.
+
+## 39.3 MV1111 raw inventory detail
+
+NOAA's live MV1111 report lists a cruise-level total of 843 files but its visible raw-file table shows only the first listed file, `0000_20111010_153935_melville.all.mb58.gz`, with a note indicating 840 files in the raw category. The cruise spans 10–31 October 2011 and the report's broad bounds extend to 18.795277°E, but those cruise-level bounds still do not demonstrate local Eastern Cape track overlap.
+
+Official report:
+https://www.ngdc.noaa.gov/ships/melville/MV1111_mb.html
+
+MV1111 remains a candidate for spatial track inspection, not confirmed Eastern Cape coverage. Any inventory work must distinguish cruise summary counts from the number of file rows visible on the report page.
+
+## 39.4 Current processing sequence
+
+1. Obtain the complete MV1112 raw archive and ancillary files.
+2. Verify gzip integrity and preserve checksums.
+3. Read the Kongsberg raw records with a compatible MB-System / Kluster or other validated reader.
+4. Inspect navigation, beam flags, sound-speed information, vessel offsets and any motion/tide corrections.
+5. Establish raw and processed horizontal/vertical references with NOAA clarification.
+6. Export soundings and/or a documented processed surface.
+7. Compare collocated validated measurements against GEBCO 2026 elevation and TID.
+8. Keep source class, processing lineage and uncertainty visible in the FishIQ prototype.
+
+**Evidence status:** NOAA NCEI format guidance, the NOAA-linked processing repository and GEBCO's official TID definitions were inspected on 3 December 2026. The format relationship is documented, but the MV1112 raw files remain unparsed; no bathymetry surface or sounding comparison has been generated.
