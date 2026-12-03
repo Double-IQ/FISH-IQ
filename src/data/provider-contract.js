@@ -46,7 +46,7 @@ export function validateDatasetDescriptor(descriptor) {
     if (!resolution || !Number.isFinite(resolution.x) || !Number.isFinite(resolution.y) || resolution.x <= 0 || resolution.y <= 0) {
       errors.push("Raster grids require positive finite x and y resolution values.");
     }
-    if (descriptor.noDataValue === undefined || descriptor.noDataValue === null) {
+    if (!Object.prototype.hasOwnProperty.call(descriptor, "noDataValue")) {
       errors.push("Raster grids must declare a noDataValue (use null only if the format has no nodata marker).");
     }
   }
