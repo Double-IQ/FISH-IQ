@@ -2722,3 +2722,62 @@ https://www.ncei.noaa.gov/products/contribute-marine-geological-geophysical-data
 ## 45.4 Work status
 
 The GEBCO and NOAA extraction workflows and relevant archive contacts are verified from official documentation. No subset or NOAA grid extract has yet been generated or downloaded. No actual elevation/TID cells or NOAA grid values have been inspected. The next data-processing milestone remains obtaining both GEBCO layers for the agreed test rectangle, then inspecting their dimensions, CRS, cell size, nodata, elevation range and TID distribution together.
+
+---
+
+# 46. GEMap SEASCAPES COVERAGE RECONCILIATION – 3 DECEMBER 2026
+
+## 46.1 A second official report confirms the broader survey campaign
+
+The SAIAB 2023 Annual Research Report states that GeMaP was mobilised aboard SMCRI's R/V Observer in Q3 2022, targeting depths of approximately 10–30 m, and collected more than 45 km² of new data. The report places this campaign in the context of Algoa Bay and says the new multibeam data could be coupled with the bay's existing biological research and marine spatial planning.
+
+The ACEP 2023 report independently repeats the >45 km² figure and describes multibeam surveys off Algoa Bay and St Francis for the SAIAB/SAFON Seascapes project.
+
+Sources:
+https://saiab.ac.za/wp-content/uploads/2023/08/SAIAB-Annual-Report-2023-webpage.pdf
+https://saiab.ac.za/wp-content/uploads/2023/10/ACEP-REPORT-2023-email_webpage.pdf
+
+## 46.2 The public 18 km² metadata footprint does not reconcile with the wider campaign
+
+The SAEOSS record for “Bathymetry data for Seascapes, December 2022” reports an 18 km² dataset combined from MB11_2022 and MB12_2022. Its published polygon is:
+- West 24.843889°E
+- East 24.913510°E
+- South 34.191235°S
+- North 34.144122°S
+
+This is a specific footprint near Cape St Francis, not a polygon covering the entire >45 km² campaign described in the annual reports. The SAEOSS record's project description refers to two broader seascapes: Swartkops Estuary to Maitlands Estuary, and Aston Bay to Oyster Bay. Those project-area descriptions must not be mistaken for the footprint of the 18 km² dataset.
+
+The available evidence therefore supports a distinction between:
+1. A published 18 km² Seascapes dataset record with a defined Cape St Francis-area polygon; and
+2. A wider 2022 GeMaP campaign reported as >45 km², including Algoa Bay and St Francis work, whose complete survey footprints and dataset inventory have not yet been located.
+
+Do not treat the 18 km² record as the complete >45 km² collection, and do not add the two area figures together.
+
+## 46.3 Important technical details from the ACEP report
+
+The ACEP 2023 report includes a GeMaP bathymetry figure and describes:
+- WGS-84 ellipsoid.
+- UTM Zone 36S coordinates in metres.
+- Depth relative to mean sea level.
+- A displayed depth range of approximately -4 m to -40 m.
+- A map scale extending to 2,000 m.
+
+These are reported figure annotations, not a substitute for the underlying data metadata or a full specification for every survey line. They are useful leads for requesting the correct source products and processing records.
+
+The report's figure also says the GeMaP data are ACEP property and use must be acknowledged. The separate GeMaP Data Management Plan and project-specific agreements still need to be reviewed for the exact access and commercial-use terms applicable to each dataset.
+
+## 46.4 Revised request target
+
+A data request to NRF-SAIAB / GeMaP should ask for:
+- The complete list of MB11_2022 and MB12_2022 survey files and whether they are the same products represented by the 18 km² SAEOSS record.
+- The complete >45 km² Q3 2022 Observer survey inventory and GIS footprint polygons, separated into Algoa Bay and St Francis survey blocks.
+- The raw soundings, processed XYZ, final grids and backscatter products for each block, where releasable.
+- The survey-line dates, vessel/instrument configuration, sound-velocity profiles, motion/heave and tide corrections, horizontal and vertical reference, cell size, quality-control notes and processing lineage.
+- The applicable project-specific data agreement and current terms for research, commercial analysis, derived products, display and redistribution.
+- Whether a small demonstration sample can be licensed for commercial evaluation by FishIQ.
+
+The public metadata contact is Thamsanqa Wanda, Geologist, NRF-SAIAB. The SAEOSS catalogue lists T.Wanda@saiab.nrf.ac.za.
+
+## 46.5 Evidence status
+
+The >45 km² campaign statement, 18 km² dataset record and its polygon, and the report's figure annotations have been independently located in official SAIAB/ACEP and SAEOSS sources. The complete >45 km² footprint, underlying XYZ/grid files, relationship between the 18 km² record and the wider campaign, and commercial-use permission remain unresolved. No GeMaP data have been downloaded or used in FishIQ.
