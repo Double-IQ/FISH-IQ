@@ -2294,3 +2294,42 @@ Next:
 3. Validate the raw files and parse soundings using a compatible Kongsberg reader.
 4. Establish the actual horizontal/vertical references and correction history before comparing soundings with GEBCO 2026.
 5. Preserve raw provenance, licence/access evidence and processing logs in the demo's source-quality record.
+
+
+---
+
+# 38. EPSG:5715 DEFINITION VERIFIED AND GEBCO SUBSET ROUTE RECONFIRMED – 3 DECEMBER 2026
+
+## 38.1 EPSG:5715 is definitively an MSL-depth vertical CRS
+
+A current EPSG registry mirror was consulted for code **5715**. It defines the vertical coordinate reference system as **MSL depth**, in metres, with a downward-positive depth axis and Mean Sea Level datum. Its remarks warn that this is a generic approximation not tied to a particular location or epoch, and advise using a locally/temporally specific datum where available.
+
+Reference:
+https://epsg.io/5715
+
+This confirms the meaning of the code used in the supplied MV1112 XML's vertical-extent field. It does **not** resolve the XML's separate explicit declaration “Vertical Datum: Unknown,” nor prove that the raw soundings themselves use EPSG:5715. The discrepancy is now narrowed to a specific question: is EPSG:5715 intended to describe the dataset's actual soundings/extent, or was it assigned only to the metadata vertical extent despite the datum being unknown?
+
+NOAA confirmation is still required before assigning MSL to the raw soundings.
+
+## 38.2 GEBCO 2026 regional extraction route reconfirmed
+
+The official GEBCO 2026 data product page confirms:
+- 15 arc-second global grid.
+- Accompanying TID grid showing source-data type.
+- User-defined area downloads through the GEBCO download application.
+- NetCDF, GeoTIFF and Esri ASCII formats for user-defined subsets.
+- Public-domain use free of charge, subject to GEBCO conditions and attribution.
+- GEBCO grids assimilate heterogeneous source data assuming Mean Sea Level, but some shallow-water source areas may contain a different vertical datum.
+
+Official references:
+- GEBCO gridded bathymetry and user-defined downloads: https://www.gebco.net/data-products/gridded-bathymetry-data
+- GEBCO_2026 technical details and terms: https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2026-grid
+- Current download application and workflow: https://download.gebco.net/
+
+The download app workflow is to select GEBCO 2026, define the bounding box, choose layers and formats, add subsets to the basket and submit to generate the downloadable ZIP. Elevation and TID should be requested together for the same Eastern Cape bounds so each cell's depth and source category can be examined in tandem.
+
+## 38.3 Current next action
+
+The next technical milestone remains obtaining and inspecting a regional GEBCO 2026 elevation + TID subset for the agreed Eastern Cape bounds (24.0–29.0°E, 31.0–34.9°S). No subset file has yet been downloaded or analysed in this workflow. The official application route is confirmed, but actual extraction remains outstanding.
+
+**Evidence status:** EPSG:5715's published definition and the official GEBCO 2026 download, grid, TID and terms pages were inspected on 3 December 2026. This external reference confirms the code's generic MSL-depth meaning but does not establish MV1112 raw sounding datum. GEBCO regional extraction remains pending.
