@@ -6,7 +6,7 @@
   "description": "Provider-neutral fishing intelligence platform",
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/main.js && node --check src/data/provider-contract.js && node --check src/data/provider-adapter.js && node --check src/data/provider-registry.js"
+    "check": "node --check src/main.js && node --check src/data/provider-contract.js && node --check src/data/provider-adapter.js && node --check src/data/provider-registry.js && node --check src/data/grid-pairing.js"
   },
   "engines": {
     "node": ">=20"
