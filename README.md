@@ -3318,3 +3318,63 @@ The parent cruise contact is Tarron Lamont, DFFE, tlamont@dffe.gov.za. The raw/p
 Outstanding: inspect actual downloaded record schemas and station/navigation fields; establish whether any additional echo-sounder/bathymetry files exist outside the public MIMS catalogue; verify per-record licences and version status; and assess whether the environmental observations can be integrated through the same provider-neutral ingestion interface.
 
 **Status:** environmental dataset leads identified and geographically relevant; no files downloaded or integrated; no bathymetry product identified for this cruise.
+
+
+---
+
+# 56. DEMONSTRATION-FIRST DELIVERY PLAN AND PROVIDER-NEUTRAL ARCHITECTURE – 3 DECEMBER 2026
+
+## 56.1 Clarification of the two-source demonstration concept
+
+The demonstration does **not** require two data sources to be combined, nor does it require two sources to be available before development can begin. The intended approach is:
+
+1. Build and demonstrate one functioning FishIQ platform using an available, suitable demonstration dataset.
+2. Keep the platform independent of that initial provider.
+3. When a new data partner supplies a dataset and the applicable access/reuse conditions are satisfied, register and ingest that provider through the same standard interface.
+4. FishIQ should then make the new data available to the relevant mapping, seabed-analysis, habitat and prediction functions without requiring a redesign of the application or prediction engine.
+
+The demonstration source is therefore a replaceable starting point, not a permanent dependency. Additional providers may be connected later, individually, as they become useful and authorised.
+
+## 56.2 Governing architecture
+
+FishIQ must use a provider-neutral data architecture:
+
+- **Application and domain logic:** maps, seabed visualisation, habitat analysis and fishing-intelligence/prediction functions consume standard FishIQ data products, not provider-specific formats or APIs.
+- **Provider adapters:** each source has a separate connector/adapter responsible for retrieving or receiving its data and translating it into the common ingestion contract.
+- **Ingestion and validation:** validate file structure, coordinates, units, horizontal CRS, vertical datum/reference, depth sign convention, timestamps, resolution, coverage, provenance, quality flags and licence/access metadata before publication.
+- **Canonical internal representation:** retain original source files and metadata where permitted, and create normalised, traceable internal representations for downstream processing. Never silently discard source values or alter depth sign/datum without recording the transformation.
+- **Source registry:** each provider/dataset has an independent configuration and status, including source identity, version, coverage, format, update method, licence/permissions, attribution and validation outcome.
+- **Processing and prediction:** downstream processing operates on canonical data and explicit quality/provenance information. It must not assume GEBCO, NOAA or any future partner is always present.
+- **Graceful availability:** a missing, delayed or withdrawn provider must not break unrelated application functions. Existing valid data can remain available subject to its terms and freshness policy.
+
+A new provider will not necessarily be literally plug-and-play: different formats, datums, units, sampling patterns and quality standards require adapter configuration and validation. The design objective is that, once a compatible adapter and dataset configuration are established, adding that provider does not require rebuilding the core application.
+
+## 56.3 Demonstration implementation priority
+
+The project now moves from broad source discovery to implementation:
+
+1. Establish the smallest working FishIQ demonstration using the available suitable baseline data. GEBCO 2026 is the current candidate for broad regional bathymetry, subject to obtaining and validating its regional elevation and matching TID subsets.
+2. Implement the provider-neutral ingestion contract and source registry before coupling application features to any particular provider.
+3. Treat NOAA MV1112 as an optional additional integration/test dataset, not a prerequisite for the demo. Its raw files have been supplied in the conversation, but they have not yet been decompressed, parsed, processed or validated; no derived bathymetry grid is claimed.
+4. Build the initial map/seabed display and source-quality/provenance presentation around the canonical internal representation.
+5. Add initial terrain/habitat analysis and prediction capabilities incrementally, keeping their inputs provider-independent.
+6. Retain the already researched sources (including TNPA, GeMaP/ACEP, East London multibeam, de Wet and other archives) in the source inventory for later partner integrations. Do not continue expanding the source hunt as a blocker to the demonstration.
+
+## 56.4 Partner demonstration proposition
+
+The demonstration should show a working platform and explain what additional permitted partner data could improve. It should not imply that FishIQ already holds, owns or has permission to redistribute a partner's restricted survey data.
+
+A future partner workflow is: receive a sample and its terms; configure the relevant provider adapter; validate its metadata and technical characteristics; ingest it into the canonical representation; compare its coverage/resolution/quality with existing data; and show the resulting improvement in FishIQ. The partner's data remains separately attributed and governed by its applicable terms.
+
+## 56.5 Current implementation truth and acceptance criteria
+
+The following distinctions must remain explicit in project reporting:
+
+- GEBCO 2026 has been identified as the proposed broad baseline, but its Eastern Cape elevation and TID subsets have **not** yet been downloaded or analysed.
+- NOAA MV1112 is a confirmed local raw multibeam source and two raw files have been uploaded by the user, but they have **not** yet been processed or validated and are not a working FishIQ grid.
+- No FishIQ bathymetry ingestion pipeline, source registry, canonical bathymetry store, production map layer or prediction engine is claimed complete by this planning decision.
+- The data-source research inventory is useful background, not the critical path for the first demonstration.
+
+The first implementation milestone is complete only when FishIQ can ingest at least one permitted bathymetry dataset through the standard interface, validate and retain its provenance/quality metadata, and display the resulting data in the application without provider-specific assumptions in the application layer. A later provider test should demonstrate that a second adapter can be added without redesigning the core.
+
+**Governing decision:** build the FishIQ platform once; add data providers independently as needed. The demo dataset is a starting input, not the architecture.
