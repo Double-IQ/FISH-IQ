@@ -1,0 +1,14 @@
+{
+  "name": "fishiq",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Provider-neutral fishing intelligence platform",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/main.js && node --check src/data/provider-contract.js && node --check src/data/provider-adapter.js && node --check src/data/provider-registry.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
