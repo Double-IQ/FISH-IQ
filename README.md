@@ -2913,3 +2913,94 @@ The DFFE service is now an additional official reference lead, not a replacement
 4. Compare all available layers with GEBCO elevation and TID, preserving each source's provenance and resolution limits.
 
 **Evidence status:** the DFFE Bathymetry service endpoint, geometry type, projection, fields and displayed depth classes have been verified. A spatial query of actual Eastern Cape features did not complete; no DFFE feature geometry or source records have been inspected. The de Wet ZIP remains undownloaded and unanalyzed. No new bathymetry source is yet ready for FishIQ integration.
+
+---
+
+# 49. PORT ELIZABETH TNPA MULTIBEAM SURVEY AND EASTERN CAPE SOURCE INVENTORY – 3 DECEMBER 2026
+
+## 49.1 A recent, technically specified Gqeberha multibeam survey located
+
+A publicly accessible Transnet National Ports Authority tender document contains the complete report for a hydrographic survey at the Port of Port Elizabeth (Gqeberha), dated 9–10 June 2024. The survey was conducted by Seashadow Survey Solutions for Stefstocks Marine, for TNPA's tanker berth reinstatement work.
+
+The report says the survey covered the turning circle and channel area at the tanker berth, to check current bathymetry and possible debris hazards. It explicitly lists supporting deliverables as PDF plots/charts, XYZ datasets, DXF/DWG drawings and Google Earth KMZ files.
+
+Public tender document, Annexure A:
+https://publishedetenders.blob.core.windows.net/publishedetenderscontainer/72102/Section%202%20TNPA_2024_07_0002_72102_Scope%20of%20Works%20Reinstating%20Operations%20Tanker%20Berth.pdf
+
+## 49.2 Survey equipment, positioning and vertical reference
+
+The report identifies:
+- NORBIT iWBMS multibeam echosounder.
+- Applanix WaveMaster II GNSS/INS.
+- NORBIT AML sound-velocity profiler, with regular water-column profiles applied.
+- RTK/NTRIP corrections used for real-time vertical observations/tidal correction.
+- WGS 84 / UTM Zone 35S, EPSG:32735.
+- Vertical reference stated as Land Levelling Datum (LLD), also called mean sea level (MSL), with SA 2010 geoid model specified for the coordinate setup.
+- A portable vessel-of-opportunity installation with surveyed offsets.
+- Beamworx NavAQ and AutoClean for acquisition, processing and QA/QC.
+
+The report describes benchmark checks, GNSS position checks, vertical datum verification, GAMS alignment, patch testing and sound-velocity profiles. It states that the survey exceeded IHO Exclusive Order confidence levels in its summary, while its reported survey classification table specifies IHO Special Order (a=0.25 m, b=0.0075). This apparent wording/classification inconsistency should be clarified with the surveyor rather than repeating the stronger claim as a verified classification.
+
+## 49.3 Coverage and grid detail
+
+The survey operations summary records:
+- Survey dates: 9–10 June 2024.
+- 17,440 line metres sailed.
+- Approximately 2 hours 33 minutes of acquisition time, excluding mobilisation, setup and transit.
+- A processed cell size of 0.50 m.
+- 971,451 filled cells in the reported statistics.
+
+This is genuinely high-resolution multibeam information, but the footprint is confined to the tanker berth turning-circle/channel area. It is not a bay-wide Algoa Bay dataset and must not be portrayed as such.
+
+## 49.4 Acquisition route and permissions
+
+The report appears inside a publicly accessible TNPA procurement/tender document. The public report's existence does not establish that its underlying XYZ, CAD, KMZ or processed grid files are openly licensed for commercial reuse.
+
+The tender contents identify Annexure A as the Bathymetric Survey, and the report names the client and contractor. The next request should be directed to TNPA as client/data custodian and Seashadow Survey Solutions as survey producer, asking whether the supporting XYZ and 0.5 m grid can be supplied for commercial evaluation, and under what terms. Request the actual survey boundary, point density, grid export, raw or cleaned soundings where available, uncertainty/quality layers, tide/vertical datum details, and written permission for use in a commercial fishing-intelligence application.
+
+This small dataset could nevertheless be a valuable local technical demonstration sample if permission is granted: it would allow FishIQ to show the difference between a 15-arc-second global baseline and a 0.5 m port-scale multibeam surface. It must be labelled as a port engineering survey, not a fishing-ground or reef survey.
+
+## 49.5 Other Eastern Cape leads confirmed by the National Biodiversity Assessment
+
+The 2018 National Biodiversity Assessment (NBA) Technical Report Volume 4 provides a useful source inventory and confirms several independent Eastern Cape datasets:
+
+- **East London shelf:** 13 multibeam TIFF datasets (filenames 1.Overlay1.tiff through 14.Overlay1.tiff, with number 13 absent), spanning the mid-shelf between Mazeppa Bay and Port Alfred. The report attributes them to unpublished data from Andrew Green.
+- **Gxulu / Chalumna Canyon, south of East London:** ACEP Imida multibeam and video survey products, represented in the NBA inventory by Bathy1.shp through Bathy14.shp and digitised by Tamsyn Livingstone.
+- **Port Elizabeth / Summerstrand:** Council for Geoscience side-scan sonar layer Summerstrand_SSS.shp, classifying gravel, rock and sand. This is seabed classification, not a bathymetric grid.
+- **Kingklip Ridge, off Cape St Francis:** singlebeam bathymetry from the 2016 ACEP Deep Secrets cruise, used to map a ridge on the slope between Port Elizabeth and Cape St Francis.
+
+The NBA also reports that multibeam data from research mapping and petroleum companies supplemented the national de Wet bathymetry in the Chalumna/Gxulu, Kei and East Coast canyons. The report notes that some industry datasets were supplied to researchers for the assessment; this does not establish permission for FishIQ reuse.
+
+Primary inventory:
+https://www.capenature.co.za/uploads/files/Resources/NBA2018_Vol4_Marine-Technical-Report.pdf (Chapter 3, Tables 5 and 6, approximately report pages 58–60)
+
+The NBA explicitly states that national bathymetric coverage is better on the West and South coasts and that there is less research-vessel data north of East London. It calls for government, Navy, research and industry datasets to be consolidated into an improved public bathymetric dataset.
+
+## 49.6 Coastal Viewer access rules and custodian route
+
+DFFE's Coastal Viewer explains that its hosted data cannot be downloaded directly. Users must contact the relevant data custodian; where DFFE itself is custodian, datasets may be available through EGIS. DFFE also states that certain Marine Spatial Planning WMS services are view-only because of data agreements and may not represent the latest source release.
+
+Sources:
+- Coastal Viewer: https://ocims.environment.gov.za/coastalviewer/
+- DFFE Data & Resources: https://ocims.environment.gov.za/DataResources
+- DFFE EGIS: https://www.dffe.gov.za/egis
+- Marine Spatial Planning access FAQ: https://ocims.environment.gov.za/MSP_process
+
+The DFFE NDIR Bathymetry polyline layer remains a reference/contour service. Its feature-level source references and licence fields have not yet been retrieved. The Coastal Viewer guidance reinforces that the underlying data must be requested from its named custodian rather than scraped or assumed to be downloadable from the visual service.
+
+## 49.7 Current status and next requests
+
+Verified:
+- A 2024 Port Elizabeth NORBIT multibeam survey exists, with a published 0.5 m cell-size statistic and listed XYZ deliverables.
+- The East London 13-TIFF multibeam inventory, Gxulu ACEP Imida products, Summerstrand CGS side-scan layer and 2016 Kingklip Ridge singlebeam lead are listed in the NBA.
+- Coastal Viewer data-access rules require custodian requests for non-DFFE data.
+
+Still outstanding:
+- Obtain the TNPA/Seashadow XYZ and grid and written commercial-use terms.
+- Obtain Andrew Green's East London TIFFs and identify their source survey footprints, dates, resolution, datum and permissions.
+- Obtain ACEP Imida Gxulu bathymetry and project-specific reuse conditions.
+- Locate the 2016 Deep Secrets Kingklip Ridge singlebeam observations and cruise metadata.
+- Obtain the CGS Summerstrand side-scan layer and confirm its actual deliverables and licence.
+- Complete the DFFE Bathymetry layer's Eastern Cape feature query and source-reference inspection.
+
+**Evidence status:** the 2024 report's equipment, reference system, survey date, line length, 0.50 m cell statistic and listed deliverable types were inspected in the published tender document. The underlying XYZ/grid files have not been obtained. The NBA inventory is verified as a report-level catalogue of unpublished source products; none of those Eastern Cape files has yet been acquired or licensed for FishIQ.
