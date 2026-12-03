@@ -2395,3 +2395,68 @@ MV1111 remains a candidate for spatial track inspection, not confirmed Eastern C
 8. Keep source class, processing lineage and uncertainty visible in the FishIQ prototype.
 
 **Evidence status:** NOAA NCEI format guidance, the NOAA-linked processing repository and GEBCO's official TID definitions were inspected on 3 December 2026. The format relationship is documented, but the MV1112 raw files remain unparsed; no bathymetry surface or sounding comparison has been generated.
+
+
+---
+
+# 40. NOAA GLOBAL MULTIBEAM FOOTPRINT SERVICE AND DATA-ACCESS STATUS – 3 DECEMBER 2026
+
+## 40.1 A queryable global survey-footprint layer is available
+
+NOAA NCEI's ArcGIS REST directory exposes a global polygon feature layer named **Multibeam Footprints**:
+https://gis.ngdc.noaa.gov/arcgis/rest/services/multibeam_footprints/MapServer/0
+
+The service metadata confirms:
+- Geometry: polygon footprints, not just cruise-level bounding rectangles.
+- Coordinate reference: WGS 84 / EPSG:4326.
+- Query formats: JSON, GeoJSON and PBF.
+- Maximum record count: 2,000 per response.
+- Spatial and attribute queries are supported.
+- Relevant attributes include NCEI_ID, SURVEY_ID, PLATFORM, SOURCE, CHIEF_SCIENTIST, INSTRUMENT, START_TIME, END_TIME, SURVEY_YEAR, DOWNLOAD_URL and SURVEY_AND_VERSION.
+
+This is a more suitable discovery source for the Eastern Cape coverage search than relying on cruise report bounding boxes. The next query should spatially intersect the actual polygon footprints with the agreed test rectangle (24–29°E, 31–34.9°S), then inspect each matching record's metadata and download route.
+
+**Important limitation:** The layer definition and available fields have been inspected, but the actual spatial query has not returned records in this research session. No additional local survey is claimed from this discovery alone.
+
+Layer metadata:
+https://gis.ngdc.noaa.gov/arcgis/rest/services/multibeam_footprints/MapServer/0
+
+## 40.2 NCEI's Bathymetric Data Viewer supports spatial extraction
+
+The current NOAA Bathymetric Data Viewer documents:
+- Multibeam survey tracklines and footprints.
+- Dataset-type filtering.
+- NOS hydrographic survey outlines and products.
+- Singlebeam survey tracklines and sounding density.
+- Crowdsourced bathymetry.
+- Digital elevation model footprints.
+- Selection by geographic geometry.
+- Data orders clipped to a selected geographic area, or whole-survey extraction when selecting survey features.
+
+The viewer's documentation distinguishes a geometry-based extract (only data inside the selected area) from selecting a survey feature (the whole survey). This is useful for requesting only the Eastern Cape test area and limiting unnecessary data volume.
+
+Viewer:
+https://www.ncei.noaa.gov/maps/bathymetry/
+
+Current viewer documentation reports version 2.1.1, updated 23 November 2026.
+
+## 40.3 NCEI cloud migration affects current availability
+
+NOAA's current Bathymetry product page carries a notice that NCEI is moving data and applications to the cloud. It warns of temporary portal and folder unavailability, delayed archival, slower update cycles and delayed order processing.
+
+This is relevant to the earlier failed raw-file and metadata retrieval attempts. Those failures should not be interpreted as evidence that the MV1112 files are missing or that the archive is permanently unavailable.
+
+Product notice:
+https://www.ncei.noaa.gov/products/bathymetry
+
+## 40.4 Next discovery sequence
+
+1. Query the NCEI polygon footprint service for actual intersections with the Eastern Cape test rectangle.
+2. Retrieve all matching survey identifiers and download/metadata URLs.
+3. Prioritise footprints near Algoa Bay, Gqeberha, Jeffreys Bay, Port Alfred and East London.
+4. Check whether MV1112 is represented by a polygon and whether its shape agrees with the cruise report's track bounds.
+5. Inspect MV1111 only by its actual footprint, not its full-cruise bounding rectangle.
+6. Use the Bathymetric Data Viewer geometry extraction for relevant open records where available.
+7. Record archive outages and failed retrievals separately from dataset absence.
+
+**Evidence status:** NOAA's footprint layer schema, geometry type, spatial reference and queryable attributes were inspected. The Bathymetric Data Viewer extraction workflow and the current NCEI cloud-migration warning were inspected. The Eastern Cape footprint query itself remains outstanding; no new survey intersection or downloadable dataset is yet verified.
