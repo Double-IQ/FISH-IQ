@@ -2460,3 +2460,49 @@ https://www.ncei.noaa.gov/products/bathymetry
 7. Record archive outages and failed retrievals separately from dataset absence.
 
 **Evidence status:** NOAA's footprint layer schema, geometry type, spatial reference and queryable attributes were inspected. The Bathymetric Data Viewer extraction workflow and the current NCEI cloud-migration warning were inspected. The Eastern Cape footprint query itself remains outstanding; no new survey intersection or downloadable dataset is yet verified.
+
+---
+
+# 41. NOAA SINGLEBEAM TRACKLINE ARCHIVE AS A SECONDARY EASTERN CAPE DATA ROUTE – 3 DECEMBER 2026
+
+## 41.1 A separate global archive covers underway singlebeam bathymetry
+
+NOAA NCEI's Marine Trackline Geophysical database is distinct from its multibeam bathymetry archive. It contains singlebeam bathymetry, magnetics, gravity and seismic observations collected during marine cruises from 1939 onward, from US and international institutions, universities and government agencies.
+
+Official references:
+- https://www.ncei.noaa.gov/products/marine-trackline-geophysical-data
+- https://www.ngdc.noaa.gov/mgg/gdas/
+
+The archive provides geographic-area search, plus filters for survey year, institution, platform, survey name, date added and data type. It is therefore a useful parallel route for discovering older ship tracks and depth soundings that would not appear in the multibeam-footprint layer.
+
+## 41.2 Data can be exported as clipped XYZ or MGD77T
+
+NOAA's trackline request workflow documents:
+- MGD77T tab-delimited output containing date, time, latitude, longitude and singlebeam bathymetry, alongside other geophysical observations and navigation.
+- XYZ tab-delimited output, where X is longitude, Y is latitude and Z is the selected data value.
+- Bathymetric corrected depth in metres and uncorrected depth in metres as selectable depth fields.
+- A "Data in Area" request option, allowing output to be clipped to the selected geographic boundary rather than downloading complete surveys.
+
+Request workflow and format guidance:
+https://www.ngdc.noaa.gov/trackline/request/
+
+The MGD77T documentation is linked from NOAA's request page:
+https://www.ngdc.noaa.gov/mgg/dat/geodas/docs/mgd77.pdf
+
+This offers a potentially simpler route to a small second source for the FishIQ pilot than processing another vendor-specific multibeam raw archive. It does not, however, guarantee that suitable singlebeam observations exist inside the Eastern Cape test rectangle.
+
+## 41.3 Keep singlebeam and multibeam evidence separate
+
+Singlebeam trackline soundings are sparse measurements along vessel tracks. They must not be presented as a continuous high-resolution seabed surface or as equivalent to multibeam coverage. FishIQ should preserve the source type, survey identity, observation time, depth field, navigation and any available quality flags. Any interpolation or gridding must be labelled as a FishIQ-derived product and accompanied by appropriate uncertainty and sampling-density information.
+
+The singlebeam archive's existence and export formats are verified. An actual spatial search of the Eastern Cape test rectangle, matching survey identifiers, data availability and download have not yet been verified. No local singlebeam dataset is claimed at this stage.
+
+## 41.4 Next actions
+
+1. Search the NOAA Trackline Geophysical viewer using the Eastern Cape pilot rectangle (24–29°E, 31–34.9°S).
+2. Filter results to bathymetry and inspect each survey's identifier, platform, institution, dates and available depth fields.
+3. Request a small clipped XYZ or MGD77T sample for any relevant survey.
+4. Validate coordinates, depth sign, units, time, navigation quality and vertical reference before comparison with GEBCO.
+5. Keep singlebeam observations as an independent source layer, not a substitute for detailed multibeam coverage.
+
+**Evidence status:** NOAA's official product description, search dimensions, export formats and clipped-area request workflow were inspected on 3 December 2026. The Eastern Cape spatial search and any local data download remain outstanding.
