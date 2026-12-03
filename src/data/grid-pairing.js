@@ -31,11 +31,8 @@ export function validateCompanionGrids(elevation, tid) {
   const errors = [];
   if (!elevation || !tid) return { valid: false, errors: ["Both elevation and TID descriptors are required."] };
 
-  const fields = ["horizontalCrs", "verticalReference"];
-  for (const field of fields) {
-    if (elevation[field] !== tid[field] && field === "horizontalCrs") {
-      errors.push(`Companion grids must use the same horizontal CRS (${field}).`);
-    }
+  if (elevation.horizontalCrs !== tid.horizontalCrs) {
+    errors.push("Companion grids must use the same horizontal CRS.");
   }
 
   const a = elevation.coverage;
