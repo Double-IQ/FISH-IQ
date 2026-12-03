@@ -3217,3 +3217,56 @@ Ask CGS to search its Marine Geoscience Unit archive and SANMAP programme record
 **Verified:** the official CGS catalogue and Marine Geoscience inventory; named bathymetry products and formats; distinction between no-cost and at-cost categories; CGS data-request email and Gqeberha office contact.
 
 **Not established:** whether CGS currently holds unpublished Eastern Cape grids, whether any such data overlap the pilot bounds, their price, or FishIQ commercial reuse rights. No CGS bathymetry files have been downloaded or integrated.
+
+---
+
+# 54. GOVERNING ARCHITECTURE: DATA-SOURCE-INDEPENDENT INGESTION AND PROVIDER INTERCHANGEABILITY – 3 DECEMBER 2026
+
+## 54.1 Core decision
+
+FishIQ is a data-source-independent platform. The initial demonstration does **not** require two bathymetry datasets to be combined. It may use one suitable source, such as GEBCO 2026, to demonstrate the application and its analytical capabilities.
+
+The purpose of the demonstration is to prove the platform and its workflow. A later data partnership should allow a new provider's permitted data to be introduced without rebuilding the application or making the prediction engine dependent on that provider.
+
+## 54.2 Required architecture
+
+All bathymetry providers connect through a standard ingestion and normalisation layer. The application and analysis engine consume FishIQ's canonical internal data model, not provider-specific file formats or APIs.
+
+Conceptual flow:
+
+1. **Provider adapters:** source-specific readers/importers for GeoTIFF, NetCDF, XYZ/CSV, BAG, vendor multibeam formats and future supported formats.
+2. **Ingestion and validation:** inspect file integrity, schema, coordinate reference system, horizontal units, vertical datum/reference, depth sign, cell size or point spacing, coverage, no-data values, timestamps, processing lineage and quality indicators.
+3. **Normalisation:** transform supported sources into a canonical spatial representation while preserving original source values and metadata. Never silently assume or convert an unknown vertical datum.
+4. **Provenance and quality:** every imported observation/cell remains traceable to provider, dataset, survey, file, version, date, processing history, licence/permission, resolution and confidence/quality information.
+5. **Storage and cataloguing:** register each source as an independently managed dataset with spatial footprint, supported variables, resolution, vertical reference, access conditions and processing status.
+6. **Analysis services:** terrain, reef/habitat interpretation and prediction services query the canonical interface and can select, compare or combine sources according to explicit quality and coverage rules.
+7. **Application presentation:** maps and user-facing features consume standard FishIQ services; they do not contain provider-specific assumptions.
+
+## 54.3 Initial demonstration and later partner-data workflow
+
+- **Demo stage:** configure one available and appropriately reusable source as the initial bathymetry provider. Demonstrate FishIQ's interface, provenance, terrain analysis and the wider fishing-intelligence workflow.
+- **Partner stage:** obtain the partner's data and written permission/terms; select or implement the appropriate source adapter; ingest and validate a permitted sample; register it in the source catalogue.
+- **Operational stage:** make the new dataset available to the same mapping and analytical services. The platform can then use it on its own, compare it with other sources, or fuse it with them where the data quality, datums, coverage and intended analysis justify doing so.
+- **No forced fusion:** source combination is optional and must be an explicit analytical decision. A new dataset can be used independently; two datasets do not need to overlap or be combined merely to make the platform work.
+
+## 54.4 Important engineering safeguards
+
+- A new provider's data will not always be automatically plug-and-play. File formats, projections, vertical datums, units, depth sign, resolutions and quality standards differ. The adapter and validation layer handles these differences before data are exposed to the application.
+- Unknown or conflicting vertical references must be flagged for resolution, not guessed.
+- Preserve immutable source originals where permitted, plus checksums, metadata and import logs.
+- Keep licensing and access permissions attached to each dataset and enforce them in display, export, processing and derivative-product workflows.
+- Do not treat a provider's permission to inspect/evaluate a sample as permission for production use, public display or commercial redistribution.
+- Support source priority and resolution-aware selection; do not automatically replace a trusted local high-resolution survey with a coarser global grid, or assume finer cell size alone guarantees better accuracy.
+- The prediction engine must depend on canonical FishIQ services and quality-aware source selection, never on GEBCO, NOAA, CGS, TNPA, ACEP or any other single provider.
+
+## 54.5 Acceptance test for future data-source integration
+
+A provider source is considered integrated only when FishIQ can:
+1. identify and ingest the permitted files;
+2. validate format, spatial reference, units, vertical reference and depth convention;
+3. register coverage, resolution, provenance, quality and licence conditions;
+4. display the source in the application with correct attribution and appropriate quality indicators;
+5. make its data available to the same terrain and habitat-analysis interfaces without provider-specific changes to the application or prediction engine; and
+6. preserve the ability to disable, replace or update that source independently.
+
+**This is a governing architectural requirement for all future FishIQ implementation decisions.**
