@@ -2632,3 +2632,48 @@ Still outstanding:
 - GEBCO 2026 elevation and TID regional extraction and comparison.
 
 **Evidence status:** NOAA NCEI's current Bathymetric Data Viewer, Trackline request help, multibeam archive guidance and Seafloor Mapping page were inspected on 3 December 2026. No local survey or processed grid is claimed by this documentation update.
+
+---
+
+# 44. NOAA SINGLEBEAM ARCHIVE DISCOVERY LIMITATION AND DIRECT-REQUEST FALLBACK – 3 DECEMBER 2026
+
+## 44.1 A map search does not expose every archived singlebeam dataset
+
+NOAA NCEI's submission guidance clarifies that its singlebeam database primarily contains processed singlebeam bathymetry observations. NCEI can also ingest raw singlebeam data, but the data are discoverable through the Trackline Geophysical Data Viewer only when associated navigation is supplied.
+
+Navigation must either:
+- Be provided in a separate folder within the singlebeam archive structure; or
+- Be supplied from the same cruise's multibeam database, if multibeam data were also collected.
+
+If raw singlebeam data have no associated navigation, NOAA says they may still be archived but will not appear in the public discovery portals. Such data are accessible only by request to the Trackline team.
+
+Official guidance:
+https://www.ncei.noaa.gov/iho-data-centre-digital-bathymetry/submitting-marine-geophysical-data
+
+## 44.2 Supported singlebeam submission formats
+
+NOAA prefers M77T for singlebeam data. Other accepted formats for data or navigation include:
+- GeoJSON.
+- GeoCSV.
+- ASCII 2CSV / tab-delimited, accompanied by format documentation.
+
+The archive's M77T record structure carries time, position and geophysical observations, including bathymetry. Survey-level metadata remains necessary because coordinate reference systems and other conventions vary across the historical collection.
+
+## 44.3 Implication for the Eastern Cape search
+
+A negative result in the public trackline viewer cannot prove that no NOAA-held singlebeam data exist in the pilot area. It proves only that no matching discoverable track was returned under the search conditions.
+
+The search therefore needs two paths:
+1. Public spatial search for discoverable singlebeam bathymetry and associated navigation.
+2. A targeted enquiry to NOAA's Trackline team asking whether any archived but undiscoverable raw singlebeam records or historic South African survey submissions cover the Eastern Cape rectangle.
+
+Contact:
+- trackline.info@noaa.gov
+
+The request should specify the pilot rectangle (24–29°E, 31–34.9°S), request survey identifiers and date ranges, and ask whether archived raw singlebeam data without navigation exist for that region. It should also ask for any available processed soundings, navigation files, metadata, depth conventions, vertical references and dataset-specific reuse conditions.
+
+## 44.4 Evidence status and limitations
+
+NOAA's official submission guidance was inspected on 3 December 2026. The discoverability rule, direct-request route and accepted formats are verified. No Eastern Cape singlebeam dataset has yet been identified or downloaded. The contact enquiry has not been sent.
+
+This limitation must be reflected in FishIQ's source register: distinguish **no result in public viewer** from **no data held by archive**.
