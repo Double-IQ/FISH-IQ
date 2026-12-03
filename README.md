@@ -3130,3 +3130,42 @@ The MIMS usage notice requires acknowledgement and citation of originators and p
 This is now the highest-priority route for the Kingklip Ridge singlebeam source because it identifies a specific raw echo-sounder archive item and a named custodian. The enquiry should go to Dr Kerry Sink, with a copy/request for routing to the relevant ACEP/MIMS data managers if appropriate.
 
 **Verified:** the distinct echo-sounder catalogue record, raw/unprocessed status, embargo flag, contact details, broad geographic extent and the 2017 temporal extent. The record page itself shows no DOI. The relationship between this record and the 2016 Kingklip Ridge soundings, the actual data files, detailed trackline coverage, instrument specification and commercial access remain unverified. No echo-sounder files have been downloaded or integrated into FishIQ.
+
+---
+
+# 52. HISTORICAL RESEARCH SURVEY DATABASE – PUBLIC GBIF DATASET IDENTIFIED – 3 DECEMBER 2026
+
+## 52.1 Public dataset and persistent identifier
+
+The SAEON Historical Research Survey Database (1897–1949), described in the NBA 2018 Marine Technical Report as a source for historical seabed observations, has a public biodiversity-data publication:
+
+- Dataset: **FBIP: SAEON: Historical Research Survey Database (1897–1949)**
+- DOI: https://doi.org/10.15468/sfwehq
+- Dataset citation: Atkinson, L. & Ranwashe, F. (2017), Version 1.2, South African National Biodiversity Institute.
+- A SeaKeys/FBIP data page lists downloadable FBIP (Excel) and GBIF (text) versions.
+- The dataset is published as an occurrence dataset through the SANBI/GBIF publishing route.
+
+Useful routes:
+- FBIP SeaKeys data page: https://fbip.co.za/seakeys-project/
+- FBIP data sets and release information: https://fbip.co.za/data-sets-2/
+- GBIF DOI: https://doi.org/10.15468/sfwehq
+
+## 52.2 What this dataset is – and is not
+
+The NBA 2018 report describes 3,464 historical seabed records from 1897–1949, including grab, dredge and sounding-lead samples. Of these, 3,289 are within South Africa. The source archive contains records of government-led marine surveys from three research vessels. The report says SANBI further classified these records into a GIS layer for NBA ecosystem mapping.
+
+However, the public FBIP/GBIF publication is an **occurrence dataset**, not a bathymetric raster or a modern sounding survey. It should be treated as historical station/sample and biological/seabed context unless inspection of the actual archive proves that usable position/depth fields are present. The NBA report cautions that station seabed observations were often associated with multiple gears and it was not always clear which gear underpinned an observation; sediment descriptions were not consistently based on analysed samples and are less reliable than processed sediment or multibeam data.
+
+This dataset is therefore not a replacement for GEBCO, NOAA multibeam, de Wet DTM or the TNPA grid. Its value to FishIQ is potential historical context: former fishing grounds, sampled locations, gear/station history, and recorded seabed or biological observations that may help habitat interpretation and model validation after field-level inspection.
+
+## 52.3 Reuse and data-quality handling
+
+The FBIP data-sets page states that data generated through funded FBIP projects are made publicly available and reusable with attribution to the data provider; it also says that where projects incorporate third-party data, data-owner consent is required. The exact GBIF record's licence and metadata must still be checked directly before integration, and attribution should follow the dataset's recommended citation.
+
+Do not assume that the occurrence points represent complete historical survey tracks, continuous seabed coverage or precise depth soundings. Preserve the original record fields, gear/source uncertainty and historical date. Any depth or seabed label used by FishIQ must be traceable to the source record and flagged as historical/observational rather than modern bathymetric truth.
+
+## 52.4 Status
+
+**Verified:** the historical database's existence, its 1897–1949 period, 3,464-record figure and South African record count as described in NBA 2018; the FBIP/GBIF occurrence publication and DOI; and the stated FBIP attribution/release policy.
+
+**Outstanding:** downloading the archive; inspecting its schema and actual records; filtering Eastern Cape/Algoa Bay stations; confirming whether any soundings/depth values are present; and checking the exact GBIF licence and per-record source lineage. No historical records have yet been imported into FishIQ.
