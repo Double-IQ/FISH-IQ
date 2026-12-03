@@ -2880,6 +2880,9 @@ The published renderer shows depth values -100 and -500. This strongly suggests 
 
 This is a useful official cartographic/reference layer and a possible route to source citations. It is not evidence that the underlying soundings or gridded bathymetry are downloadable from this service.
 
+The ArcGIS ItemInfo endpoint was also inspected. It returns the title “Bathymetry”, but its snippet, summary, accessInformation, description, licenseInfo, catalogPath, URL, tags and type fields are blank in the exposed item metadata. This means the service's own ItemInfo response does not currently supply a usable source citation or explicit licence statement. The blank licence field must not be treated as a commercial-use grant; the service owner should be asked for the layer's source lineage, attribution requirements and reuse terms before external publication.
+
+
 ## 48.2 Relevance to FishIQ
 
 The service may help FishIQ:
