@@ -21,8 +21,8 @@ export function extractContours(values, width, height, {
     max = Math.max(max, value);
   }
   if (!Number.isFinite(min) || min === max) return [];
-  const firstLevel = Math.ceil(min / interval) * interval;
-  const lastLevel = Math.floor(max / interval) * interval;
+  const firstLevel = (Math.floor(min / interval) + 1) * interval;
+  const lastLevel = (Math.ceil(max / interval) - 1) * interval;
   const levelCount = Math.floor((lastLevel - firstLevel) / interval) + 1;
   if (levelCount > 500) throw new RangeError("Contour interval creates too many levels; increase the interval.");
 
