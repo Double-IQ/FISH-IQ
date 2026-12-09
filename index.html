@@ -37,6 +37,11 @@
       </div>
       <div class="ingestion-actions"><button id="inspect-grids" type="button">Inspect both grids</button><span id="ingestion-status" role="status">Waiting for two GeoTIFF files</span></div>
       <div id="ingestion-result" class="ingestion-result" hidden></div>
+      <section id="map-preview-panel" class="map-preview-panel" hidden aria-labelledby="map-preview-title">
+        <div class="section-heading"><div><p class="eyebrow">GEOGRAPHIC RASTER PREVIEW</p><h3 id="map-preview-title">Regional seabed view</h3></div><div class="preview-switches"><button type="button" data-preview-mode="bathymetry" class="active">Bathymetry</button><button type="button" data-preview-mode="sources">Source types</button></div></div>
+        <div class="map-frame"><canvas id="bathymetry-preview" aria-label="Downsampled geographic raster preview"></canvas></div>
+        <p id="preview-legend" class="preview-legend">Load a matching grid pair to render the preview.</p>
+      </section>
     </section>
     <section class="panel" aria-labelledby="sources-title">
       <div class="section-heading"><div><p class="eyebrow">INDEPENDENT DATA PROVIDERS</p><h2 id="sources-title">Source registry</h2></div><span class="muted" id="provider-count">0 providers</span></div>
