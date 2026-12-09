@@ -70,6 +70,12 @@ inspectButton?.addEventListener("click", async () => {
     addResultLine(result, "PAIR CHECK", "PASSED");
     addResultLine(result, "ELEVATION GRID", `${elevation.width.toLocaleString()} × ${elevation.height.toLocaleString()} cells · ${elevation.preview.min.toFixed(2)} to ${elevation.preview.max.toFixed(2)} source units`);
     addResultLine(result, "TID GRID", `${tid.width.toLocaleString()} × ${tid.height.toLocaleString()} cells · ${tid.preview.validCount.toLocaleString()} valid preview cells`);
+    const sourceTypes = tid.preview.sourceTypes;
+    if (sourceTypes) {
+      const topTypes = sourceTypes.categories.slice(0, 4).map((item) => `${item.classification.replaceAll("_", " ")} ${item.percent}%`).join(" · ");
+      addResultLine(result, "TID SOURCE MIX", topTypes || "No valid source-class samples");
+      addResultLine(result, "TID SAMPLE QUALITY", `${sourceTypes.noDataCount.toLocaleString()} no-data · ${sourceTypes.invalidCount.toLocaleString()} invalid`);
+    }
     addResultLine(result, "COVERAGE", formatBounds(elevation.coverage));
     addResultLine(result, "HORIZONTAL CRS", elevation.horizontalCrs);
     addResultLine(result, "CELL SIZE", `${elevation.resolution.x} × ${elevation.resolution.y} coordinate units`);
