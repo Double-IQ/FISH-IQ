@@ -3,6 +3,7 @@ import { inspectBathymetryPair } from "./data/bathymetry-pair.js";
 import { drawRasterPreview } from "./data/raster-preview.js";
 import { readRegionalBathymetryWindow } from "./data/regional-window.js";
 import { samplePreviewAt } from "./data/geographic-inspection.js";
+import { normalizeViewport, zoomViewportAt, panViewport } from "./data/raster-viewport.js";
 
 const providers = listProviders();
 const list = document.querySelector("#provider-list");
@@ -39,6 +40,8 @@ const mapCanvas = document.querySelector("#bathymetry-preview");
 const mapLegend = document.querySelector("#preview-legend");
 let inspectedPair = null;
 let previewMode = "bathymetry";
+let previewViewport = normalizeViewport();
+let dragStart = null;
 const coordinateReadout = document.querySelector("#preview-coordinate-readout");
 const readWindowButton = document.querySelector("#read-window");
 const windowStatus = document.querySelector("#window-status");
@@ -46,10 +49,17 @@ const windowResult = document.querySelector("#window-result");
 
 function drawBathymetryMode() {
   if (!inspectedPair || !mapCanvas) return;
-  drawRasterPreview(mapCanvas, inspectedPair.elevation, inspectedPair.tid, previewMode);
+  drawRasterPreview(mapCanvas, inspectedPair.elevation, inspectedPair.tid, previewMode, previewViewport);
   const coverage = inspectedPair.elevation.coverage;
   const extent = document.querySelector("#preview-extent");
-  if (extent) extent.textContent = `W ${coverage.west.toFixed(4)}° · S ${coverage.south.toFixed(4)}° · E ${coverage.east.toFixed(4)}° · N ${coverage.north.toFixed(4)}°`;
+  if (extent) {
+    const west = coverage.west + previewViewport.x * (coverage.east - coverage.west);
+    const east = coverage.west + (previewViewport.x + previewViewport.width) * (coverage.east - coverage.west);
+    const north = coverage.north - previewViewport.y * (coverage.north - coverage.south);
+    const south = coverage.north - (previewViewport.y + previewViewport.height) * (coverage.north - coverage.south);
+    extent.textContent = `VIEW · W ${west.toFixed(4)}° · S ${south.toFixed(4)}° · E ${east.toFixed(4)}° · N ${north.toFixed(4)}°`;
+  }
+  document.querySelectorAll("[data-preview-zoom]").forEach((button) => { button.disabled = previewViewport.width >= 0.999 && button.dataset.previewZoom === "out"; });
   if (mapLegend) {
     mapLegend.textContent = previewMode === "sources"
       ? "TID source-class preview · colours identify source categories, not depth or accuracy. Unknown codes are shown in red."
@@ -71,13 +81,52 @@ document.querySelectorAll("[data-preview-mode]").forEach((button) => {
 mapCanvas?.addEventListener("click", (event) => {
   if (!inspectedPair || !coordinateReadout) return;
   const rect = mapCanvas.getBoundingClientRect();
-  const x = (event.clientX - rect.left) / rect.width;
-  const y = (event.clientY - rect.top) / rect.height;
+  const localX = (event.clientX - rect.left) / rect.width;
+  const localY = (event.clientY - rect.top) / rect.height;
+  const x = previewViewport.x + localX * previewViewport.width;
+  const y = previewViewport.y + localY * previewViewport.height;
   const sample = samplePreviewAt(inspectedPair.elevation, inspectedPair.tid, x, y);
   coordinateReadout.textContent = sample
     ? `${sample.latitude.toFixed(5)}° S / ${sample.longitude.toFixed(5)}° E · Elevation: ${sample.elevation.toFixed(2)} source units · TID: ${sample.tidCode}`
     : "No valid preview sample at this location.";
 });
+
+
+document.querySelectorAll("[data-preview-zoom]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const factor = button.dataset.previewZoom === "in" ? 1.7 : 1 / 1.7;
+    previewViewport = zoomViewportAt(previewViewport, factor);
+    drawBathymetryMode();
+  });
+});
+document.querySelector("#preview-reset")?.addEventListener("click", () => {
+  previewViewport = normalizeViewport();
+  drawBathymetryMode();
+});
+mapCanvas?.addEventListener("pointerdown", (event) => {
+  if (!inspectedPair || previewViewport.width >= 0.999) return;
+  dragStart = { x: event.clientX, y: event.clientY, viewport: previewViewport };
+  mapCanvas.setPointerCapture(event.pointerId);
+});
+mapCanvas?.addEventListener("pointermove", (event) => {
+  if (!dragStart) return;
+  const rect = mapCanvas.getBoundingClientRect();
+  previewViewport = panViewport(dragStart.viewport,
+    (event.clientX - dragStart.x) / rect.width,
+    (event.clientY - dragStart.y) / rect.height);
+  drawBathymetryMode();
+});
+mapCanvas?.addEventListener("pointerup", () => { dragStart = null; });
+mapCanvas?.addEventListener("pointercancel", () => { dragStart = null; });
+mapCanvas?.addEventListener("wheel", (event) => {
+  if (!inspectedPair) return;
+  event.preventDefault();
+  const rect = mapCanvas.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width;
+  const y = (event.clientY - rect.top) / rect.height;
+  previewViewport = zoomViewportAt(previewViewport, event.deltaY < 0 ? 1.25 : 0.8, x, y);
+  drawBathymetryMode();
+}, { passive: false });
 
 function formatBounds(bounds) {
   return `W ${bounds.west.toFixed(4)} · S ${bounds.south.toFixed(4)} · E ${bounds.east.toFixed(4)} · N ${bounds.north.toFixed(4)}`;
