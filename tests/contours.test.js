@@ -4,7 +4,7 @@ import { extractContours } from "../src/data/contours.js";
 
 test("extracts a contour crossing a simple gradient", () => {
   const segments = extractContours([0, 10, 0, 10], 2, 2, { interval: 5 });
-  assert.equal(segments.length, 2);
+  assert.equal(segments.length, 1);
   assert.ok(segments.every(segment => segment.level === 5));
   assert.ok(segments.every(segment => [segment.x1,segment.y1,segment.x2,segment.y2].every(Number.isFinite)));
 });
