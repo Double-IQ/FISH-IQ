@@ -3547,3 +3547,29 @@ GitHub Actions run #29 completed successfully. Dependency installation, JavaScri
 No actual GEBCO files have yet been loaded. Real-data validation, complete source metadata review, persistent raster storage and map rendering remain outstanding.
 
 **Milestone:** FishIQ's paired GeoTIFF inspection now reports both raster geometry and a transparent summary of the sampled TID source classes, without overstating what those classes prove.
+
+---
+
+# 62. FIRST GEOGRAPHIC BATHYMETRY PREVIEW – 9 DECEMBER 2026
+
+The paired GeoTIFF inspection workflow now renders a geographic raster preview directly in the browser after both companion grids pass metadata pairing.
+
+## 62.1 Raster preview rendering
+
+- The GeoTIFF reader retains the bounded, downsampled pixel arrays from the elevation and TID previews. It does not load the full regional raster into application memory.
+- Added `src/data/raster-preview.js` to render the preview to a browser canvas.
+- Bathymetry mode uses a depth/elevation colour ramp, with positive source elevations distinguished from negative underwater values. Original source values are not converted or assigned unverified units.
+- Source-types mode displays GEBCO TID categories with a separate categorical palette. Unknown codes remain visibly distinct rather than being silently assigned a known class.
+- The dashboard provides a mode switch and explanatory legend. The map preview remains explicitly labelled as downsampled and unsuitable for navigation or scientific analysis.
+
+## 62.2 Scope and limitations
+
+This is a first geographic raster preview, not yet a full interactive basemap, tiled map service, bathymetric contour renderer or production data store. It uses the geographic extent and raster grid supplied by the selected GeoTIFFs. The initial parser still requires EPSG:4326 and a matching single-band elevation/TID pair.
+
+The preview is not evidence that actual GEBCO data has been validated: no real GEBCO regional files have yet been loaded. The full-resolution data pipeline, source metadata review, persistent storage, interactive geographic navigation and prediction layers remain future work.
+
+## 62.3 Verification
+
+GitHub Actions run #38 completed successfully. Dependency installation, JavaScript syntax checks, the automated test suite and the Vite production build passed.
+
+**Milestone:** after selecting a compatible elevation/TID pair, FishIQ can now display a downsampled bathymetry preview and switch to a separate TID source-classification view.
