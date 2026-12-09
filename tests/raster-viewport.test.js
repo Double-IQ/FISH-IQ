@@ -17,7 +17,11 @@ test("zoom is bounded and reset-sized viewport is valid", () => {
 });
 
 test("drag panning moves the viewed area opposite pointer movement", () => {
-  assert.deepEqual(panViewport({x:0.2,y:0.2,width:0.5,height:0.5},0.1,-0.1),{x:0.15,y:0.25,width:0.5,height:0.5});
+  const moved = panViewport({x:0.2,y:0.2,width:0.5,height:0.5},0.1,-0.1);
+  assert.ok(Math.abs(moved.x - 0.15) < 1e-12);
+  assert.equal(moved.y, 0.25);
+  assert.equal(moved.width, 0.5);
+  assert.equal(moved.height, 0.5);
 });
 
 test("invalid zoom and pan values are rejected", () => {
