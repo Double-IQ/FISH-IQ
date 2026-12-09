@@ -3652,6 +3652,6 @@ This is navigation of the in-memory downsampled preview only. It does not fetch 
 
 ## 65.3 Verification
 
-Automated tests cover viewport normalization, anchored zoom, minimum zoom extent, edge constraints and panning. GitHub Actions verification is tracked separately; this milestone is considered complete only after syntax checks, tests and the production build pass.
+Automated tests cover viewport normalization, anchored zoom, minimum zoom extent, edge constraints and panning. GitHub Actions run #61 exposed a floating-point precision assertion in the panning test; the assertion has been corrected to use a numeric tolerance. The corrected commit is now on main and awaits its CI result.
 
 **Milestone:** users can explore the geographic raster preview and inspect approximate samples while retaining accurate geographic bounds for the visible area.
