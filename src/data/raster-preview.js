@@ -1,4 +1,5 @@
 import { GEBCO_TID_CODES } from "./grid-pairing.js";
+import { extractContours } from "./contours.js";
 
 const SOURCE_COLORS = Object.freeze({
   0: [16, 38, 48],
@@ -34,7 +35,7 @@ function elevationColor(value, min, max) {
   return [Math.round(8 + depth * 22), Math.round(42 + depth * 72), Math.round(75 + depth * 105)];
 }
 
-export function drawRasterPreview(canvas, elevation, tid, mode = "bathymetry", viewport = { x: 0, y: 0, width: 1, height: 1 }) {
+export function drawRasterPreview(canvas, elevation, tid, mode = "bathymetry", viewport = { x: 0, y: 0, width: 1, height: 1 }, options = {}) {
   if (!canvas || !elevation?.preview?.values || !tid?.preview?.values) {
     throw new TypeError("Canvas and paired raster preview values are required.");
   }
@@ -82,6 +83,31 @@ export function drawRasterPreview(canvas, elevation, tid, mode = "bathymetry", v
   const displayContext = canvas.getContext("2d");
   displayContext.imageSmoothingEnabled = false;
   displayContext.drawImage(image, sourceLeft, sourceTop, sourceWidth, sourceHeight, 0, 0, displayWidth, displayHeight);
+
+  if (mode === "bathymetry" && options.showContours) {
+    const contours = extractContours(elevationValues, width, height, {
+      interval: options.contourInterval ?? 10,
+      noDataValue: elevation.noDataValue,
+      maxSegments: 200000
+    });
+    displayContext.save();
+    displayContext.beginPath();
+    displayContext.rect(0, 0, displayWidth, displayHeight);
+    displayContext.clip();
+    displayContext.strokeStyle = "rgba(224, 244, 247, 0.72)";
+    displayContext.lineWidth = Math.max(0.65, displayWidth / sourceWidth * 0.8);
+    for (const segment of contours) {
+      const x1 = (segment.x1 - sourceLeft) / sourceWidth * displayWidth;
+      const y1 = (segment.y1 - sourceTop) / sourceHeight * displayHeight;
+      const x2 = (segment.x2 - sourceLeft) / sourceWidth * displayWidth;
+      const y2 = (segment.y2 - sourceTop) / sourceHeight * displayHeight;
+      displayContext.beginPath();
+      displayContext.moveTo(x1, y1);
+      displayContext.lineTo(x2, y2);
+      displayContext.stroke();
+    }
+    displayContext.restore();
+  }
 
   return {
     width,
