@@ -40,6 +40,8 @@ const mapCanvas = document.querySelector("#bathymetry-preview");
 const mapLegend = document.querySelector("#preview-legend");
 let inspectedPair = null;
 let previewMode = "bathymetry";
+let contoursEnabled = false;
+let contourInterval = 10;
 let previewViewport = normalizeViewport();
 let dragStart = null;
 const coordinateReadout = document.querySelector("#preview-coordinate-readout");
@@ -49,7 +51,7 @@ const windowResult = document.querySelector("#window-result");
 
 function drawBathymetryMode() {
   if (!inspectedPair || !mapCanvas) return;
-  drawRasterPreview(mapCanvas, inspectedPair.elevation, inspectedPair.tid, previewMode, previewViewport);
+  drawRasterPreview(mapCanvas, inspectedPair.elevation, inspectedPair.tid, previewMode, previewViewport, { showContours: contoursEnabled, contourInterval });
   const coverage = inspectedPair.elevation.coverage;
   const extent = document.querySelector("#preview-extent");
   if (extent) {
@@ -63,7 +65,7 @@ function drawBathymetryMode() {
   if (mapLegend) {
     mapLegend.textContent = previewMode === "sources"
       ? "TID source-class preview · colours identify source categories, not depth or accuracy. Unknown codes are shown in red."
-      : "Bathymetry preview · green indicates positive elevation/land; blue indicates negative underwater elevation. This is a downsampled inspection preview, not a navigation chart.";
+       : `Bathymetry preview · green indicates positive elevation/land; blue indicates negative underwater elevation. ${contoursEnabled ? `Contour lines use ${contourInterval} source units (units/datum unverified).` : "Contours are off."} Downsampled inspection only, not a navigation chart.`;
   }
   document.querySelectorAll("[data-preview-mode]").forEach((button) => {
     button.classList.toggle("active", button.dataset.previewMode === previewMode);
@@ -225,4 +227,19 @@ inspectButton?.addEventListener("click", async () => {
   } finally {
     inspectButton.disabled = false;
   }
+});
+
+
+document.querySelector("#show-contours")?.addEventListener("change", (event) => {
+  contoursEnabled = event.target.checked;
+  drawBathymetryMode();
+});
+document.querySelector("#contour-interval")?.addEventListener("change", (event) => {
+  const value = Number(event.target.value);
+  if (!Number.isFinite(value) || value <= 0) {
+    event.target.value = String(contourInterval);
+    return;
+  }
+  contourInterval = value;
+  drawBathymetryMode();
 });
