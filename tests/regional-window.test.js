@@ -6,7 +6,7 @@ const raster = { width:1000, height:500, coverage:{west:20,south:-35,east:30,nor
 
 test("maps a geographic subregion to native raster pixel window", () => {
   const window = calculateRasterWindow(raster,{west:22,south:-34,east:24,north:-32});
-  assert.deepEqual(window,{left:200,top:100,right:400,bottom:300,width:200,height:200,cells:40000});
+  assert.deepEqual(window,{left:200,top:200,right:400,bottom:400,width:200,height:200,cells:40000});
 });
 
 test("accepts exact full coverage and calculates all cells", () => {
