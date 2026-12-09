@@ -30,3 +30,10 @@
 .map-frame{margin-top:14px;overflow:hidden;border:1px solid #24475a;border-radius:9px;background:#061521;min-height:150px;display:grid;place-items:center}
 #bathymetry-preview{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;image-rendering:pixelated}
 .preview-legend{color:#9db3c1;font-size:11px;line-height:1.6;margin:11px 2px 0}
+
+.regional-read-panel{margin-top:22px;padding:16px;border:1px solid #244b5e;border-radius:12px;background:#081e2c}
+.regional-read-panel h3{margin:0;font-size:17px}
+.bounds-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.bounds-grid label{display:grid;gap:6px;color:#9db3c1;font-size:11px}
+.bounds-grid input{min-width:0;width:100%;box-sizing:border-box;border:1px solid #315568;border-radius:7px;padding:10px;background:#061521;color:#e4f2f8}
+@media(max-width:560px){.bounds-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
