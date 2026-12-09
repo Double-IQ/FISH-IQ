@@ -34,7 +34,7 @@ function elevationColor(value, min, max) {
   return [Math.round(8 + depth * 22), Math.round(42 + depth * 72), Math.round(75 + depth * 105)];
 }
 
-export function drawRasterPreview(canvas, elevation, tid, mode = "bathymetry") {
+export function drawRasterPreview(canvas, elevation, tid, mode = "bathymetry", viewport = { x: 0, y: 0, width: 1, height: 1 }) {
   if (!canvas || !elevation?.preview?.values || !tid?.preview?.values) {
     throw new TypeError("Canvas and paired raster preview values are required.");
   }
@@ -71,13 +71,17 @@ export function drawRasterPreview(canvas, elevation, tid, mode = "bathymetry") {
   }
 
   context.putImageData(pixels, 0, 0);
-  const displayWidth = Math.min(width, 1200);
-  const displayHeight = Math.max(1, Math.round(height * displayWidth / width));
+  const sourceLeft = Math.max(0, Math.min(width - 1, Math.floor(viewport.x * width)));
+  const sourceTop = Math.max(0, Math.min(height - 1, Math.floor(viewport.y * height)));
+  const sourceWidth = Math.max(1, Math.min(width - sourceLeft, Math.ceil(viewport.width * width)));
+  const sourceHeight = Math.max(1, Math.min(height - sourceTop, Math.ceil(viewport.height * height)));
+  const displayWidth = Math.min(sourceWidth, 1200);
+  const displayHeight = Math.max(1, Math.round(sourceHeight * displayWidth / sourceWidth));
   canvas.width = displayWidth;
   canvas.height = displayHeight;
   const displayContext = canvas.getContext("2d");
   displayContext.imageSmoothingEnabled = false;
-  displayContext.drawImage(image, 0, 0, displayWidth, displayHeight);
+  displayContext.drawImage(image, sourceLeft, sourceTop, sourceWidth, sourceHeight, 0, 0, displayWidth, displayHeight);
 
   return {
     width,
