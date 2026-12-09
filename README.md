@@ -3629,3 +3629,29 @@ Automated tests cover geographic corner mapping, interior coordinate conversion,
 No actual GEBCO regional files have yet been loaded. The geographic extent and sample values shown in a real session will come from the user's selected GeoTIFF pair; source units, vertical reference and licence still require independent metadata review.
 
 **Milestone:** FishIQ's raster preview now supports geographically referenced point inspection without confusing downsampled preview samples with native-resolution data.
+
+
+---
+
+# 65. RASTER PREVIEW ZOOM AND PAN – 9 DECEMBER 2026
+
+The geographic seabed preview now supports basic navigation within the loaded downsampled raster.
+
+## 65.1 Navigation controls
+
+- Added tested normalized viewport utilities in `src/data/raster-viewport.js`.
+- Zoom in/out buttons and reset-view control.
+- Pointer dragging pans the visible raster; mouse-wheel zoom is anchored around the cursor.
+- The visible geographic bounds update as the viewport changes.
+- Point inspection accounts for the current viewport, so tapped coordinates and sampled preview cells remain aligned after zooming and panning.
+- The canvas interaction supports pointer events for mouse and touch input.
+
+## 65.2 Limits
+
+This is navigation of the in-memory downsampled preview only. It does not fetch higher-resolution tiles or increase source detail when zoomed. The native-resolution regional window reader remains separate. No map basemap, tile pyramid, contour overlay or offline cache is included. The preview remains unsuitable for navigation.
+
+## 65.3 Verification
+
+Automated tests cover viewport normalization, anchored zoom, minimum zoom extent, edge constraints and panning. GitHub Actions verification is tracked separately; this milestone is considered complete only after syntax checks, tests and the production build pass.
+
+**Milestone:** users can explore the geographic raster preview and inspect approximate samples while retaining accurate geographic bounds for the visible area.
