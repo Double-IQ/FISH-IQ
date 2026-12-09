@@ -88,6 +88,7 @@ export async function inspectGeoTiff(file, { previewMaxDimension = 1024, role = 
         min,
         max,
         validCount,
+        values: Array.from(values),
         ...(role === "tid" ? { sourceTypes: summarizeTidPreview(values, noDataValue) } : {})
       }
     };
