@@ -2,6 +2,7 @@ import { listProviders } from "./data/provider-registry.js";
 import { inspectBathymetryPair } from "./data/bathymetry-pair.js";
 import { drawRasterPreview } from "./data/raster-preview.js";
 import { readRegionalBathymetryWindow } from "./data/regional-window.js";
+import { samplePreviewAt } from "./data/geographic-inspection.js";
 
 const providers = listProviders();
 const list = document.querySelector("#provider-list");
@@ -38,6 +39,7 @@ const mapCanvas = document.querySelector("#bathymetry-preview");
 const mapLegend = document.querySelector("#preview-legend");
 let inspectedPair = null;
 let previewMode = "bathymetry";
+const coordinateReadout = document.querySelector("#preview-coordinate-readout");
 const readWindowButton = document.querySelector("#read-window");
 const windowStatus = document.querySelector("#window-status");
 const windowResult = document.querySelector("#window-result");
@@ -45,6 +47,9 @@ const windowResult = document.querySelector("#window-result");
 function drawBathymetryMode() {
   if (!inspectedPair || !mapCanvas) return;
   drawRasterPreview(mapCanvas, inspectedPair.elevation, inspectedPair.tid, previewMode);
+  const coverage = inspectedPair.elevation.coverage;
+  const extent = document.querySelector("#preview-extent");
+  if (extent) extent.textContent = `W ${coverage.west.toFixed(4)}° · S ${coverage.south.toFixed(4)}° · E ${coverage.east.toFixed(4)}° · N ${coverage.north.toFixed(4)}°`;
   if (mapLegend) {
     mapLegend.textContent = previewMode === "sources"
       ? "TID source-class preview · colours identify source categories, not depth or accuracy. Unknown codes are shown in red."
@@ -60,6 +65,18 @@ document.querySelectorAll("[data-preview-mode]").forEach((button) => {
     previewMode = button.dataset.previewMode === "sources" ? "sources" : "bathymetry";
     drawBathymetryMode();
   });
+});
+
+
+mapCanvas?.addEventListener("click", (event) => {
+  if (!inspectedPair || !coordinateReadout) return;
+  const rect = mapCanvas.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width;
+  const y = (event.clientY - rect.top) / rect.height;
+  const sample = samplePreviewAt(inspectedPair.elevation, inspectedPair.tid, x, y);
+  coordinateReadout.textContent = sample
+    ? `${sample.latitude.toFixed(5)}° S / ${sample.longitude.toFixed(5)}° E · Elevation: ${sample.elevation.toFixed(2)} source units · TID: ${sample.tidCode}`
+    : "No valid preview sample at this location.";
 });
 
 function formatBounds(bounds) {
