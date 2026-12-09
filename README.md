@@ -3519,3 +3519,31 @@ This is a browser-side **inspection and preview** workflow, not yet a full inges
 GitHub Actions run #23 completed successfully for the documented repository state: dependency installation, syntax checks, all eight automated tests and the Vite production build passed.
 
 **Milestone:** the application now contains a paired GeoTIFF selection and metadata/preview inspection workflow, ready for validation with the actual GEBCO regional files.
+
+---
+
+# 61. GEBCO TID SOURCE-CLASS SUMMARY – 9 DECEMBER 2026
+
+The browser inspection workflow now interprets the sampled values in the GEBCO Type Identifier (TID) preview as source classes. This remains a provenance summary, not a depth or accuracy calculation.
+
+## 61.1 Source-class summary
+
+- Added `src/data/tid-summary.js` to count recognised and unrecognised integer TID codes in the bounded preview.
+- Each class is reported with its GEBCO code description, sample count and percentage of valid TID samples.
+- No-data cells and invalid/non-integer values are counted separately and excluded from class percentages.
+- The dashboard displays the leading source classes and the no-data/invalid sample counts alongside the elevation and TID grid inspection results.
+
+## 61.2 Interpretation safeguards
+
+- TID codes remain source classifications and are never treated as depths.
+- Percentages describe only the downsampled preview, not the full raster or the geographic area covered by each source type.
+- A TID source class does not independently establish measurement accuracy, uncertainty, survey density or fitness for navigation.
+- The preview remains unsuitable for scientific analysis or fishing predictions.
+
+## 61.3 Verification and current status
+
+GitHub Actions run #29 completed successfully. Dependency installation, JavaScript syntax checks, automated tests and the Vite production build all passed.
+
+No actual GEBCO files have yet been loaded. Real-data validation, complete source metadata review, persistent raster storage and map rendering remain outstanding.
+
+**Milestone:** FishIQ's paired GeoTIFF inspection now reports both raster geometry and a transparent summary of the sampled TID source classes, without overstating what those classes prove.
