@@ -3481,3 +3481,41 @@ The elevation grid's vertical reference remains a separate property. Pairing req
 Metadata-level companion-grid validation and unit tests have been added. The raster files themselves have not yet been downloaded or pixel-inspected, so this does not establish that a real GEBCO subset is ready or aligned. The next CI run must confirm the expanded test suite passes.
 
 **Milestone:** FishIQ can now test whether two declared companion grids are geometrically compatible before treating them as a pair.
+
+
+---
+
+# 60. BROWSER GEOTIFF INGESTION WORKFLOW – 9 DECEMBER 2026
+
+The application now has its first real raster-file inspection workflow. This is an important step beyond the earlier metadata-only adapter foundation.
+
+## 60.1 Browser GeoTIFF reader
+
+- Added `geotiff.js` (MIT-licensed, version range `^3.0.5`) for browser-side GeoTIFF parsing. The library supports Blob/ArrayBuffer inputs, geospatial metadata inspection and raster window reads. See the [geotiff.js documentation](https://geotiffjs.github.io/geotiff.js/).
+- Added `src/data/geotiff-reader.js` to inspect a selected GeoTIFF, extract image dimensions, bounding box, CRS, cell resolution and GDAL no-data value, and read a bounded preview capped at 1,024 cells along the longest dimension.
+- The first preview path intentionally accepts EPSG:4326 only. Other CRSs are rejected rather than incorrectly interpreting projected coordinates as longitude/latitude.
+- The reader distinguishes elevation from TID by role. Elevation is treated as positive-up source values; TID is non-depth source classification. Original numeric values are not converted.
+- Extracted metadata is checked against the common FishIQ dataset contract before acceptance.
+
+## 60.2 Paired-grid workflow in the application
+
+- Added `src/data/bathymetry-pair.js` to inspect elevation and TID files together.
+- Added two file selectors and an inspection action to the dashboard.
+- Both previews are read locally in the browser; the selected files are not uploaded to a FishIQ server.
+- The pair is rejected unless the two rasters have matching horizontal CRS, coverage, cell resolution and dimensions, and the expected elevation/TID roles.
+- The result reports coverage, dimensions, preview value range, CRS and resolution.
+- Vertical reference, units and licence remain explicitly pending source metadata review. The GeoTIFF alone is not assumed to establish those details.
+
+## 60.3 Build and test setup
+
+- Added Vite as the application build/development tool and `geotiff.js` as a runtime dependency.
+- Added `.gitignore` entries for `node_modules` and `dist`.
+- CI now installs dependencies, runs syntax checks, runs automated tests and builds the production application.
+
+## 60.4 Scope and limitations
+
+This is a browser-side **inspection and preview** workflow, not yet a full ingestion/storage or map-rendering pipeline. The preview is deliberately downsampled and must not be used for scientific analysis or fishing predictions. No actual GEBCO elevation/TID files have yet been loaded through the application. The current parser path is GeoTIFF; NetCDF support is not implemented. The first-pass CRS check is limited to EPSG:4326. A passed metadata pairing does not establish that the source's vertical datum, units, licence or underlying bathymetric quality are suitable.
+
+The updated CI workflow is awaiting confirmation for the newest commits at the time this section was written.
+
+**Milestone:** the application now contains a paired GeoTIFF selection and metadata/preview inspection workflow, ready for validation with the actual GEBCO regional files.
