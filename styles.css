@@ -37,3 +37,5 @@
 .bounds-grid label{display:grid;gap:6px;color:#9db3c1;font-size:11px}
 .bounds-grid input{min-width:0;width:100%;box-sizing:border-box;border:1px solid #315568;border-radius:7px;padding:10px;background:#061521;color:#e4f2f8}
 @media(max-width:560px){.bounds-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.preview-extent{margin:10px 2px 0;color:#b6cad5;font:10px "DM Mono",monospace;letter-spacing:.04em;overflow-wrap:anywhere}.preview-coordinate-readout{margin:8px 2px 0;padding:11px 12px;border:1px solid #244b5e;border-radius:8px;background:#0a2638;color:#e0f0f4;font-size:12px;line-height:1.6;min-height:42px}#bathymetry-preview{cursor:crosshair}#bathymetry-preview:focus-visible{outline:2px solid #50d6b0;outline-offset:3px}
