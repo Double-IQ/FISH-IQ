@@ -5,6 +5,7 @@
 
 import { fromBlob } from "geotiff";
 import { validateDatasetDescriptor } from "./provider-contract.js";
+import { summarizeTidPreview } from "./tid-summary.js";
 
 function resolveEpsg(geoKeys) {
   if (!geoKeys) return null;
@@ -87,7 +88,7 @@ export async function inspectGeoTiff(file, { previewMaxDimension = 1024, role = 
         min,
         max,
         validCount,
-        values
+        ...(role === "tid" ? { sourceTypes: summarizeTidPreview(values, noDataValue) } : {})
       }
     };
 
