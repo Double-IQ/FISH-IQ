@@ -3600,3 +3600,32 @@ The existing metadata pairing step remains required before the regional read. No
 GitHub Actions run #46 passed dependency installation, syntax checks, all automated tests and the Vite production build. The regional-window tests cover geographic-to-pixel mapping, full-coverage reads, out-of-bounds rejection, invalid extents and the cell safety limit.
 
 **Milestone:** FishIQ can now request a bounded native-resolution elevation/TID window without loading the complete regional rasters into memory.
+
+
+---
+
+# 64. GEOGRAPHIC PREVIEW COORDINATES AND SAMPLE INSPECTION – 9 DECEMBER 2026
+
+The downsampled seabed preview now exposes its geographic extent and supports point inspection directly on the raster.
+
+## 64.1 Geographic coordinate mapping
+
+- Added `src/data/geographic-inspection.js` with tested conversions between normalized preview positions and geographic longitude/latitude.
+- Raster rows are treated as north-to-south, matching the GeoTIFF preview orientation.
+- Click/tap positions are clamped to the displayed raster and mapped to the nearest preview cell.
+- The helper returns the selected cell's approximate geographic coordinate, elevation sample and TID code.
+
+## 64.2 Dashboard interaction
+
+- The preview displays its west/south/east/north geographic extent.
+- Tapping or clicking the preview reports the approximate coordinate, elevation value in unverified source units and corresponding TID code.
+- The readout is explicitly a downsampled preview sample. It is not a native-resolution measurement, navigation aid, scientific result or fishing prediction.
+- The existing native-resolution regional window reader remains a separate operation.
+
+## 64.3 Verification and limitations
+
+Automated tests cover geographic corner mapping, interior coordinate conversion, invalid input handling, edge clamping and paired preview sampling. This is coordinate-aware preview inspection, not yet pan/zoom navigation, a tiled map, contour rendering or persistent regional data storage.
+
+No actual GEBCO regional files have yet been loaded. The geographic extent and sample values shown in a real session will come from the user's selected GeoTIFF pair; source units, vertical reference and licence still require independent metadata review.
+
+**Milestone:** FishIQ's raster preview now supports geographically referenced point inspection without confusing downsampled preview samples with native-resolution data.
