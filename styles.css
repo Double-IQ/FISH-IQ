@@ -21,3 +21,12 @@
   .result-line { display: grid; gap: 5px; }
   .result-line strong { max-width: 100%; text-align: left; }
 }
+
+.map-preview-panel{margin-top:22px;padding:16px;border:1px solid #244b5e;border-radius:12px;background:#071b29}
+.map-preview-panel h3{margin:0;font-size:17px}
+.preview-switches{display:flex;gap:6px;flex-wrap:wrap}
+.preview-switches button{border:1px solid #315568;border-radius:7px;padding:8px 11px;background:#0a2638;color:#a9c1ce;font-size:11px}
+.preview-switches button.active{background:#1b594e;border-color:#39a98b;color:#e4fff5}
+.map-frame{margin-top:14px;overflow:hidden;border:1px solid #24475a;border-radius:9px;background:#061521;min-height:150px;display:grid;place-items:center}
+#bathymetry-preview{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;image-rendering:pixelated}
+.preview-legend{color:#9db3c1;font-size:11px;line-height:1.6;margin:11px 2px 0}
