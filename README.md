@@ -3573,3 +3573,30 @@ The preview is not evidence that actual GEBCO data has been validated: no real G
 GitHub Actions run #38 completed successfully. Dependency installation, JavaScript syntax checks, the automated test suite and the Vite production build passed.
 
 **Milestone:** after selecting a compatible elevation/TID pair, FishIQ can now display a downsampled bathymetry preview and switch to a separate TID source-classification view.
+
+---
+
+# 63. BOUNDED NATIVE-RESOLUTION REGIONAL RASTER READ – 9 DECEMBER 2026
+
+FishIQ now has a second data-access path alongside the small visual preview: it can read a selected geographic window from the original elevation and TID GeoTIFFs at their native pixel resolution.
+
+## 63.1 Regional window reader
+
+- Added `src/data/regional-window.js`.
+- Geographic west/south/east/north bounds are converted to a pixel window using the raster's geographic extent and dimensions.
+- The reader requests only that pixel window from each GeoTIFF; it does not resample the selected window.
+- Elevation and TID reads are required to resolve to the same pixel window and dimensions.
+- A hard limit of 1,000,000 cells per layer prevents accidental large in-memory reads. Oversized requests are rejected with guidance to choose a smaller area.
+- The dashboard exposes editable geographic bounds and reports the native dimensions and number of original cells read.
+
+## 63.2 Guardrails and limitations
+
+The current regional reader requires single-band EPSG:4326 GeoTIFFs. The requested bounds must fall entirely inside each raster's coverage. It reads the selected window into browser memory and does not yet persist it, cache it, stream it in tiles, or draw it as a navigable full-resolution map. The one-million-cell limit is a safety ceiling, not a promise that every mobile device can comfortably process that many cells.
+
+The existing metadata pairing step remains required before the regional read. No actual GEBCO files have yet been supplied or validated, so this milestone confirms the tested window calculations and application workflow—not the real-world correctness of a GEBCO download.
+
+## 63.3 Verification
+
+GitHub Actions run #46 passed dependency installation, syntax checks, all automated tests and the Vite production build. The regional-window tests cover geographic-to-pixel mapping, full-coverage reads, out-of-bounds rejection, invalid extents and the cell safety limit.
+
+**Milestone:** FishIQ can now request a bounded native-resolution elevation/TID window without loading the complete regional rasters into memory.
