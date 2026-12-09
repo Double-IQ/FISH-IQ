@@ -22,7 +22,7 @@ function toCoverage(bbox, crs) {
   return { west, south, east, north };
 }
 
-export async function inspectGeoTiff(file, { previewMaxDimension = 1024 } = {}) {
+export async function inspectGeoTiff(file, { previewMaxDimension = 1024, role = "elevation" } = {}) {
   if (!(file instanceof Blob)) throw new TypeError("A GeoTIFF File or Blob is required.");
   if (!Number.isInteger(previewMaxDimension) || previewMaxDimension < 64) {
     throw new RangeError("previewMaxDimension must be an integer of at least 64.");
@@ -66,13 +66,13 @@ export async function inspectGeoTiff(file, { previewMaxDimension = 1024 } = {}) 
       providerId: "gebco",
       datasetId: `uploaded-${file.name}`,
       title: file.name,
-      dataType: "bathymetry",
+      dataType: role === "tid" ? "bathymetry_source_identifier" : "bathymetry_elevation",
       dataKind: "raster_grid",
       coverage,
       horizontalCrs: crs,
       verticalReference: "not_declared_in_geotiff_metadata",
       units: "unknown_pending_source_metadata",
-      depthConvention: "not_applicable",
+      depthConvention: role === "tid" ? "not_applicable" : "positive_up",
       provenance: { fileName: file.name, fileSizeBytes: file.size, parser: "geotiff.js" },
       licence: "pending_source_terms_review",
       resolution,
