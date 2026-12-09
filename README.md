@@ -3516,6 +3516,6 @@ The application now has its first real raster-file inspection workflow. This is 
 
 This is a browser-side **inspection and preview** workflow, not yet a full ingestion/storage or map-rendering pipeline. The preview is deliberately downsampled and must not be used for scientific analysis or fishing predictions. No actual GEBCO elevation/TID files have yet been loaded through the application. The current parser path is GeoTIFF; NetCDF support is not implemented. The first-pass CRS check is limited to EPSG:4326. A passed metadata pairing does not establish that the source's vertical datum, units, licence or underlying bathymetric quality are suitable.
 
-The updated CI workflow is awaiting confirmation for the newest commits at the time this section was written.
+GitHub Actions run #23 completed successfully for the documented repository state: dependency installation, syntax checks, all eight automated tests and the Vite production build passed.
 
 **Milestone:** the application now contains a paired GeoTIFF selection and metadata/preview inspection workflow, ready for validation with the actual GEBCO regional files.
