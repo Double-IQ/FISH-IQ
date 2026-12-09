@@ -3655,3 +3655,31 @@ This is navigation of the in-memory downsampled preview only. It does not fetch 
 Automated tests cover viewport normalization, anchored zoom, minimum zoom extent, edge constraints and panning. GitHub Actions run #61 exposed a floating-point precision assertion in the panning test; the assertion has been corrected to use a numeric tolerance. The corrected commit is now on main and awaits its CI result.
 
 **Milestone:** users can explore the geographic raster preview and inspect approximate samples while retaining accurate geographic bounds for the visible area.
+
+---
+
+# 66. BATHYMETRY CONTOUR OVERLAY – 9 DECEMBER 2026
+
+The geographic raster preview now supports an optional contour overlay derived from the sampled elevation raster.
+
+## 66.1 Contour extraction and display
+
+- Added `src/data/contours.js` with a marching-squares contour extractor.
+- Contour levels use a configurable interval, defaulting to 10 **source units**.
+- The preview includes a show/hide control and an editable interval.
+- Contours are drawn over the bathymetry view and remain aligned with the existing zoomed/panned viewport.
+- Cells containing non-finite or declared no-data values are skipped.
+- A maximum segment budget and a limit on contour-level count guard against excessive work on large or extreme-value previews.
+- Automated tests cover contour extraction, no-data handling, flat rasters, invalid intervals and the segment cap.
+
+## 66.2 Interpretation and limitations
+
+These are preview isolines generated from the **downsampled elevation preview**, not native-resolution chart contours. They are not labelled as metres or fathoms because the selected GeoTIFF's vertical units and vertical reference have not yet been independently confirmed. The interval is therefore explicitly expressed in source units, and no datum or unit conversion is applied.
+
+The overlay is a visual aid for inspecting raster shape only. It does not establish seabed depth accuracy, survey quality, navigational safety or fishing suitability. No real GEBCO regional data has yet been loaded through the app.
+
+## 66.3 Verification
+
+GitHub Actions run #73 passed dependency installation, JavaScript syntax checks, all 30 automated tests and the Vite production build.
+
+**Milestone:** FishIQ now has an optional, configurable contour overlay for the downsampled bathymetry preview, with source-unit and data-quality safeguards retained.
