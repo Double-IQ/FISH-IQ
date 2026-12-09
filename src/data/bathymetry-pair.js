@@ -9,8 +9,8 @@ import { validateCompanionGrids } from "./grid-pairing.js";
 export async function inspectBathymetryPair(elevationFile, tidFile, options = {}) {
   if (!elevationFile || !tidFile) throw new Error("Select both elevation and TID GeoTIFF files.");
   const [elevation, tid] = await Promise.all([
-    inspectGeoTiff(elevationFile, options),
-    inspectGeoTiff(tidFile, options)
+    inspectGeoTiff(elevationFile, { ...options, role: "elevation" }),
+    inspectGeoTiff(tidFile, { ...options, role: "tid" })
   ]);
 
   const pairCheck = validateCompanionGrids(elevation, tid);
