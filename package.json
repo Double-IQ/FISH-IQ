@@ -6,7 +6,7 @@
   "description": "Provider-neutral fishing intelligence platform",
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/main.js && node --check src/data/provider-contract.js && node --check src/data/provider-adapter.js && node --check src/data/provider-registry.js && node --check src/data/grid-pairing.js && node --check src/data/geotiff-reader.js && node --check src/data/bathymetry-pair.js && node --check src/data/tid-summary.js && node --check src/data/raster-preview.js",
+    "check": "node --check src/main.js && node --check src/data/provider-contract.js && node --check src/data/provider-adapter.js && node --check src/data/provider-registry.js && node --check src/data/grid-pairing.js && node --check src/data/geotiff-reader.js && node --check src/data/bathymetry-pair.js && node --check src/data/tid-summary.js && node --check src/data/raster-preview.js && node --check src/data/regional-window.js",
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0"
