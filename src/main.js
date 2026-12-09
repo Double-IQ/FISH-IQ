@@ -1,6 +1,7 @@
 import { listProviders } from "./data/provider-registry.js";
 import { inspectBathymetryPair } from "./data/bathymetry-pair.js";
 import { drawRasterPreview } from "./data/raster-preview.js";
+import { readRegionalBathymetryWindow } from "./data/regional-window.js";
 
 const providers = listProviders();
 const list = document.querySelector("#provider-list");
@@ -37,6 +38,9 @@ const mapCanvas = document.querySelector("#bathymetry-preview");
 const mapLegend = document.querySelector("#preview-legend");
 let inspectedPair = null;
 let previewMode = "bathymetry";
+const readWindowButton = document.querySelector("#read-window");
+const windowStatus = document.querySelector("#window-status");
+const windowResult = document.querySelector("#window-result");
 
 function drawBathymetryMode() {
   if (!inspectedPair || !mapCanvas) return;
@@ -73,6 +77,39 @@ function addResultLine(parent, label, value) {
   parent.append(line);
 }
 
+readWindowButton?.addEventListener("click", async () => {
+  if (!inspectedPair) return;
+  const bounds = Object.fromEntries(["west","south","east","north"].map((key) => [
+    key, Number(document.querySelector(`#window-${key}`)?.value)
+  ]));
+  readWindowButton.disabled = true;
+  windowResult.hidden = true;
+  windowResult.replaceChildren();
+  windowStatus.textContent = "Reading original-resolution elevation and TID cells…";
+  try {
+    const result = await readRegionalBathymetryWindow(
+      elevationInput.files[0], tidInput.files[0], bounds, { maxCells: 1_000_000 }
+    );
+    windowResult.hidden = false;
+    windowResult.classList.remove("result-error");
+    addResultLine(windowResult, "WINDOW", `${result.elevation.width.toLocaleString()} × ${result.elevation.height.toLocaleString()} native cells`);
+    addResultLine(windowResult, "CELLS PER LAYER", result.cellCount.toLocaleString());
+    addResultLine(windowResult, "ELEVATION SAMPLE", `${result.elevation.values.length.toLocaleString()} original cells read`);
+    addResultLine(windowResult, "TID SAMPLE", `${result.tid.values.length.toLocaleString()} original cells read`);
+    addResultLine(windowResult, "ALIGNMENT", "Matching pixel window confirmed");
+    windowStatus.textContent = "Native-resolution regional window read successfully.";
+  } catch (error) {
+    windowResult.hidden = false;
+    windowResult.classList.add("result-error");
+    const message = document.createElement("p");
+    message.textContent = error instanceof Error ? error.message : "Regional read failed.";
+    windowResult.append(message);
+    windowStatus.textContent = "Regional window read failed.";
+  } finally {
+    readWindowButton.disabled = false;
+  }
+});
+
 inspectButton?.addEventListener("click", async () => {
   const elevationFile = elevationInput?.files?.[0];
   const tidFile = tidInput?.files?.[0];
@@ -91,6 +128,7 @@ inspectButton?.addEventListener("click", async () => {
     const elevation = pair.elevation;
     const tid = pair.tid;
     inspectedPair = pair;
+    if (readWindowButton) readWindowButton.disabled = false;
     result.hidden = false;
     result.classList.remove("result-error");
     addResultLine(result, "PAIR CHECK", "PASSED");
