@@ -6,9 +6,18 @@
   "description": "Provider-neutral fishing intelligence platform",
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/main.js && node --check src/data/provider-contract.js && node --check src/data/provider-adapter.js && node --check src/data/provider-registry.js && node --check src/data/grid-pairing.js"
+    "check": "node --check src/main.js && node --check src/data/provider-contract.js && node --check src/data/provider-adapter.js && node --check src/data/provider-registry.js && node --check src/data/grid-pairing.js",
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "geotiff": "^3.0.5"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
   }
 }
