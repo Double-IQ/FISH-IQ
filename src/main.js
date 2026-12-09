@@ -38,6 +38,26 @@ const mapLegend = document.querySelector("#preview-legend");
 let inspectedPair = null;
 let previewMode = "bathymetry";
 
+function drawBathymetryMode() {
+  if (!inspectedPair || !mapCanvas) return;
+  drawRasterPreview(mapCanvas, inspectedPair.elevation, inspectedPair.tid, previewMode);
+  if (mapLegend) {
+    mapLegend.textContent = previewMode === "sources"
+      ? "TID source-class preview · colours identify source categories, not depth or accuracy. Unknown codes are shown in red."
+      : "Bathymetry preview · green indicates positive elevation/land; blue indicates negative underwater elevation. This is a downsampled inspection preview, not a navigation chart.";
+  }
+  document.querySelectorAll("[data-preview-mode]").forEach((button) => {
+    button.classList.toggle("active", button.dataset.previewMode === previewMode);
+  });
+}
+
+document.querySelectorAll("[data-preview-mode]").forEach((button) => {
+  button.addEventListener("click", () => {
+    previewMode = button.dataset.previewMode === "sources" ? "sources" : "bathymetry";
+    drawBathymetryMode();
+  });
+});
+
 function formatBounds(bounds) {
   return `W ${bounds.west.toFixed(4)} · S ${bounds.south.toFixed(4)} · E ${bounds.east.toFixed(4)} · N ${bounds.north.toFixed(4)}`;
 }
@@ -87,7 +107,10 @@ inspectButton?.addEventListener("click", async () => {
     addResultLine(result, "CELL SIZE", `${elevation.resolution.x} × ${elevation.resolution.y} coordinate units`);
     addResultLine(result, "VERTICAL REFERENCE", "Not confirmed by GeoTIFF; source metadata still required");
     addResultLine(result, "UNITS / LICENCE", "Pending source metadata and terms review");
-    status.textContent = "Both grids inspected. Metadata pairing passed; source metadata review remains.";
+    const previewPanel = document.querySelector("#map-preview-panel");
+    if (previewPanel) previewPanel.hidden = false;
+    drawBathymetryMode();
+    status.textContent = "Both grids inspected. Geographic preview rendered; source metadata review remains.";
   } catch (error) {
     result.hidden = false;
     result.classList.add("result-error");
