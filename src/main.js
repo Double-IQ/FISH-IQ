@@ -1,5 +1,6 @@
 import { listProviders } from "./data/provider-registry.js";
 import { inspectBathymetryPair } from "./data/bathymetry-pair.js";
+import { drawRasterPreview } from "./data/raster-preview.js";
 
 const providers = listProviders();
 const list = document.querySelector("#provider-list");
@@ -32,6 +33,10 @@ const tidInput = document.querySelector("#tid-file");
 const inspectButton = document.querySelector("#inspect-grids");
 const status = document.querySelector("#ingestion-status");
 const result = document.querySelector("#ingestion-result");
+const mapCanvas = document.querySelector("#bathymetry-preview");
+const mapLegend = document.querySelector("#preview-legend");
+let inspectedPair = null;
+let previewMode = "bathymetry";
 
 function formatBounds(bounds) {
   return `W ${bounds.west.toFixed(4)} · S ${bounds.south.toFixed(4)} · E ${bounds.east.toFixed(4)} · N ${bounds.north.toFixed(4)}`;
@@ -65,6 +70,7 @@ inspectButton?.addEventListener("click", async () => {
     const pair = await inspectBathymetryPair(elevationFile, tidFile);
     const elevation = pair.elevation;
     const tid = pair.tid;
+    inspectedPair = pair;
     result.hidden = false;
     result.classList.remove("result-error");
     addResultLine(result, "PAIR CHECK", "PASSED");
