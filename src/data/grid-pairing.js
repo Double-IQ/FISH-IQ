@@ -31,6 +31,13 @@ export function validateCompanionGrids(elevation, tid) {
   const errors = [];
   if (!elevation || !tid) return { valid: false, errors: ["Both elevation and TID descriptors are required."] };
 
+  if (elevation.dataType !== "bathymetry_elevation") {
+    errors.push("First companion must be a bathymetry elevation grid.");
+  }
+  if (tid.dataType !== "bathymetry_source_identifier") {
+    errors.push("Second companion must be a source Type Identifier grid.");
+  }
+
   if (elevation.horizontalCrs !== tid.horizontalCrs) {
     errors.push("Companion grids must use the same horizontal CRS.");
   }
