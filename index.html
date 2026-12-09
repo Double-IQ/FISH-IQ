@@ -28,6 +28,16 @@
         <article class="status-card"><span class="metric-label">Bathymetry data</span><strong class="metric-value" id="data-status">Not connected</strong><span class="metric-note" id="data-note">No regional grid has been ingested</span></article>
       </div>
     </section>
+    <section class="panel ingestion-panel" aria-labelledby="ingestion-title">
+      <div class="section-heading"><div><p class="eyebrow">FIRST DATA CONNECTION</p><h2 id="ingestion-title">Inspect bathymetry grids</h2></div><span class="pill">GEOTIFF</span></div>
+      <p class="section-copy">Select the GEBCO elevation GeoTIFF and its matching Type Identifier (TID) GeoTIFF. FishIQ checks their metadata and reads a small preview; it does not upload files to a server.</p>
+      <div class="file-pair">
+        <label class="file-field"><span>01 / ELEVATION GRID</span><input id="elevation-file" type="file" accept=".tif,.tiff,image/tiff"></label>
+        <label class="file-field"><span>02 / TYPE IDENTIFIER GRID</span><input id="tid-file" type="file" accept=".tif,.tiff,image/tiff"></label>
+      </div>
+      <div class="ingestion-actions"><button id="inspect-grids" type="button">Inspect both grids</button><span id="ingestion-status" role="status">Waiting for two GeoTIFF files</span></div>
+      <div id="ingestion-result" class="ingestion-result" hidden></div>
+    </section>
     <section class="panel" aria-labelledby="sources-title">
       <div class="section-heading"><div><p class="eyebrow">INDEPENDENT DATA PROVIDERS</p><h2 id="sources-title">Source registry</h2></div><span class="muted" id="provider-count">0 providers</span></div>
       <p class="section-copy">Each provider connects through the same ingestion contract. The application does not depend on any single source.</p>
