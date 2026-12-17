@@ -6,12 +6,19 @@
   <meta name="theme-color" content="#071b2b">
   <meta name="description" content="FishIQ — environmental intelligence for better fishing decisions.">
   <title>FishIQ</title>
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "geotiff": "https://cdn.jsdelivr.net/npm/geotiff@3.0.5/+esm"
+      }
+    }
+  </script>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="FishIQ home"><span class="brand-mark">F</span><span>FISH<span class="brand-accent">IQ</span></span></a>
+    <a class="brand" href="./" aria-label="FishIQ home"><span class="brand-mark">F</span><span>FISH<span class="brand-accent">IQ</span></span></a>
     <span class="environment-label"><span class="status-dot"></span> DEMONSTRATION BUILD</span>
   </header>
   <main class="shell">
@@ -68,6 +75,6 @@
     </section>
     <footer>FISHIQ <span>·</span> DATA-DRIVEN FISHING INTELLIGENCE <span>·</span> EARLY FOUNDATION BUILD</footer>
   </main>
-  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>
