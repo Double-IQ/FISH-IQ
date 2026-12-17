@@ -3683,3 +3683,27 @@ The overlay is a visual aid for inspecting raster shape only. It does not establ
 GitHub Actions run #73 passed dependency installation, JavaScript syntax checks, all 30 automated tests and the Vite production build.
 
 **Milestone:** FishIQ now has an optional, configurable contour overlay for the downsampled bathymetry preview, with source-unit and data-quality safeguards retained.
+
+
+---
+
+# 67. BROWSER MODULE RESOLUTION AND SUBPATH DEPLOYMENT – 17 DECEMBER 2026
+
+A browser runtime error was reported when opening FishIQ from a subdirectory: `Failed to resolve module specifier "geotiff"`. The application source imports GeoTIFF by its npm package name, which browsers cannot resolve when the unbundled source tree is served directly.
+
+## 67.1 Resolution
+
+- Added an HTML import map mapping the `geotiff` package to the version-pinned jsDelivr ESM distribution. This supports direct-source hosting where the browser sees the original module imports.
+- The normal Vite production build continues to resolve and bundle the installed npm dependency locally; the import map is only a browser fallback for unbundled-source hosting.
+- Added `vite.config.js` with `base: "./"` so generated production asset URLs remain relative when the app is hosted beneath a path such as `/F-IQ/`.
+- Changed the HTML manifest, stylesheet, home link and source entry references to relative paths so they do not incorrectly resolve against the domain root on subdirectory installs.
+
+## 67.2 Deployment guidance and limits
+
+For production, deploy the contents of Vite's generated `dist/` directory. Do not treat the raw repository source tree as the production build: the Vite build bundles npm dependencies and emits browser-ready assets. The import map is a compatibility fallback for direct-source hosting and requires network access to jsDelivr when GeoTIFF inspection is used. The production bundle does not need that CDN fallback for GeoTIFF.
+
+## 67.3 Verification
+
+The source-level module mapping and relative paths are committed on `main`. A fresh CI run is required to confirm the new Vite configuration and production output; no live-host deployment or browser session has been verified by this change alone.
+
+**Milestone:** the reported bare-module failure has a browser fallback, and Vite builds are configured for portable subdirectory hosting.
